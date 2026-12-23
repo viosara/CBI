@@ -15432,8 +15432,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const viewport = map.getBoundingClientRect();
       if (!bounds.width || !bounds.height || !viewport.width || !viewport.height) return;
       const step = rideMode === "walk" ? 9 : rideMode === "bicycle" ? 18 : rideMode === "motorcycle" ? 28 : 36;
-      const ROAD_TOP = 79;
-      const ROAD_BOTTOM = 95;
+      const ROAD_TOP = 70;
+      const ROAD_BOTTOM = 92;
       const currentX = bounds.left + cityWalkerPosition.x / 100 * bounds.width;
       const currentY = bounds.top + cityWalkerPosition.y / 100 * bounds.height;
       const desiredX = Math.max(bounds.left + 8, Math.min(bounds.left + bounds.width - 8, currentX + dx * step));
@@ -16936,7 +16936,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }) }),
           account && heldItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(HeldBar, { items: heldItems, onRemove: removeHeldItem, onUse: useHeldItem }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-street-dpad", dir: "ltr", role: "group", "aria-label": "\u0623\u0633\u0647\u0645 \u0627\u0644\u062D\u0631\u0643\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onPointerDown: (event) => {
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "dpad-up", "aria-label": "\u0627\u0645\u0634 \u0644\u0641\u0648\u0642", onPointerDown: (event) => {
+              event.preventDefault();
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch {
+              }
+              startCityWalk(0, -1);
+            }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, children: "\u25B2" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "dpad-left", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onPointerDown: (event) => {
               event.preventDefault();
               try {
                 event.currentTarget.setPointerCapture(event.pointerId);
@@ -16944,14 +16952,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               }
               startCityWalk(-1, 0);
             }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, children: "\u25C0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onPointerDown: (event) => {
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "dpad-right", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onPointerDown: (event) => {
               event.preventDefault();
               try {
                 event.currentTarget.setPointerCapture(event.pointerId);
               } catch {
               }
               startCityWalk(1, 0);
-            }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, children: "\u25B6" })
+            }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, children: "\u25B6" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "dpad-down", "aria-label": "\u0627\u0645\u0634 \u0644\u062A\u062D\u062A", onPointerDown: (event) => {
+              event.preventDefault();
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch {
+              }
+              startCityWalk(0, 1);
+            }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, children: "\u25BC" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: `cbi-city-navigation cbi-side-on-controls ${streetControlsOpen ? "is-open" : ""}`, "aria-label": "\u062A\u062D\u0643\u0645 \u0627\u0644\u062D\u0631\u0643\u0629", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-controls-toggle", "aria-expanded": streetControlsOpen, onClick: () => setStreetControlsOpen((open) => !open), "aria-label": streetControlsOpen ? "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u062D\u0643\u0645" : "\u0641\u062A\u062D \u0627\u0644\u062A\u062D\u0643\u0645", children: "\u2630" }),
