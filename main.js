@@ -18217,7 +18217,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     root.style.setProperty("--cbi-page-h", `${stageH}px`);
     root.style.setProperty("--cbi-offset-x", `${offsetX}px`);
     const cityScreen = !!page && page.classList.contains("cbi-page-city");
-    const raw = portrait ? Math.min(vh / stageH, vw / stageW) : cityScreen ? Math.max(vw / stageW, vh / stageH) : Math.min(vw / stageW, vh / stageH);
+    const raw = portrait ? Math.min(vh / stageW, vw / stageH) : cityScreen ? Math.max(vw / stageW, vh / stageH) : Math.min(vw / stageW, vh / stageH);
     const scale = raw;
     root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(scale * 1e3) / 1e3)));
     root.classList.toggle("cbi-turn", portrait);
