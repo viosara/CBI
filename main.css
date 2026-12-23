@@ -27277,7 +27277,8 @@ html.cbi-turn .cbi-page {
 .cbi-sprite-person {
   display: inline-block;
   height: 56px;
-  aspect-ratio: 104 / 140;
+  aspect-ratio: 277 / 544;
+  background-image: var(--cbi-sheet);
   filter: drop-shadow(0 2px 2px rgb(24 30 26 / .28));
 }
 .cbi-city-walker.facing-left .cbi-sprite-person {
@@ -27427,7 +27428,7 @@ html.cbi-turn .cbi-page {
   .cbi-factory-room-avatar.cbi-sprite-person,
   .cbi-shawarma-avatar.cbi-sprite-person,
   .cbi-palace-hall-avatar.cbi-sprite-person {
-    height: 300px !important;
+    height: 260px !important;
   }
 }
 .cbi-store-pet-shelf {
