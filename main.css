@@ -25736,7 +25736,7 @@ body {
   user-select: none;
 }
 .cbi-walker-art.is-walking img {
-  animation: cbi-walker-bob .3s ease-in-out infinite alternate;
+  animation: cbi-walker-bob .43s ease-in-out infinite alternate;
 }
 @keyframes cbi-walker-bob {
   from {
@@ -27667,7 +27667,7 @@ body,
   background-repeat: no-repeat;
   background-size: 400% 200%;
   background-position: 0% 0%;
-  animation: cbi-leg-front .52s steps(1, end) infinite;
+  animation: cbi-leg-front .86s steps(1, end) infinite;
 }
 .cbi-sprite-person.facing-left .cbi-walk-legs,
 .cbi-sprite-person.facing-right .cbi-walk-legs,
@@ -28157,6 +28157,18 @@ body,
 .cbi-street-facade .cbi-street-facade-art {
   transform: scale(1.34);
   transform-origin: 50% 100%;
+}
+.cbi-page.cbi-room-open .cbi-city-navigation {
+  display: none !important;
+}
+.cbi-page.cbi-room-open .cbi-store-controls {
+  opacity: .82;
+  transform: scale(.84);
+  transform-origin: 100% 100%;
+}
+.cbi-page.cbi-room-open .cbi-store-controls > div {
+  grid-template-columns: repeat(3, 30px);
+  grid-template-rows: repeat(3, 28px);
 }
 
 /* src/facades.css */
