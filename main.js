@@ -17225,7 +17225,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               selectedHouse.furniture.includes("wardrobe") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-wardrobe", children: "\u062F\u0648\u0644\u0627\u0628" }),
               selectedHouse.petBed && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-petbed", children: "\u0633\u0631\u064A\u0631 \u0627\u0644\u062D\u064A\u0648\u0627\u0646" }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-house-room-walker${houseSleeping ? " is-lying-down" : ""}`, style: { left: `${houseWalkerPosition.x}%`, top: `${houseWalkerPosition.y}%` }, "aria-label": houseSleeping ? `${account.name} \u0646\u0627\u0626\u0645\u0629` : `\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0628\u064A\u062A ${selectedHouseOwner.name}`, children: [
-                account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SaraFigure, { className: "cbi-house-room-avatar" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(MiniPerson, { profile: visibleProfile, className: "cbi-house-room-avatar", pose: houseSleeping ? "sleep" : holdingCigarette ? "smoke" : housePose }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-house-room-avatar", pose: houseSleeping ? "stand" : housePose === "eat" || housePose === "drink" ? "eat" : housePose === "sit" ? "sit" : "stand" }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: account.name })
               ] })
             ] }),
