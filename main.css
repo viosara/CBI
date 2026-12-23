@@ -27744,6 +27744,97 @@ body,
   pointer-events: none;
   clip-path: inset(0 0 53.3% 0);
 }
+.cbi-blink {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cbi-blink::before,
+.cbi-blink::after {
+  content: "";
+  position: absolute;
+  top: 27.9%;
+  height: 4.5%;
+  width: 7.2%;
+  border-radius: 30%;
+  background: #fdc8a6;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: cbi-blink-lid 4.6s infinite;
+}
+.cbi-blink::before {
+  left: 35.2%;
+}
+.cbi-blink::after {
+  left: 59.3%;
+}
+@keyframes cbi-blink-lid {
+  0%, 95.6% {
+    transform: scaleY(0);
+  }
+  96.4% {
+    transform: scaleY(1);
+  }
+  97.8% {
+    transform: scaleY(1);
+  }
+  98.6% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbi-blink::before,
+  .cbi-blink::after {
+    animation: none;
+  }
+}
+@keyframes cbi-action-a {
+  0% {
+    scale: 1;
+    filter: brightness(1.6) drop-shadow(0 2px 2px rgb(24 30 26 / .28));
+  }
+  35% {
+    scale: 1.12;
+    filter: brightness(1.3) drop-shadow(0 2px 2px rgb(24 30 26 / .28));
+  }
+  100% {
+    scale: 1;
+    filter: brightness(1) drop-shadow(0 2px 2px rgb(24 30 26 / .28));
+  }
+}
+@keyframes cbi-action-b {
+  0% {
+    scale: 1;
+    filter: brightness(1.6) drop-shadow(0 2px 2px rgb(24 30 26 / .28));
+  }
+  35% {
+    scale: 1.12;
+    filter: brightness(1.3) drop-shadow(0 2px 2px rgb(24 30 26 / .28));
+  }
+  100% {
+    scale: 1;
+    filter: brightness(1) drop-shadow(0 2px 2px rgb(24 30 26 / .28));
+  }
+}
+:root[data-cbi-pulse=a] .cbi-house-room-walker .cbi-sprite-person,
+:root[data-cbi-pulse=a] .cbi-store-player .cbi-sprite-person,
+:root[data-cbi-pulse=a] .cbi-factory-room-player .cbi-sprite-person,
+:root[data-cbi-pulse=a] .cbi-palace-hall-player .cbi-sprite-person,
+:root[data-cbi-pulse=a] .cbi-shawarma-player .cbi-sprite-person,
+:root[data-cbi-pulse=a] .cbi-city-walker .cbi-sprite-person {
+  animation: cbi-action-a .34s ease-out;
+}
+:root[data-cbi-pulse=b] .cbi-house-room-walker .cbi-sprite-person,
+:root[data-cbi-pulse=b] .cbi-store-player .cbi-sprite-person,
+:root[data-cbi-pulse=b] .cbi-factory-room-player .cbi-sprite-person,
+:root[data-cbi-pulse=b] .cbi-palace-hall-player .cbi-sprite-person,
+:root[data-cbi-pulse=b] .cbi-shawarma-player .cbi-sprite-person,
+:root[data-cbi-pulse=b] .cbi-city-walker .cbi-sprite-person {
+  animation: cbi-action-b .34s ease-out;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
