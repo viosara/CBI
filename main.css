@@ -27677,7 +27677,7 @@ body,
     linear-gradient(
       180deg,
       #0b2d6b 0%,
-      rgb(11 45 107 / 0) 52%);
+      rgb(11 45 107 / 0) 29%);
 }
 :root[data-cbi-box=tall] .cbi-fight-mid {
   background-size: cover;
