@@ -20930,6 +20930,10 @@ select {
     object-position: center top !important;
   }
 }
+html:has(.cbi-page-fight),
+body:has(.cbi-page-fight) {
+  background: #0b1626 !important;
+}
 .cbi-page-fight {
   position: relative;
   width: 100%;
