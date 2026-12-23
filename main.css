@@ -27397,6 +27397,41 @@ html.cbi-turn .cbi-page {
     height: 130px !important;
   }
 }
+.cbi-store-avatar-mini.cbi-sprite-person,
+.cbi-store-staff-avatar.cbi-sprite-person,
+.cbi-factory-worker-avatar.cbi-sprite-person,
+.cbi-factory-room-avatar.cbi-sprite-person,
+.cbi-shawarma-avatar.cbi-sprite-person,
+.cbi-palace-hall-avatar.cbi-sprite-person {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto !important;
+  height: 150px !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center;
+}
+.cbi-shawarma-avatar.cbi-sprite-person {
+  position: static;
+  transform: none !important;
+  height: 150px !important;
+}
+.cbi-factory-worker-avatar.cbi-sprite-person {
+  height: 140px !important;
+}
+.cbi-store-staff-avatar.cbi-sprite-person {
+  height: 140px !important;
+}
+@media (max-width: 640px) {
+  .cbi-store-avatar-mini.cbi-sprite-person,
+  .cbi-store-staff-avatar.cbi-sprite-person,
+  .cbi-factory-worker-avatar.cbi-sprite-person,
+  .cbi-factory-room-avatar.cbi-sprite-person,
+  .cbi-shawarma-avatar.cbi-sprite-person,
+  .cbi-palace-hall-avatar.cbi-sprite-person {
+    height: 300px !important;
+  }
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
