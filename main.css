@@ -27276,6 +27276,127 @@ html.cbi-turn .cbi-page {
 .cbi-street-facade-art .sky {
   background: transparent !important;
 }
+.cbi-sprite-person {
+  display: inline-block;
+  height: 56px;
+  aspect-ratio: 104 / 140;
+  filter: drop-shadow(0 2px 2px rgb(24 30 26 / .28));
+}
+.cbi-city-walker.facing-left .cbi-sprite-person {
+  transform: scaleX(-1);
+}
+.cbi-stories-city .cbi-city-walker .cbi-sprite-person {
+  height: 74px !important;
+}
+.cbi-stories-city .cbi-map-home-resident .cbi-sprite-person {
+  height: 46px;
+}
+.cbi-stories-city .cbi-map-challenger-avatar.cbi-sprite-person {
+  height: 62px;
+}
+.cbi-sprite-person.is-walking > img {
+  animation: cbi-sprite-bob .42s ease-in-out infinite;
+}
+@keyframes cbi-sprite-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+.cbi-stories-city .cbi-street-house .cbi-town-house-art.cbi-street-house-v4::before,
+.cbi-stories-city .cbi-street-house .cbi-town-house-art.cbi-street-house-v4::after {
+  content: none;
+}
+.cbi-street-house-v4 .cbi-house-door-v4 {
+  height: 66%;
+}
+.cbi-stories-city .cbi-city-walker.mode-walk {
+  width: 78px !important;
+  height: 108px !important;
+}
+.cbi-stories-city .cbi-city-walker.mode-walk .cbi-walker-avatar {
+  width: 64px !important;
+  height: 76px !important;
+}
+.cbi-stories-city .cbi-city-walker.mode-walk .cbi-sprite-person {
+  width: auto !important;
+  height: 76px !important;
+}
+.cbi-stories-city .cbi-city-walker .cbi-walker-art {
+  height: 76px !important;
+}
+.cbi-stories-city .cbi-city-walker .cbi-walker-art img {
+  height: 76px !important;
+  width: auto !important;
+  max-width: none !important;
+}
+.cbi-stories-city .cbi-map-challenger-avatar.cbi-sprite-person {
+  width: auto !important;
+  height: 66px !important;
+}
+.cbi-stories-city .cbi-map-home-resident .cbi-sprite-person {
+  width: auto !important;
+  height: 64px !important;
+}
+.cbi-stories-city .cbi-map-home-resident {
+  z-index: 9;
+}
+.cbi-stories-city .cbi-map-home-resident {
+  opacity: 1 !important;
+}
+.cbi-sprite-person.is-walking {
+  animation: cbi-walk .52s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes cbi-walk {
+  0% {
+    translate: 0 0;
+    rotate: -1.2deg;
+  }
+  25% {
+    translate: 0.6px -2px;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 0;
+    rotate: 1.2deg;
+  }
+  75% {
+    translate: -0.6px -2px;
+    rotate: 0deg;
+  }
+  100% {
+    translate: 0 0;
+    rotate: -1.2deg;
+  }
+}
+.cbi-sprite-person.pose-sit,
+.cbi-sprite-person.pose-eat {
+  animation: none;
+}
+@media (max-width: 640px) {
+  .cbi-stories-city .cbi-city-walker.mode-walk {
+    width: 158px !important;
+    height: 226px !important;
+  }
+  .cbi-stories-city .cbi-city-walker.mode-walk .cbi-walker-avatar,
+  .cbi-stories-city .cbi-city-walker.mode-walk .cbi-sprite-person {
+    width: auto !important;
+    height: 153px !important;
+  }
+  .cbi-stories-city .cbi-city-walker .cbi-walker-art,
+  .cbi-stories-city .cbi-city-walker .cbi-walker-art img {
+    height: 153px !important;
+  }
+  .cbi-stories-city .cbi-map-challenger-avatar.cbi-sprite-person {
+    height: 134px !important;
+  }
+  .cbi-stories-city .cbi-map-home-resident .cbi-sprite-person {
+    height: 130px !important;
+  }
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
