@@ -18105,12 +18105,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         root.style.setProperty("--cbi-offset-x", "0px");
         const fitScale = Math.min(vw / stageW, vh / stageH);
         const scale2 = Math.max(0.1, Math.floor(fitScale * 1e3) / 1e3);
-        const designH = Math.max(stageH, Math.ceil(vh / scale2));
         root.style.setProperty("--cbi-w", `${stageW}px`);
-        root.style.setProperty("--cbi-page-h", `${designH}px`);
-        root.style.setProperty("--cbi-h", `${designH}px`);
+        root.style.setProperty("--cbi-page-h", `${stageH}px`);
+        root.style.setProperty("--cbi-h", `${stageH}px`);
         root.style.setProperty("--cbi-offset-x", "0px");
         root.style.setProperty("--cbi-scale", String(scale2));
+        root.dataset.cbiBox = vh > vw ? "tall" : "wide";
         return;
       }
       const pr2 = page.getBoundingClientRect();
