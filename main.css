@@ -27705,7 +27705,7 @@ body,
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-card {
   align-content: space-between;
-  min-height: 0;
+  min-height: 150px;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-card h3 {
   font-size: 11px;
