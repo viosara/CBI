@@ -27655,7 +27655,7 @@ body,
   background-size: cover;
 }
 :root[data-cbi-box=tall] .cbi-fight-screen {
-  grid-template-rows: 34px 44px 24px minmax(140px, 1fr) 52px 16px auto !important;
+  grid-template-rows: 34px 44px 24px minmax(140px, 1fr) 52px 16px 34% !important;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-backdrop {
   position: static;
