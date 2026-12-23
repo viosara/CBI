@@ -11157,7 +11157,6 @@ select {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  image-rendering: pixelated;
   pointer-events: none;
 }
 .cbi-avatar-clothes {
@@ -11188,7 +11187,6 @@ select {
   width: 44%;
   height: 38%;
   object-fit: contain;
-  image-rendering: pixelated;
   pointer-events: none;
 }
 .cbi-avatar-cigarette {
@@ -27448,6 +27446,19 @@ html.cbi-turn .cbi-page {
 .cbi-store-pet-shelf b {
   font-size: 11px;
   color: #6b5433;
+}
+html {
+  background:
+    linear-gradient(
+      180deg,
+      #2f7fc0 0%,
+      #63b3e0 55%,
+      #8fd0ea 100%) fixed !important;
+}
+html,
+body,
+#root {
+  background-color: #4aa3d8 !important;
 }
 
 /* src/facades.css */
