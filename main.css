@@ -27670,7 +27670,30 @@ body,
   min-height: 0;
 }
 :root[data-cbi-box=tall] .cbi-fight-screen {
+  grid-template-areas: "topline" "hud" "scorebar" "arena" "controls" "hint" "strip";
   grid-template-rows: auto auto auto minmax(0, 1fr) auto auto max-content !important;
+}
+:root[data-cbi-box=tall] .cbi-fight-topline {
+  grid-area: topline;
+}
+:root[data-cbi-box=tall] .cbi-fight-hud {
+  grid-area: hud;
+}
+:root[data-cbi-box=tall] .cbi-fight-scorebar {
+  grid-area: scorebar;
+}
+:root[data-cbi-box=tall] .cbi-fight-viewport,
+:root[data-cbi-box=tall] .cbi-fight-mid {
+  grid-area: arena;
+}
+:root[data-cbi-box=tall] .cbi-fight-controls {
+  grid-area: controls;
+}
+:root[data-cbi-box=tall] .cbi-fight-hint {
+  grid-area: hint;
+}
+:root[data-cbi-box=tall] .cbi-fight-shop-backdrop {
+  grid-area: strip;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-backdrop {
   position: static;
