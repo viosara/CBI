@@ -27628,6 +27628,29 @@ body,
   height: 100%;
   max-height: 44px;
 }
+.cbi-pose-body {
+  position: absolute;
+  left: 50%;
+  top: 45.6%;
+  width: 121.3%;
+  height: 62.5%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+}
+.cbi-sprite-person.pose-sit,
+.cbi-sprite-person.pose-eat {
+  animation: none;
+}
+.cbi-house-room-walker > .cbi-house-room-avatar.cbi-sprite-person {
+  width: auto;
+  height: 124px;
+  transform: none;
+}
+.cbi-house-room-walker.is-lying-down > .cbi-house-room-avatar.cbi-sprite-person {
+  height: 104px;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
