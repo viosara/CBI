@@ -24528,13 +24528,13 @@ body {
   outline-offset: 2px;
 }
 .cbi-fight-shop-backdrop {
-  position: fixed;
+  position: absolute;
   z-index: 120;
   inset: 0 0 0 auto;
   width: 38%;
   display: block;
   padding: 0;
-  background: rgb(8 18 30 / .45);
+  background: transparent;
 }
 .cbi-fight-shop-dialog {
   width: 100%;
@@ -27524,7 +27524,10 @@ body,
   background: #07101e !important;
 }
 .cbi-page-fight .cbi-fight-screen {
-  height: calc(var(--cbi-h) - 6px) !important;
+  height: calc(var(--cbi-h) - 8px) !important;
+}
+.cbi-page-fight {
+  margin: 0 !important;
 }
 .cbi-sprite-person,
 .cbi-walker-art {
@@ -27538,6 +27541,7 @@ body,
   height: 38.6%;
   transform: translateX(-50%);
   pointer-events: none;
+  clip-path: inset(31% 0 0 0);
   background-repeat: no-repeat;
   background-size: 400% 200%;
   background-position: 0% 0%;
@@ -27575,6 +27579,23 @@ body,
   75%, 100% {
     background-position: 100% 100%;
   }
+}
+.cbi-page-fight .cbi-fight-shop-backdrop {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 38%;
+  display: block;
+  place-items: stretch;
+  padding: 0;
+  background: transparent;
+}
+.cbi-page-fight .cbi-fight-shop-backdrop .cbi-fight-shop-dialog {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  border-block: 0;
+  border-inline-end: 0;
 }
 
 /* src/facades.css */
