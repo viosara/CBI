@@ -15486,7 +15486,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const startCityWalk = (dx, dy) => {
       if (cityWalkRepeatRef.current !== null) window.clearInterval(cityWalkRepeatRef.current);
       moveCityWalkerRef.current(dx, dy);
-      cityWalkRepeatRef.current = window.setInterval(() => moveCityWalkerRef.current(dx, dy), 190);
+      cityWalkRepeatRef.current = window.setInterval(() => moveCityWalkerRef.current(dx, dy), 215);
     };
     const stopCityWalk = () => {
       if (cityWalkRepeatRef.current !== null) window.clearInterval(cityWalkRepeatRef.current);
