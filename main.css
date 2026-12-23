@@ -22622,8 +22622,8 @@ body:has(.cbi-page-fight) {
   z-index: 6;
   bottom: 21%;
   display: flex;
-  width: 210px;
-  height: 208px;
+  width: 320px;
+  height: 430px;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
@@ -22655,7 +22655,7 @@ body:has(.cbi-page-fight) {
   bottom: auto;
   left: auto;
   width: 94%;
-  height: 183px;
+  height: 395px;
   transform: none;
 }
 .cbi-street-house .cbi-map-home-resident {
@@ -27289,8 +27289,8 @@ html.cbi-turn .cbi-page {
   position: absolute;
   bottom: 21%;
   display: flex;
-  width: 300px;
-  height: 190px;
+  width: 430px;
+  height: 400px;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
@@ -27671,146 +27671,6 @@ body,
 .cbi-house-room-walker.is-lying-down > .cbi-house-room-avatar.cbi-sprite-person {
   height: 104px;
 }
-:root[data-cbi-box=tall] .cbi-fight-viewport {
-  align-self: end;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  height: auto;
-  border-top-color: #2475d5;
-}
-:root[data-cbi-box=tall] .cbi-fight-screen {
-  background-color: #2475d5;
-  background-image:
-    linear-gradient(
-      180deg,
-      #0b2d6b 0%,
-      rgb(11 45 107 / 0) 29%);
-}
-:root[data-cbi-box=tall] .cbi-fight-mid {
-  background-size: cover;
-  background-position: center bottom;
-  overflow: hidden;
-  min-height: 0;
-}
-:root[data-cbi-box=tall] .cbi-fight-screen {
-  grid-template-areas: "topline" "hud" "scorebar" "arena" "controls" "hint" "strip";
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto max-content !important;
-}
-:root[data-cbi-box=tall] .cbi-fight-topline {
-  grid-area: topline;
-}
-:root[data-cbi-box=tall] .cbi-fight-hud {
-  grid-area: hud;
-}
-:root[data-cbi-box=tall] .cbi-fight-scorebar {
-  grid-area: scorebar;
-}
-:root[data-cbi-box=tall] .cbi-fight-viewport,
-:root[data-cbi-box=tall] .cbi-fight-mid {
-  grid-area: arena;
-}
-:root[data-cbi-box=tall] .cbi-fight-controls {
-  grid-area: controls;
-}
-:root[data-cbi-box=tall] .cbi-fight-hint {
-  grid-area: hint;
-}
-:root[data-cbi-box=tall] .cbi-fight-screen {
-  position: relative;
-}
-:root[data-cbi-box=tall] .cbi-fight-topline {
-  position: static;
-}
-:root[data-cbi-box=tall] .cbi-fight-noknife {
-  position: absolute;
-  top: auto;
-  bottom: 200px;
-  left: 0;
-  right: 0;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-backdrop {
-  grid-area: strip;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-backdrop {
-  position: static;
-  display: block;
-  width: 100%;
-  height: auto;
-  background: transparent;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-backdrop .cbi-fight-shop-dialog {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  border-radius: 0;
-  border-inline: 0;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-heading {
-  padding: 3px 6px;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-heading small {
-  display: none;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-heading h2 {
-  font-size: 13px;
-}
-:root[data-cbi-box=tall] .cbi-fight-shopkeeper {
-  display: none;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-content {
-  padding: 3px 6px 5px;
-  gap: 4px;
-  height: auto;
-  align-content: start;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-list {
-  height: auto;
-  align-items: stretch;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-card {
-  align-content: space-between;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-card h3 {
-  font-size: 11px;
-  margin: 0;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-action {
-  width: 100%;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-content > p {
-  display: none;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-card {
-  grid-template-columns: 1fr;
-  justify-items: center;
-  gap: 3px;
-  padding: 5px 4px;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-card .cbi-knife-art {
-  width: 58px;
-  height: 30px;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-copy {
-  text-align: center;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-copy p {
-  display: none;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-stats {
-  justify-content: center;
-  gap: 1px 5px;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-action {
-  min-height: 30px;
-}
-:root[data-cbi-box=tall] .cbi-fight-shop-heading {
-  display: none;
-}
 .cbi-pose-head {
   position: absolute;
   inset: 0;
@@ -28024,6 +27884,25 @@ body,
   .cbi-chat-lines {
     max-height: 104px;
   }
+}
+.cbi-page,
+.cbi-page.cbi-page-home,
+.cbi-page.cbi-page-city,
+.cbi-page.cbi-page-fight {
+  width: var(--cbi-w) !important;
+  height: var(--cbi-page-h, 576px) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 0 0 var(--cbi-offset-x, 0px) !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.file-card:has(.cbi-page) {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
 }
 
 /* src/facades.css */
