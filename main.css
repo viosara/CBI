@@ -27664,8 +27664,15 @@ body,
 .cbi-house-room-walker.is-lying-down > .cbi-house-room-avatar.cbi-sprite-person {
   height: 104px;
 }
+:root[data-cbi-box=tall] .cbi-fight-viewport {
+  align-self: end;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
 :root[data-cbi-box=tall] .cbi-fight-mid {
   background-size: cover;
+  background-position: center bottom;
   overflow: hidden;
   min-height: 0;
 }
