@@ -28101,6 +28101,39 @@ body,
 .cbi-page-home .cbi-home-layout {
   align-items: start !important;
 }
+.cbi-street-dpad {
+  display: none;
+}
+.cbi-page:has(.cbi-side-on-controls) .cbi-street-dpad {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  left: 14px;
+  bottom: 52px;
+  z-index: 7;
+}
+.cbi-page:has(.cbi-side-on-controls) .cbi-street-dpad button {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid #2c4a5c;
+  border-radius: 14px;
+  color: #26404f;
+  background: #eef6f7;
+  box-shadow: 0 3px 0 rgb(38 64 79 / .28);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.cbi-page:has(.cbi-side-on-controls) .cbi-street-dpad button:active {
+  background: #cfe3e8;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgb(38 64 79 / .28);
+}
+.cbi-page:has(.cbi-city-navigation.is-open) .cbi-street-dpad {
+  display: none;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
