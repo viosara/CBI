@@ -13135,7 +13135,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "cbi-fight-exit", onClick: onExit, children: "\u2190 \u0627\u0644\u0634\u0627\u0631\u0639" }),
         /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "cbi-fight-brand", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { children: [
           "CBI ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("b", { children: "STREET FIGHT" })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("b", { children: "\u0642\u062A\u0627\u0644 \u0627\u0644\u0634\u0627\u0631\u0639" })
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "cbi-fight-shop-button", "aria-expanded": shopOpen, onClick: onOpenShop, children: "\u0645\u062A\u062C\u0631 \u0627\u0644\u0633\u0643\u0627\u0643\u064A\u0646" }),
         /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "cbi-fight-mute", "aria-pressed": muted, "aria-label": muted ? "\u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0635\u0648\u062A" : "\u0643\u062A\u0645 \u0627\u0644\u0635\u0648\u062A", onClick: onMute, children: muted ? "\u266B \xD7" : "\u266B" })
@@ -18083,7 +18083,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         root.style.setProperty("--cbi-w", `${stageW}px`);
         root.style.setProperty("--cbi-page-h", `${stageH}px`);
         root.style.setProperty("--cbi-offset-x", "0px");
-        const fitScale = Math.min(vw / stageW, vh / stageH);
+        const fitScale = Math.max(vw / stageW, vh / stageH);
         root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(fitScale * 1e3) / 1e3)));
         return;
       }
