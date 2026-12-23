@@ -18076,6 +18076,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       root.style.setProperty("--cbi-page-h", "576px");
       page.style.setProperty("overflow", "visible", "important");
       void page.offsetHeight;
+      if (page.classList.contains("cbi-page-fight")) {
+        stageW = 1024;
+        stageH = 576;
+        offsetX = 0;
+        root.style.setProperty("--cbi-w", `${stageW}px`);
+        root.style.setProperty("--cbi-page-h", `${stageH}px`);
+        root.style.setProperty("--cbi-offset-x", "0px");
+        const fitScale = Math.min(vw / stageW, vh / stageH);
+        root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(fitScale * 1e3) / 1e3)));
+        return;
+      }
       const pr2 = page.getBoundingClientRect();
       let minX = 0;
       let maxX = pr2.width;
