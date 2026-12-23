@@ -27432,6 +27432,23 @@ html.cbi-turn .cbi-page {
     height: 300px !important;
   }
 }
+.cbi-store-pet-shelf {
+  position: absolute;
+  left: 2%;
+  bottom: 3%;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 8px;
+  border: 2px solid #b08a5f;
+  border-radius: 8px;
+  background: #f7efdd;
+}
+.cbi-store-pet-shelf b {
+  font-size: 11px;
+  color: #6b5433;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
