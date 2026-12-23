@@ -22592,8 +22592,8 @@ select {
   z-index: 6;
   bottom: 21%;
   display: flex;
-  width: 168px;
-  height: 150px;
+  width: 210px;
+  height: 208px;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
@@ -22625,7 +22625,7 @@ select {
   bottom: auto;
   left: auto;
   width: 94%;
-  height: 122px;
+  height: 183px;
   transform: none;
 }
 .cbi-street-house .cbi-map-home-resident {
@@ -27069,16 +27069,16 @@ html.cbi-turn .cbi-page {
   bottom: auto;
   left: auto;
   width: 100%;
-  height: 122px;
+  height: 183px;
   transform: none;
   overflow: visible;
 }
 .cbi-street-house-v4 .cbi-house-yard {
   position: absolute;
-  right: -6px;
+  right: -8px;
   bottom: 0;
-  left: -6px;
-  height: 30px;
+  left: -8px;
+  height: 45px;
   border-radius: 4px;
   background: #dfe8cf;
 }
@@ -27087,33 +27087,33 @@ html.cbi-turn .cbi-page {
   bottom: 0;
   left: 42%;
   width: 16%;
-  height: 28px;
+  height: 42px;
   background: #d9c7a0;
   clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
 }
 .cbi-street-house-v4 .cbi-house-tree {
   position: absolute;
-  bottom: 16px;
-  left: -2px;
-  width: 26px;
-  height: 40px;
+  bottom: 24px;
+  left: -3px;
+  width: 36px;
+  height: 56px;
 }
 .cbi-street-house-v4 .cbi-house-tree::before {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
-  height: 26px;
+  height: 36px;
   border-radius: 50% 50% 46% 46%;
   background: #5d8a63;
   content: "";
 }
 .cbi-street-house-v4 .cbi-house-tree::after {
   position: absolute;
-  top: 4px;
-  left: 5px;
-  width: 13px;
-  height: 13px;
+  top: 6px;
+  left: 7px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #7fa87a;
   content: "";
@@ -27121,27 +27121,27 @@ html.cbi-turn .cbi-page {
 .cbi-street-house-v4 .cbi-house-tree i {
   position: absolute;
   bottom: 0;
-  left: 10px;
-  width: 5px;
-  height: 15px;
+  left: 14px;
+  width: 7px;
+  height: 21px;
   background: #8f7651;
 }
 .cbi-street-house-v4 .cbi-house-bush {
   position: absolute;
   right: 0;
-  bottom: 6px;
-  width: 26px;
-  height: 15px;
-  border-radius: 10px 10px 3px 3px;
+  bottom: 9px;
+  width: 36px;
+  height: 21px;
+  border-radius: 12px 12px 3px 3px;
   background: #5d8a63;
-  box-shadow: -9px 4px 0 #7fa87a, 7px 4px 0 #5d8a63;
+  box-shadow: -12px 5px 0 #7fa87a, 9px 6px 0 #5d8a63;
 }
 .cbi-street-house-v4 .cbi-house-body {
   position: absolute;
-  bottom: 24px;
+  bottom: 36px;
   left: 50%;
-  width: 116px;
-  height: 94px;
+  width: 174px;
+  height: 141px;
   transform: translateX(-50%);
 }
 .cbi-street-house-v4 .cbi-house-roof-v4 {
@@ -27223,8 +27223,8 @@ html.cbi-turn .cbi-page {
   position: absolute;
   bottom: 21%;
   display: flex;
-  width: 230px;
-  height: 140px;
+  width: 300px;
+  height: 190px;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
@@ -27248,7 +27248,7 @@ html.cbi-turn .cbi-page {
   border-radius: 3px;
   color: #3d5058;
   background: #f7f2e4;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 800;
   line-height: 1.5;
   white-space: nowrap;
@@ -27257,19 +27257,19 @@ html.cbi-turn .cbi-page {
 .cbi-street-facade-art {
   position: relative;
   display: block;
-  width: 230px;
-  height: 121px;
+  width: 300px;
+  height: 168px;
   overflow: hidden;
   border-radius: 4px 4px 0 0;
 }
 .cbi-street-facade-art .frame {
   position: absolute !important;
-  bottom: -42px;
+  bottom: -58px;
   left: 50%;
   width: 760px !important;
   height: 500px !important;
   margin-left: -380px;
-  transform: scale(0.4);
+  transform: scale(0.52);
   transform-origin: 50% 100%;
 }
 .cbi-street-facade-art .frame,
