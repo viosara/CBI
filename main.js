@@ -14054,7 +14054,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: `cbi-sprite-person facing-${facing}${walking ? " is-walking" : ""}${poseClass}${className ? " " + className : ""}`, style: poseBody ? { backgroundImage: "none" } : style, "aria-hidden": "true", children: [
       walking && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-walk-legs", style: { backgroundImage: `url(${WALK_LEGS})` } }),
       poseBody && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-pose-head", style }),
-      poseBody && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-pose-body", style: { backgroundImage: `url(${poseBody})`, backgroundPositionX: poseCol } })
+      poseBody && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-pose-body", style: { backgroundImage: `url(${poseBody})`, backgroundPositionX: poseCol } }),
+      resolved === "front" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-blink" })
     ] });
   }
   function WalkerArt({ walking, direction }) {
@@ -14692,6 +14693,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [rulerServer, setRulerServer] = (0, import_react33.useState)(null);
     const [announcementText, setAnnouncementText] = (0, import_react33.useState)("");
     const [statusMessage, setStatusMessage] = (0, import_react33.useState)("");
+    const actionPulseRef = (0, import_react33.useRef)(0);
+    (0, import_react33.useEffect)(() => {
+      if (!statusMessage) return;
+      actionPulseRef.current += 1;
+      document.documentElement.dataset.cbiPulse = actionPulseRef.current % 2 ? "a" : "b";
+    }, [statusMessage]);
     const [resetArmed, setResetArmed] = (0, import_react33.useState)(false);
     const [game, setGame] = (0, import_react33.useState)(null);
     const [fighter, setFighter] = (0, import_react33.useState)(null);
