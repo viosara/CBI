@@ -16531,997 +16531,1110 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const pageRef = (0, import_react33.useRef)(null);
     const anyRoomOpen = cityInteriorOpen || factoryInteriorOpen || palaceInteriorOpen || houseInteriorOpen || restaurantInteriorOpen || policeInteriorOpen || jailInteriorOpen;
     if (!hydrated) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("main", { className: "cbi-page", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "status", children: "\u062C\u0627\u0631 \u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u2026" }) }) });
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("main", { ref: pageRef, className: (screen === "home" ? "cbi-page cbi-page-home" : screen === "game" ? "cbi-page cbi-page-fight" : screen === "city" ? "cbi-page cbi-page-city" : "cbi-page") + (anyRoomOpen ? " cbi-room-open" : ""), children: [
-      localStateLimitMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "alert", className: "cbi-demo-notice", children: localStateLimitMessage }),
-      localSaveMessages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "status", className: "cbi-save-status", children: message }, message)),
-      screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-home-city-background cbi-fight-home-background", "aria-hidden": "true", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-home-fight-far", style: { backgroundImage: `url(${cbi_fight_far_default})` } }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-home-fight-mid", style: { backgroundImage: `url(${cbi_fight_mid_default})` } }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {})
-      ] }),
-      screen !== "game" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-topbar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-brand", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-            "CBI ",
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { className: "cbi-owner-name", children: "Sara Mohammed" })
-          ] })
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("main", { ref: pageRef, className: (screen === "home" ? "cbi-page cbi-page-home" : screen === "game" ? "cbi-page cbi-page-fight" : screen === "city" ? "cbi-page cbi-page-city" : "cbi-page") + (anyRoomOpen ? " cbi-room-open" : ""), children: [
+        localStateLimitMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "alert", className: "cbi-demo-notice", children: localStateLimitMessage }),
+        localSaveMessages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "status", className: "cbi-save-status", children: message }, message)),
+        screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-home-city-background cbi-fight-home-background", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-home-fight-far", style: { backgroundImage: `url(${cbi_fight_far_default})` } }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-home-fight-mid", style: { backgroundImage: `url(${cbi_fight_mid_default})` } }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {})
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mute", "aria-pressed": muted, onClick: action(() => setMuted((value) => !value)), children: muted ? "\u266B \u0627\u0644\u0635\u0648\u062A \u0645\u0643\u062A\u0648\u0645" : "\u266B \u0627\u0644\u0635\u0648\u062A \u064A\u0639\u0645\u0644" })
-      ] }),
-      screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-titlebar", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Badge, { tone: "gold", children: "CBI \xB7 Sara Mohammed" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h1", { children: [
-              "\u062F\u0648\u0644\u0629 ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { children: "CBI" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-laws-button", onClick: action(() => setLawsOpen(true)), children: [
-              "\u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646 ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { "aria-hidden": "true", children: "\xA7" })
-            ] })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-block-art", "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-demo-notice", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0646\u0633\u062E\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0643\u0648\u062F \u0648\u0627\u0644\u0628\u064A\u062A \u0648\u0627\u0644\u0631\u0635\u064A\u062F \u0645\u062D\u0641\u0648\u0638\u064A\u0646 \u0641\u064A \u0646\u0641\u0633 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0648\u0627\u0644\u062D\u0633\u0627\u0628 \u0628\u0639\u062F \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u062D\u0645\u064A\u0644. \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u0644\u064A\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0648\u0644\u0627 \u062A\u0646\u062A\u0642\u0644 \u0644\u0623\u062C\u0647\u0632\u0629 \u062A\u0627\u0646\u064A\u0629." })
-        ] })
-      ] }),
-      screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-home-layout", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-entry-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
+        screen !== "game" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-topbar", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-brand", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {}),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u062E\u062A\u0627\u0631 \u062F\u062E\u0648\u0644\u0643" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-entry-buttons", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(() => {
-              setScreen("register");
-              setStatusMessage("");
-              setIssuedRegistration(null);
-            }), children: [
-              "\u0645\u0648\u0627\u0637\u0646 \u062C\u062F\u064A\u062F ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\uFF0B" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => {
-              setScreen("citizenLogin");
-              setStatusMessage("");
-            }), children: [
-              "\u0623\u0646\u0627 \u0645\u0648\u0627\u0637\u0646 ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-deep", onClick: action(() => {
-              setScreen("rulerLogin");
-              setStatusMessage("");
-            }), children: [
-              "\u0623\u0646\u0627 \u062D\u0627\u0643\u0645 ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u25C6" })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+              "CBI ",
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { className: "cbi-owner-name", children: "Sara Mohammed" })
             ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mute", "aria-pressed": muted, onClick: action(() => setMuted((value) => !value)), children: muted ? "\u266B \u0627\u0644\u0635\u0648\u062A \u0645\u0643\u062A\u0648\u0645" : "\u266B \u0627\u0644\u0635\u0648\u062A \u064A\u0639\u0645\u0644" })
+        ] }),
+        screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-titlebar", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Badge, { tone: "gold", children: "CBI \xB7 Sara Mohammed" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h1", { children: [
+                "\u062F\u0648\u0644\u0629 ",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { children: "CBI" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-laws-button", onClick: action(() => setLawsOpen(true)), children: [
+                "\u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646 ",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { "aria-hidden": "true", children: "\xA7" })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-block-art", "aria-hidden": "true", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-demo-notice", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0646\u0633\u062E\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0643\u0648\u062F \u0648\u0627\u0644\u0628\u064A\u062A \u0648\u0627\u0644\u0631\u0635\u064A\u062F \u0645\u062D\u0641\u0648\u0638\u064A\u0646 \u0641\u064A \u0646\u0641\u0633 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0648\u0627\u0644\u062D\u0633\u0627\u0628 \u0628\u0639\u062F \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u062D\u0645\u064A\u0644. \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u0644\u064A\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0648\u0644\u0627 \u062A\u0646\u062A\u0642\u0644 \u0644\u0623\u062C\u0647\u0632\u0629 \u062A\u0627\u0646\u064A\u0629." })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-home-rulers", children: [
+        screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-home-layout", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-entry-panel", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {}),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u062E\u062A\u0627\u0631 \u062F\u062E\u0648\u0644\u0643" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-entry-buttons", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(() => {
+                setScreen("register");
+                setStatusMessage("");
+                setIssuedRegistration(null);
+              }), children: [
+                "\u0645\u0648\u0627\u0637\u0646 \u062C\u062F\u064A\u062F ",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\uFF0B" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => {
+                setScreen("citizenLogin");
+                setStatusMessage("");
+              }), children: [
+                "\u0623\u0646\u0627 \u0645\u0648\u0627\u0637\u0646 ",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-deep", onClick: action(() => {
+                setScreen("rulerLogin");
+                setStatusMessage("");
+              }), children: [
+                "\u0623\u0646\u0627 \u062D\u0627\u0643\u0645 ",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u25C6" })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-home-rulers", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square red" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u0644\u062D\u0643\u0627\u0645" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-rulers-grid", children: RULERS.map((ruler, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `cbi-ruler-card cbi-ruler-card-${index}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: ruler.label }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-ruler-image", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { style: { width: "auto", maxWidth: "100%", height: "100%", objectFit: "contain" }, src: ruler.portrait, alt: ruler.id === "ruler-sara" ? "\u0633\u0627\u0631\u0647 \u0628\u064A\u0647 \u0645\u0639 \u0642\u0637\u0647\u0627 \u0645\u0634\u0645\u0634 \u0639\u0644\u0649 \u0643\u062A\u0641\u0647\u0627" : ruler.id === "ruler-mo" ? "\u0645\u0648 \u0627\u0644\u0643\u0631\u062A\u0648\u0646\u064A \u0628\u0633\u064A\u062C\u0627\u0631\u0629 \u0641\u064A \u0641\u0645\u0647" : `\u0634\u062E\u0635\u064A\u0629 ${ruler.name} \u0627\u0644\u0643\u0631\u062A\u0648\u0646\u064A\u0629` }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: ruler.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: ruler.role })
+            ] }, ruler.id)) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-citizen-summary", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square blue" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u0644\u0645\u0648\u0627\u0637\u0646\u0648\u0646" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Badge, { tone: "green", children: cityCitizens.length })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-empty-state", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-empty-avatar", children: cityCitizens.length }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
+                  "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0641\u064A\u0647\u0627 ",
+                  cityCitizens.length,
+                  " \u0645\u0648\u0627\u0637\u0646 \u0648",
+                  emptyPlotCount,
+                  " \u0623\u0631\u0636 \u0641\u0627\u0636\u064A\u0629"
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0623\u064A \u062D\u062F \u062C\u062F\u064A\u062F \u064A\u0633\u062C\u0644 \u0628\u0627\u0633\u0645\u0647 \u0648\u0631\u0642\u0645\u0647\u060C \u0628\u064A\u0627\u062E\u062F \u0643\u0648\u062F \u064A\u0638\u0647\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u0637\u0644\u0628 \u0627\u0646\u0636\u0645\u0627\u0645\u0647 \u064A\u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629." })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-game-promo", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square gold" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0634\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0645\u0634\u0650 \u0641\u064A \u0627\u0644\u0634\u0627\u0631\u0639\u060C \u0627\u062F\u062E\u0644 \u0627\u0644\u0645\u0628\u0627\u0646\u064A \u0645\u0646 \u0623\u0628\u0648\u0627\u0628\u0647\u0627\u060C \u0648\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0645\u0648\u0627\u0637\u0646 \u0648\u0627\u0636\u063A\u0637 \u062A\u062D\u062F\u064A \u0644\u0628\u062F\u0621 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629." }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(quickPlayFight), children: [
+              "\u0627\u062F\u062E\u0644 \u0627\u0644\u0634\u0627\u0631\u0639 ",
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2197" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => setScreen("citizenLogin")), children: [
+              "\u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646 ",
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
+            ] })
+          ] })
+        ] }) }),
+        screen === "home" && lawsOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-laws-backdrop", role: "presentation", onMouseDown: (event) => {
+          if (event.target === event.currentTarget) setLawsOpen(false);
+        }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-laws-view", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-laws-title", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-laws-heading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-laws-title", children: "\u0642\u0648\u0627\u0646\u064A\u0646 \u062F\u0648\u0644\u0629 CBI" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646", onClick: action(() => setLawsOpen(false)), children: "\xD7" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-laws-content", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("pre", { className: "cbi-laws-copy", children: CBI_LAWS_TEXT }) })
+        ] }) }),
+        screen === "city" && housesOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-laws-backdrop cbi-houses-backdrop", role: "presentation", onMouseDown: (event) => {
+          if (event.target === event.currentTarget) setHousesOpen(false);
+        }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-laws-view cbi-houses-view", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-houses-title", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-laws-heading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-houses-title", children: "\u0628\u064A\u0648\u062A \u0627\u0644\u062D\u0627\u0631\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0628\u064A\u0648\u062A \u0627\u0644\u062D\u0627\u0631\u0629", onClick: action(() => setHousesOpen(false)), children: "\xD7" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-laws-content cbi-houses-content", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-houses-note", children: "\u0643\u0644 \u0645\u0648\u0627\u0637\u0646 \u0644\u0647 \u0628\u064A\u062A \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0628\u064A\u062A \u0644\u062A\u062F\u062E\u0644\u064A." }),
+            mapResidents.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-town-homes", children: mapResidents.map((owner, index) => renderTownHome(owner, index)) }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-houses-note", children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u0628\u064A\u0648\u062A. \u0623\u0648\u0644 \u0645\u0627 \u064A\u0648\u0627\u0641\u0642 \u0627\u0644\u062D\u0643\u0627\u0645 \u0639\u0644\u0649 \u0645\u0648\u0627\u0637\u0646\u060C \u0628\u064A\u062A\u0647 \u0647\u064A\u0638\u0647\u0631 \u0647\u0646\u0627." })
+          ] })
+        ] }) }),
+        screen === "register" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(backHome) }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square red" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u0644\u062D\u0643\u0627\u0645" })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u062A\u0633\u062C\u064A\u0644 \u0645\u0648\u0627\u0637\u0646 \u062C\u062F\u064A\u062F" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-rulers-grid", children: RULERS.map((ruler, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `cbi-ruler-card cbi-ruler-card-${index}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: ruler.label }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-ruler-image", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { style: { width: "auto", maxWidth: "100%", height: "100%", objectFit: "contain" }, src: ruler.portrait, alt: ruler.id === "ruler-sara" ? "\u0633\u0627\u0631\u0647 \u0628\u064A\u0647 \u0645\u0639 \u0642\u0637\u0647\u0627 \u0645\u0634\u0645\u0634 \u0639\u0644\u0649 \u0643\u062A\u0641\u0647\u0627" : ruler.id === "ruler-mo" ? "\u0645\u0648 \u0627\u0644\u0643\u0631\u062A\u0648\u0646\u064A \u0628\u0633\u064A\u062C\u0627\u0631\u0629 \u0641\u064A \u0641\u0645\u0647" : `\u0634\u062E\u0635\u064A\u0629 ${ruler.name} \u0627\u0644\u0643\u0631\u062A\u0648\u0646\u064A\u0629` }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: ruler.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: ruler.role })
-          ] }, ruler.id)) })
+          issuedRegistration ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-code-label", children: "\u0643\u0648\u062F\u0643 \u0627\u0644\u062E\u0627\u0635" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { className: "cbi-code-value", dir: "ltr", children: issuedRegistration.code }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-code-line", children: "\u062E\u062F \u0633\u0643\u0631\u064A\u0646 \u0634\u0648\u062A \u0644\u0644\u0643\u0648\u062F\u060C \u062F\u0647 \u0627\u0644\u0644\u064A \u0647\u062A\u062F\u062E\u0644 \u0628\u064A\u0647 \u0628\u0639\u062F \u0643\u062F\u0627" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-small-note", children: [
+              "\u0627\u0644\u0643\u0648\u062F \u0628\u064A\u0638\u0647\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0628\u0633 \u0648\u0645\u0634 \u0647\u064A\u062A\u0639\u0631\u0636 \u062A\u0627\u0646\u064A. \u0637\u0644\u0628\u0643 (",
+              issuedRegistration.name,
+              ") \u0627\u062A\u0646\u0632\u0644 \u0641\u064A \u0644\u0648\u062D\u0629 \u0627\u0644\u062D\u0643\u0627\u0645\u060C \u0648\u0628\u0639\u062F \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F."
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => {
+                setScreen("citizenLogin");
+                setStatusMessage("\u0637\u0644\u0628\u0643 \u0645\u0633\u062A\u0646\u064A \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0643\u0627\u0645. \u0644\u0648 \u0648\u0627\u0641\u0642\u0648\u0627\u060C \u0627\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F.");
+              }), children: [
+                "\u062A\u0645\u0627\u0645\u060C \u0643\u0645\u0644 \u0644\u0644\u062F\u062E\u0648\u0644 ",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-deep", onClick: action(backHome), children: [
+                "\u0631\u062C\u0648\u0639 \u0644\u0644\u0628\u062F\u0627\u064A\u0629 ",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2190" })
+              ] })
+            ] })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644\u0643\u060C \u0648\u0627\u0644\u0635\u0641\u062D\u0629 \u0647\u062A\u0639\u0645\u0644 \u0644\u0643 \u0643\u0648\u062F \u062E\u0627\u0635 \u0638\u0627\u0647\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629." }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0627\u0644\u0627\u0633\u0645", value: citizenName, onChange: setCitizenName, placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643", maxLength: 30 }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644", value: citizenPhone, onChange: (value) => setCitizenPhone(value.replace(/[^0-9]/g, "")), placeholder: "01xxxxxxxxx", inputMode: "numeric", maxLength: 15 }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(submitRegistration), children: [
+              "\u0633\u062C\u0644 \u0648\u0627\u0639\u0645\u0644 \u0627\u0644\u0643\u0648\u062F ",
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\uFF0B" })
+            ] }),
+            statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: "\u0627\u0644\u0643\u0648\u062F = \u062D\u0631\u0641 + 3 \u0623\u0631\u0642\u0627\u0645\u060C \u0648\u0645\u062E\u062A\u0644\u0641 \u0639\u0646 \u0643\u0644 \u0627\u0644\u0623\u0643\u0648\u0627\u062F \u0627\u0644\u0645\u0648\u062C\u0648\u062F\u0629. \u0628\u0639\u062F \u0627\u0644\u062A\u0633\u062C\u064A\u0644\u060C \u0637\u0644\u0628\u0643 \u064A\u0638\u0647\u0631 \u0644\u0644\u062D\u0643\u0627\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629." })
+          ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-citizen-summary", children: [
+        screen === "citizenLogin" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(backHome) }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square blue" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u0644\u0645\u0648\u0627\u0637\u0646\u0648\u0646" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Badge, { tone: "green", children: cityCitizens.length })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-empty-state", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-empty-avatar", children: cityCitizens.length }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-                "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0641\u064A\u0647\u0627 ",
-                cityCitizens.length,
-                " \u0645\u0648\u0627\u0637\u0646 \u0648",
-                emptyPlotCount,
-                " \u0623\u0631\u0636 \u0641\u0627\u0636\u064A\u0629"
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0623\u064A \u062D\u062F \u062C\u062F\u064A\u062F \u064A\u0633\u062C\u0644 \u0628\u0627\u0633\u0645\u0647 \u0648\u0631\u0642\u0645\u0647\u060C \u0628\u064A\u0627\u062E\u062F \u0643\u0648\u062F \u064A\u0638\u0647\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u0637\u0644\u0628 \u0627\u0646\u0636\u0645\u0627\u0645\u0647 \u064A\u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629." })
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-game-promo", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square gold" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0634\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0645\u0634\u0650 \u0641\u064A \u0627\u0644\u0634\u0627\u0631\u0639\u060C \u0627\u062F\u062E\u0644 \u0627\u0644\u0645\u0628\u0627\u0646\u064A \u0645\u0646 \u0623\u0628\u0648\u0627\u0628\u0647\u0627\u060C \u0648\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0645\u0648\u0627\u0637\u0646 \u0648\u0627\u0636\u063A\u0637 \u062A\u062D\u062F\u064A \u0644\u0628\u062F\u0621 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629." }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(quickPlayFight), children: [
-            "\u0627\u062F\u062E\u0644 \u0627\u0644\u0634\u0627\u0631\u0639 ",
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2197" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => setScreen("citizenLogin")), children: [
-            "\u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646 ",
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: "\u0627\u0643\u062A\u0628 \u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u0644\u064A \u0638\u0647\u0631 \u0644\u0643 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629. \u064A\u062C\u0628 \u0623\u0646 \u064A\u062A\u0637\u0627\u0628\u0642\u0627 \u0645\u0639\u064B\u0627." }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644", value: citizenNumber, onChange: (value) => setCitizenNumber(value.replace(/[^0-9]/g, "")), placeholder: "01xxxxxxxxx", inputMode: "numeric", maxLength: 15 }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0627\u0644\u0643\u0648\u062F", value: citizenCode, onChange: (value) => setCitizenCode(value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6)), placeholder: "\u0645\u062B\u0627\u0644: A417 \u0623\u0648 6F3A9C", maxLength: 6 }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-info-box", children: "\u0643\u0644 \u0645\u0648\u0627\u0637\u0646 \u064A\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0647 \u0648\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u0645\u0631\u062A\u0628\u0637 \u0628\u0647. \u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0645\u062D\u0641\u0648\u0638\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632." }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(signInCitizen), children: [
+            "\u062F\u062E\u0648\u0644 ",
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
-          ] })
-        ] })
-      ] }) }),
-      screen === "home" && lawsOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-laws-backdrop", role: "presentation", onMouseDown: (event) => {
-        if (event.target === event.currentTarget) setLawsOpen(false);
-      }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-laws-view", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-laws-title", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-laws-heading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-laws-title", children: "\u0642\u0648\u0627\u0646\u064A\u0646 \u062F\u0648\u0644\u0629 CBI" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646", onClick: action(() => setLawsOpen(false)), children: "\xD7" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-laws-content", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("pre", { className: "cbi-laws-copy", children: CBI_LAWS_TEXT }) })
-      ] }) }),
-      screen === "city" && housesOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-laws-backdrop cbi-houses-backdrop", role: "presentation", onMouseDown: (event) => {
-        if (event.target === event.currentTarget) setHousesOpen(false);
-      }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-laws-view cbi-houses-view", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-houses-title", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-laws-heading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-houses-title", children: "\u0628\u064A\u0648\u062A \u0627\u0644\u062D\u0627\u0631\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0628\u064A\u0648\u062A \u0627\u0644\u062D\u0627\u0631\u0629", onClick: action(() => setHousesOpen(false)), children: "\xD7" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-laws-content cbi-houses-content", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-houses-note", children: "\u0643\u0644 \u0645\u0648\u0627\u0637\u0646 \u0644\u0647 \u0628\u064A\u062A \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0628\u064A\u062A \u0644\u062A\u062F\u062E\u0644\u064A." }),
-          mapResidents.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-town-homes", children: mapResidents.map((owner, index) => renderTownHome(owner, index)) }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-houses-note", children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u0628\u064A\u0648\u062A. \u0623\u0648\u0644 \u0645\u0627 \u064A\u0648\u0627\u0641\u0642 \u0627\u0644\u062D\u0643\u0627\u0645 \u0639\u0644\u0649 \u0645\u0648\u0627\u0637\u0646\u060C \u0628\u064A\u062A\u0647 \u0647\u064A\u0638\u0647\u0631 \u0647\u0646\u0627." })
-        ] })
-      ] }) }),
-      screen === "register" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(backHome) }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square red" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u062A\u0633\u062C\u064A\u0644 \u0645\u0648\u0627\u0637\u0646 \u062C\u062F\u064A\u062F" })
-        ] }),
-        issuedRegistration ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-code-label", children: "\u0643\u0648\u062F\u0643 \u0627\u0644\u062E\u0627\u0635" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { className: "cbi-code-value", dir: "ltr", children: issuedRegistration.code }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-code-line", children: "\u062E\u062F \u0633\u0643\u0631\u064A\u0646 \u0634\u0648\u062A \u0644\u0644\u0643\u0648\u062F\u060C \u062F\u0647 \u0627\u0644\u0644\u064A \u0647\u062A\u062F\u062E\u0644 \u0628\u064A\u0647 \u0628\u0639\u062F \u0643\u062F\u0627" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-small-note", children: [
-            "\u0627\u0644\u0643\u0648\u062F \u0628\u064A\u0638\u0647\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0628\u0633 \u0648\u0645\u0634 \u0647\u064A\u062A\u0639\u0631\u0636 \u062A\u0627\u0646\u064A. \u0637\u0644\u0628\u0643 (",
-            issuedRegistration.name,
-            ") \u0627\u062A\u0646\u0632\u0644 \u0641\u064A \u0644\u0648\u062D\u0629 \u0627\u0644\u062D\u0643\u0627\u0645\u060C \u0648\u0628\u0639\u062F \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F."
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => {
-              setScreen("citizenLogin");
-              setStatusMessage("\u0637\u0644\u0628\u0643 \u0645\u0633\u062A\u0646\u064A \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0643\u0627\u0645. \u0644\u0648 \u0648\u0627\u0641\u0642\u0648\u0627\u060C \u0627\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F.");
-            }), children: [
-              "\u062A\u0645\u0627\u0645\u060C \u0643\u0645\u0644 \u0644\u0644\u062F\u062E\u0648\u0644 ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-deep", onClick: action(backHome), children: [
-              "\u0631\u062C\u0648\u0639 \u0644\u0644\u0628\u062F\u0627\u064A\u0629 ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2190" })
-            ] })
-          ] })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644\u0643\u060C \u0648\u0627\u0644\u0635\u0641\u062D\u0629 \u0647\u062A\u0639\u0645\u0644 \u0644\u0643 \u0643\u0648\u062F \u062E\u0627\u0635 \u0638\u0627\u0647\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629." }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0627\u0644\u0627\u0633\u0645", value: citizenName, onChange: setCitizenName, placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643", maxLength: 30 }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644", value: citizenPhone, onChange: (value) => setCitizenPhone(value.replace(/[^0-9]/g, "")), placeholder: "01xxxxxxxxx", inputMode: "numeric", maxLength: 15 }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(submitRegistration), children: [
-            "\u0633\u062C\u0644 \u0648\u0627\u0639\u0645\u0644 \u0627\u0644\u0643\u0648\u062F ",
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\uFF0B" })
           ] }),
           statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: "\u0627\u0644\u0643\u0648\u062F = \u062D\u0631\u0641 + 3 \u0623\u0631\u0642\u0627\u0645\u060C \u0648\u0645\u062E\u062A\u0644\u0641 \u0639\u0646 \u0643\u0644 \u0627\u0644\u0623\u0643\u0648\u0627\u062F \u0627\u0644\u0645\u0648\u062C\u0648\u062F\u0629. \u0628\u0639\u062F \u0627\u0644\u062A\u0633\u062C\u064A\u0644\u060C \u0637\u0644\u0628\u0643 \u064A\u0638\u0647\u0631 \u0644\u0644\u062D\u0643\u0627\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629." })
-        ] })
-      ] }),
-      screen === "citizenLogin" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(backHome) }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square blue" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: "\u0627\u0643\u062A\u0628 \u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u0644\u064A \u0638\u0647\u0631 \u0644\u0643 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629. \u064A\u062C\u0628 \u0623\u0646 \u064A\u062A\u0637\u0627\u0628\u0642\u0627 \u0645\u0639\u064B\u0627." }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644", value: citizenNumber, onChange: (value) => setCitizenNumber(value.replace(/[^0-9]/g, "")), placeholder: "01xxxxxxxxx", inputMode: "numeric", maxLength: 15 }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0627\u0644\u0643\u0648\u062F", value: citizenCode, onChange: (value) => setCitizenCode(value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6)), placeholder: "\u0645\u062B\u0627\u0644: A417 \u0623\u0648 6F3A9C", maxLength: 6 }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-info-box", children: "\u0643\u0644 \u0645\u0648\u0627\u0637\u0646 \u064A\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0647 \u0648\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u0645\u0631\u062A\u0628\u0637 \u0628\u0647. \u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0645\u062D\u0641\u0648\u0638\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632." }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(signInCitizen), children: [
-          "\u062F\u062E\u0648\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
-        ] }),
-        statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-preview-box", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0645\u0639\u0627\u064A\u0646\u0629 \u0635\u0627\u0646\u0639 \u0627\u0644\u0634\u062E\u0635\u064A\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0645\u0646 \u062F\u0648\u0646 \u0631\u0642\u0645 \u062D\u0642\u064A\u0642\u064A. \u0647\u0630\u0627 \u0644\u0627 \u064A\u0646\u0634\u0626 \u062D\u0633\u0627\u0628\u064B\u0627 \u0648\u0644\u0627 \u064A\u0636\u064A\u0641 \u0645\u0648\u0627\u0637\u0646\u064B\u0627." }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-deep", onClick: action(previewCitizen), children: [
-            "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0641\u0642\u0637 ",
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2726" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-preview-box", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0645\u0639\u0627\u064A\u0646\u0629 \u0635\u0627\u0646\u0639 \u0627\u0644\u0634\u062E\u0635\u064A\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0645\u0646 \u062F\u0648\u0646 \u0631\u0642\u0645 \u062D\u0642\u064A\u0642\u064A. \u0647\u0630\u0627 \u0644\u0627 \u064A\u0646\u0634\u0626 \u062D\u0633\u0627\u0628\u064B\u0627 \u0648\u0644\u0627 \u064A\u0636\u064A\u0641 \u0645\u0648\u0627\u0637\u0646\u064B\u0627." }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-deep", onClick: action(previewCitizen), children: [
+              "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0641\u0642\u0637 ",
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2726" })
+            ] })
           ] })
-        ] })
-      ] }),
-      screen === "creator" && account && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-creator-screen", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(() => setScreen(account.kind === "ruler" ? "city" : "citizenLogin")) }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square red" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u0639\u0645\u0644 \u0634\u062E\u0635\u064A\u062A\u0643" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Badge, { tone: isPreviewAccount ? "gold" : "green", children: isPreviewAccount ? "\u0645\u0639\u0627\u064A\u0646\u0629 \u0641\u0642\u0637" : "\u062A\u0645 \u0642\u0628\u0648\u0644 \u0627\u0644\u0631\u0642\u0645" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: isPreviewAccount ? "\u0645\u0639\u0627\u064A\u0646\u0629 \u0641\u0642\u0637\u060C \u0644\u0627 \u064A\u0648\u062C\u062F \u0631\u0642\u0645 \u062D\u0642\u064A\u0642\u064A. \u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0645\u0644\u0627\u0645\u062D \u0648\u0634\u0648\u0641 \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u062A\u062A\u063A\u064A\u0631 \u0645\u0628\u0627\u0634\u0631\u0629." : `\u0623\u0647\u0644\u064B\u0627 ${account.name}. \u0627\u062E\u062A\u0627\u0631 \u0645\u0644\u0627\u0645\u062D\u0643\u060C \u062B\u0645 \u0627\u062D\u0641\u0638\u0647\u0627.` }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-creator-layout", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-creator-preview", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-large-avatar", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: account.name }),
-              account.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SaraFigure, { className: "cbi-creator-figure" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: visibleProfile })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0645\u0639\u0627\u064A\u0646\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0628\u0627\u0634\u0631\u0629" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0628\u062A\u0634\u0648\u0641 \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u0628\u0627\u0644\u062D\u062C\u0645 \u0627\u0644\u0643\u0627\u0645\u0644 \u0648\u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631\u0627\u062A \u0628\u062A\u062A\u063A\u064A\u0631 \u0641\u0648\u0631\u064B\u0627" })
+        screen === "creator" && account && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-creator-screen", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(() => setScreen(account.kind === "ruler" ? "city" : "citizenLogin")) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square red" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u0639\u0645\u0644 \u0634\u062E\u0635\u064A\u062A\u0643" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Badge, { tone: isPreviewAccount ? "gold" : "green", children: isPreviewAccount ? "\u0645\u0639\u0627\u064A\u0646\u0629 \u0641\u0642\u0637" : "\u062A\u0645 \u0642\u0628\u0648\u0644 \u0627\u0644\u0631\u0642\u0645" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-creator-controls", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-creator-group", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u0634\u0639\u0631" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u062A\u0633\u0631\u064A\u062D\u0629 \u0627\u0644\u0634\u0639\u0631", value: currentProfile.hairStyle, onChange: (value) => updateProfile({ hairStyle: value }), options: HAIR_STYLE_OPTIONS.filter((option) => hairStyleAllowedForCharacter(account.id, option.value)) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0644\u0648\u0646 \u0627\u0644\u0634\u0639\u0631", value: currentProfile.hairColor, onChange: (value) => updateProfile({ hairColor: value }), options: [{ value: "#6b432b", label: "\u0628\u0646\u064A" }, { value: "#30251f", label: "\u0623\u0633\u0648\u062F" }, { value: "#a96d3d", label: "\u0643\u0633\u062A\u0646\u0627\u0626\u064A" }, { value: "#d3a45d", label: "\u0623\u0634\u0642\u0631" }] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-creator-note", children: "\u0661\u0665 \u062A\u0633\u0631\u064A\u062D\u0629 \xD7 \u0664 \u0623\u0644\u0648\u0627\u0646 \u0634\u0639\u0631\u060C \u0628\u0623\u0634\u0643\u0627\u0644 \u0645\u0631\u0633\u0648\u0645\u0629 \u0628\u0646\u0641\u0633 \u0637\u0627\u0628\u0639 \u0627\u0644\u0644\u0639\u0628\u0629." })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: isPreviewAccount ? "\u0645\u0639\u0627\u064A\u0646\u0629 \u0641\u0642\u0637\u060C \u0644\u0627 \u064A\u0648\u062C\u062F \u0631\u0642\u0645 \u062D\u0642\u064A\u0642\u064A. \u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0645\u0644\u0627\u0645\u062D \u0648\u0634\u0648\u0641 \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u062A\u062A\u063A\u064A\u0631 \u0645\u0628\u0627\u0634\u0631\u0629." : `\u0623\u0647\u0644\u064B\u0627 ${account.name}. \u0627\u062E\u062A\u0627\u0631 \u0645\u0644\u0627\u0645\u062D\u0643\u060C \u062B\u0645 \u0627\u062D\u0641\u0638\u0647\u0627.` }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-creator-layout", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-creator-preview", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-large-avatar", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: account.name }),
+                account.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SaraFigure, { className: "cbi-creator-figure" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: visibleProfile })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0645\u0639\u0627\u064A\u0646\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0628\u0627\u0634\u0631\u0629" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0628\u062A\u0634\u0648\u0641 \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u0628\u0627\u0644\u062D\u062C\u0645 \u0627\u0644\u0643\u0627\u0645\u0644 \u0648\u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631\u0627\u062A \u0628\u062A\u062A\u063A\u064A\u0631 \u0641\u0648\u0631\u064B\u0627" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-creator-group", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u0648\u062C\u0647" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0644\u0648\u0646 \u0627\u0644\u0628\u0634\u0631\u0629", value: currentProfile.skinTone, onChange: (value) => updateProfile({ skinTone: value }), options: [{ value: "#f2c9aa", label: "\u0641\u0627\u062A\u062D" }, { value: "#d99a6c", label: "\u0645\u062A\u0648\u0633\u0637" }, { value: "#8d5b3e", label: "\u062F\u0627\u0643\u0646" }] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0634\u0643\u0644 \u0627\u0644\u0639\u064A\u0646\u064A\u0646", value: currentProfile.eyes, onChange: (value) => updateProfile({ eyes: value }), options: [{ value: "round", label: "\u062F\u0627\u0626\u0631\u064A\u0629" }, { value: "almond", label: "\u0644\u0648\u0632\u064A\u0629" }] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0644\u062D\u064A\u0629 \u062E\u0641\u064A\u0641\u0629", value: currentProfile.stubble ? "yes" : "no", onChange: (value) => updateProfile({ stubble: value === "yes" }), options: [{ value: "no", label: "\u0628\u062F\u0648\u0646" }, { value: "yes", label: "\u062E\u0641\u064A\u0641\u0629" }] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-creator-note", children: "\u0644\u0648\u0646 \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0645\u062A\u0627\u062D \u0628\u0646\u064A \u0648\u0627\u062D\u062F. \u0627\u0644\u062D\u0648\u0627\u062C\u0628 \u0645\u062F\u0645\u062C\u0629 \u0641\u064A \u0631\u0633\u0645\u062A\u064A \u0627\u0644\u0639\u064A\u0646\u060C \u0648\u0627\u0644\u0641\u0645 \u0648\u0627\u0644\u0623\u0646\u0641 \u0641\u064A \u0637\u0628\u0642\u0629 \u0648\u062C\u0647 \u0648\u0627\u062D\u062F\u0629." })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-creator-controls", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-creator-group", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u0634\u0639\u0631" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u062A\u0633\u0631\u064A\u062D\u0629 \u0627\u0644\u0634\u0639\u0631", value: currentProfile.hairStyle, onChange: (value) => updateProfile({ hairStyle: value }), options: HAIR_STYLE_OPTIONS.filter((option) => hairStyleAllowedForCharacter(account.id, option.value)) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0644\u0648\u0646 \u0627\u0644\u0634\u0639\u0631", value: currentProfile.hairColor, onChange: (value) => updateProfile({ hairColor: value }), options: [{ value: "#6b432b", label: "\u0628\u0646\u064A" }, { value: "#30251f", label: "\u0623\u0633\u0648\u062F" }, { value: "#a96d3d", label: "\u0643\u0633\u062A\u0646\u0627\u0626\u064A" }, { value: "#d3a45d", label: "\u0623\u0634\u0642\u0631" }] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-creator-note", children: "\u0661\u0665 \u062A\u0633\u0631\u064A\u062D\u0629 \xD7 \u0664 \u0623\u0644\u0648\u0627\u0646 \u0634\u0639\u0631\u060C \u0628\u0623\u0634\u0643\u0627\u0644 \u0645\u0631\u0633\u0648\u0645\u0629 \u0628\u0646\u0641\u0633 \u0637\u0627\u0628\u0639 \u0627\u0644\u0644\u0639\u0628\u0629." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-creator-group", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u0648\u062C\u0647" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0644\u0648\u0646 \u0627\u0644\u0628\u0634\u0631\u0629", value: currentProfile.skinTone, onChange: (value) => updateProfile({ skinTone: value }), options: [{ value: "#f2c9aa", label: "\u0641\u0627\u062A\u062D" }, { value: "#d99a6c", label: "\u0645\u062A\u0648\u0633\u0637" }, { value: "#8d5b3e", label: "\u062F\u0627\u0643\u0646" }] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0634\u0643\u0644 \u0627\u0644\u0639\u064A\u0646\u064A\u0646", value: currentProfile.eyes, onChange: (value) => updateProfile({ eyes: value }), options: [{ value: "round", label: "\u062F\u0627\u0626\u0631\u064A\u0629" }, { value: "almond", label: "\u0644\u0648\u0632\u064A\u0629" }] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0644\u062D\u064A\u0629 \u062E\u0641\u064A\u0641\u0629", value: currentProfile.stubble ? "yes" : "no", onChange: (value) => updateProfile({ stubble: value === "yes" }), options: [{ value: "no", label: "\u0628\u062F\u0648\u0646" }, { value: "yes", label: "\u062E\u0641\u064A\u0641\u0629" }] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-creator-note", children: "\u0644\u0648\u0646 \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0645\u062A\u0627\u062D \u0628\u0646\u064A \u0648\u0627\u062D\u062F. \u0627\u0644\u062D\u0648\u0627\u062C\u0628 \u0645\u062F\u0645\u062C\u0629 \u0641\u064A \u0631\u0633\u0645\u062A\u064A \u0627\u0644\u0639\u064A\u0646\u060C \u0648\u0627\u0644\u0641\u0645 \u0648\u0627\u0644\u0623\u0646\u0641 \u0641\u064A \u0637\u0628\u0642\u0629 \u0648\u062C\u0647 \u0648\u0627\u062D\u062F\u0629." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-creator-group", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u0645\u0644\u0627\u0628\u0633 \u0648\u0627\u0644\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0627\u0644\u0623\u0637\u0642\u0645", value: currentOutfitChoice, onChange: chooseClothing, options: [...BASE_OUTFITS.map((item) => ({ value: item.id, label: item.name })), ...SHEET_OUTFITS.filter((item) => outfitAllowedForCharacter(account.id, item.style)).map((item) => ({ value: item.id, label: item.name })), ...currentUnlocked.map((item) => ({ value: item.id, label: item.name }))] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-everyday-color-picker", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0632\u064A \u0627\u0644\u064A\u0648\u0645\u064A" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-everyday-color-row", role: "radiogroup", "aria-label": "\u0627\u062E\u062A\u064A\u0627\u0631 \u0644\u0648\u0646 \u0627\u0644\u0632\u064A \u0627\u0644\u064A\u0648\u0645\u064A", children: EVERYDAY_COLORS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-everyday-color-choice", role: "radio", "aria-checked": currentProfile.clothesStyle === "everyday" && currentProfile.clothesColor === item.color, "aria-label": item.name, onClick: action(() => chooseEverydayColor(item.color)), children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { style: { backgroundColor: item.color } }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: item.name })
+                  ] }, item.id)) })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0631\u0641\u064A\u0642 \u0627\u0644\u0643\u062A\u0641\u060C \u0644\u0644\u0632\u064A\u0646\u0629 \u0641\u0642\u0637", value: currentProfile.pet !== void 0 ? currentProfile.pet || "none" : pets[account.id] || "none", onChange: (value) => updateProfile({ pet: value === "none" ? "" : value }), options: [{ value: "none", label: "\u0628\u062F\u0648\u0646" }, { value: "cat", label: "\u0642\u0637\u0629" }, { value: "dog", label: "\u0643\u0644\u0628" }, { value: "rabbit", label: "\u0623\u0631\u0646\u0628" }, { value: "hamster", label: "\u0647\u0627\u0645\u0633\u062A\u0631" }, { value: "duck", label: "\u0628\u0637\u0629" }] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0633\u0644\u0633\u0644\u0629", value: currentProfile.chain ? "chain" : "none", onChange: (value) => updateProfile({ chain: value === "chain" }), options: [{ value: "none", label: "\u0628\u062F\u0648\u0646" }, { value: "chain", label: "\u0633\u0644\u0633\u0644\u0629" }] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-creator-note", children: "\u0661\u0660 \u0644\u0628\u0633\u0627\u062A \u0628\u0623\u0644\u0648\u0627\u0646 \u0648\u0623\u0634\u0643\u0627\u0644 \u0645\u062E\u062A\u0644\u0641\u0629. \u0627\u0644\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A \u0634\u0643\u0644\u064A\u0629\u060C \u0648\u0631\u0641\u064A\u0642 \u0627\u0644\u0643\u062A\u0641 \u0644\u0627 \u064A\u0636\u064A\u0641 \u062D\u064A\u0648\u0627\u0646\u064B\u0627 \u0644\u062D\u0633\u0627\u0628\u0643." })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red cbi-save-button", onClick: action(saveCharacter), children: [
+            "\u0627\u062D\u0641\u0638 \u0634\u062E\u0635\u064A\u062A\u064A ",
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2713" })
+          ] }),
+          statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: "\u0634\u062E\u0635\u064A\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0639 \u0628\u0627\u0642\u064A \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062F\u064A\u0646\u0629." })
+        ] }),
+        screen === "city" && account && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-screen cbi-stories-city", "aria-label": "\u0645\u062F\u064A\u0646\u0629 CBI", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-turn-device-screen", role: "status", "aria-live": "polite", "aria-labelledby": "cbi-turn-device-title", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-turn-device-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device-brand", children: "CBI \xB7 \u0634\u0627\u0631\u0639 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-turn-device-art", "aria-hidden": "true", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device cbi-turn-device-portrait", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device-arrow", children: "\u21BB" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device cbi-turn-device-landscape", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-creator-group", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u0645\u0644\u0627\u0628\u0633 \u0648\u0627\u0644\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0627\u0644\u0623\u0637\u0642\u0645", value: currentOutfitChoice, onChange: chooseClothing, options: [...BASE_OUTFITS.map((item) => ({ value: item.id, label: item.name })), ...SHEET_OUTFITS.filter((item) => outfitAllowedForCharacter(account.id, item.style)).map((item) => ({ value: item.id, label: item.name })), ...currentUnlocked.map((item) => ({ value: item.id, label: item.name }))] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-everyday-color-picker", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0632\u064A \u0627\u0644\u064A\u0648\u0645\u064A" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-everyday-color-row", role: "radiogroup", "aria-label": "\u0627\u062E\u062A\u064A\u0627\u0631 \u0644\u0648\u0646 \u0627\u0644\u0632\u064A \u0627\u0644\u064A\u0648\u0645\u064A", children: EVERYDAY_COLORS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-everyday-color-choice", role: "radio", "aria-checked": currentProfile.clothesStyle === "everyday" && currentProfile.clothesColor === item.color, "aria-label": item.name, onClick: action(() => chooseEverydayColor(item.color)), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { style: { backgroundColor: item.color } }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: item.name })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-turn-device-title", children: "\u0644\u0641\u0651\u064A \u0627\u0644\u062A\u0627\u0628\u0644\u062A \u0628\u0627\u0644\u0639\u0631\u0636" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0644\u0644\u0639\u0628\u0629 \u0628\u062A\u0634\u062A\u063A\u0644 \u0628\u0627\u0644\u0639\u0631\u0636. \u0644\u0641\u064A \u062C\u0647\u0627\u0632\u0643 \u0639\u0634\u0627\u0646 \u062A\u0643\u0645\u0651\u0644\u064A \u0627\u0644\u0644\u0639\u0628." })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-topline", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-identity", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-city-mark", "aria-hidden": "true", children: "\u25A6" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "CBI \xB7 Sara Mohammed" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
+                  "\u0623\u0647\u0644\u064B\u0627 \u064A\u0627 ",
+                  account.name
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: account.kind === "ruler" ? account.role : "\u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632" })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-account", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-oms", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0627\u0644\u0631\u0635\u064A\u062F" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { children: formatOMS(mainAccountBalance) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-inbox-button", "aria-label": `\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0632\u064A\u0627\u0631\u0629\u060C ${pendingOwnerVisits.length} \u062C\u062F\u064A\u062F\u0629`, onClick: () => setVisitInboxOpen(true), children: [
+                "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0632\u064A\u0627\u0631\u0629",
+                pendingOwnerVisits.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: pendingOwnerVisits.length })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-inbox-button cbi-city-houses-button", onClick: () => setHousesOpen(true), children: "\u0628\u064A\u0648\u062A \u0627\u0644\u062D\u0627\u0631\u0629" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-exit", onClick: action(backHome), children: "\u062E\u0631\u0648\u062C" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-needs", "aria-label": "\u0627\u062D\u062A\u064A\u0627\u062C\u0627\u062A\u0643", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NeedMeter, { label: "\u0627\u0644\u0637\u0627\u0642\u0629", value: currentNeeds.energy }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NeedMeter, { label: "\u0627\u0644\u062C\u0648\u0639", value: currentNeeds.hunger }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NeedMeter, { label: "\u0627\u0644\u0639\u0637\u0634", value: currentNeeds.thirst })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-messages-launch", onClick: action(openMessages), "aria-label": `\u0627\u0644\u0631\u0633\u0627\u0626\u0644\u060C ${unreadMessageCount} \u063A\u064A\u0631 \u0645\u0642\u0631\u0648\u0621\u0629`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { "aria-hidden": "true", children: "\u2709" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: unreadMessageCount })
+          ] }),
+          (currentShift || jailSeconds > 0) && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-alerts", children: [
+            currentShift && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+              "\u0648\u0631\u062F\u064A\u0629 ",
+              currentShift.place === "factory" ? currentShift.factoryLine === "pepsi" ? "\u0628\u064A\u0628\u0633\u064A" : currentShift.factoryLine === "indomie" ? "\u0625\u0646\u062F\u0648\u0645\u064A" : "\u0627\u0644\u0645\u0635\u0646\u0639" : currentShift.place === "restaurant" ? "\u0645\u0637\u0639\u0645 \u0627\u0644\u0634\u0627\u0648\u0631\u0645\u0627" : "\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A",
+              "\u060C \u0628\u0627\u0642\u064A ",
+              formatTime(nowSeconds)
+            ] }),
+            jailSeconds > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+              "\u0627\u0644\u0633\u062C\u0646 \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u060C \u0628\u0627\u0642\u064A ",
+              formatTime(jailSeconds)
+            ] })
+          ] }),
+          statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-map-heading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0634\u0648\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: cityStreetView === "main" ? "\u0627\u0644\u0634\u0627\u0631\u0639 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u060C \u0627\u0633\u062A\u062E\u062F\u0645 \u0633\u0647\u0645 \u0627\u0644\u062D\u0627\u0631\u0629 \u0639\u0646\u062F \u0627\u0644\u062A\u0642\u0627\u0637\u0639" : cityStreetView === "left" ? "\u0627\u0644\u062D\u0627\u0631\u0629 \u0627\u0644\u064A\u0633\u0631\u0649\u060C \u0627\u0645\u0634\u0650 \u062D\u062A\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0634\u0627\u0631\u0639 \u0622\u062E\u0631" : "\u0627\u0644\u062D\u0627\u0631\u0629 \u0627\u0644\u064A\u0645\u0646\u0649\u060C \u0627\u0645\u0634\u0650 \u062D\u062A\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0634\u0627\u0631\u0639 \u0622\u062E\u0631" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-map cbi-town-map cbi-dollhouse-map cbi-isometric-map cbi-side-on-map", ref: cityMapRef, role: "region", "aria-label": `\u0634\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI ${cityStreetView === "main" ? "\u0627\u0644\u0631\u0626\u064A\u0633\u064A" : cityStreetView === "left" ? "\u0627\u0644\u0641\u0631\u0639\u064A \u0627\u0644\u0623\u064A\u0633\u0631" : "\u0627\u0644\u0641\u0631\u0639\u064A \u0627\u0644\u0623\u064A\u0645\u0646"}\u060C \u0627\u0645\u0634 \u0625\u0644\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u062D\u0627\u0631\u0629`, onWheel: onCityWheel, onPointerDown: onCityPointerDown, onPointerMove: onCityPointerMove, onPointerUp: onCityPointerUp, onPointerCancel: onCityPointerUp, onClickCapture: onCityClickCapture, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-map-world cbi-side-on-world", ref: cityWorldRef, style: { transform: `translate3d(${cityView.panX}px, ${cityView.panY}px, 0) scale(${cityView.scale})`, "--cbi-street-len": `${STREET_HOUSE_START + Math.max(1, streetResidents.length) * STREET_HOUSE_STEP + STREET_FACADES.length * STREET_FACADE_STEP + 240}px`, "--cbi-housing-w": `${streetResidents.length === 0 ? 0 : STREET_HOUSE_START + streetResidents.length * STREET_HOUSE_STEP}px` }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-far", "aria-hidden": "true" }, cityStreetView),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-curb", "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-road", "aria-hidden": "true" }),
+            Math.abs(cityWalkerPosition.y - 86) < 9 && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-junction-turns route-${cityStreetView}`, "aria-label": "\u0627\u062E\u062A\u0627\u0631 \u0634\u0627\u0631\u0639\u064B\u0627 \u062C\u0627\u0646\u0628\u064A\u064B\u0627", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "turn-left", "aria-label": "\u0627\u0646\u0639\u0637\u0641 \u064A\u0633\u0627\u0631\u064B\u0627 \u0625\u0644\u0649 \u0634\u0627\u0631\u0639 \u062C\u0627\u0646\u0628\u064A", onClick: (event) => {
+                event.stopPropagation();
+                turnToStreet(cityStreetView === "main" ? "left" : cityStreetView === "left" ? "main" : "left");
+              }, children: [
+                "\u2190",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u062D\u0627\u0631\u0629" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "turn-right", "aria-label": "\u0627\u0646\u0639\u0637\u0641 \u064A\u0645\u064A\u0646\u064B\u0627 \u0625\u0644\u0649 \u0634\u0627\u0631\u0639 \u062C\u0627\u0646\u0628\u064A", onClick: (event) => {
+                event.stopPropagation();
+                turnToStreet(cityStreetView === "main" ? "right" : cityStreetView === "right" ? "main" : "right");
+              }, children: [
+                "\u2192",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u062D\u0627\u0631\u0629" })
+              ] })
+            ] }),
+            nearbyDoor && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-enter-prompt", style: { left: `${cityWalkerPosition.x}%`, top: `calc(${cityWalkerPosition.y}% - 17vh)` }, "aria-label": `${nearbyDoor.classList.contains("cbi-map-challenger") ? "\u062A\u062D\u062F\u0649" : "\u0627\u062F\u062E\u0644"} ${nearbyDoor.getAttribute("aria-label") || ""}`, onPointerDown: (event) => event.stopPropagation(), onClick: (event) => {
+              event.stopPropagation();
+              nearbyDoor.click();
+              setNearbyDoor(null);
+            }, children: nearbyDoor.classList.contains("cbi-map-challenger") ? "\u062A\u062D\u062F\u0649" : "\u0627\u062F\u062E\u0644" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-lane cbi-town-road-vertical road-west", "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-lane cbi-town-road-vertical road-east", "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-lane cbi-town-road-horizontal lane-main", "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-lane cbi-town-road-horizontal lane-south", "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-map-town-name", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0645\u062F\u064A\u0646\u0629 CBI" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0634\u0648\u0627\u0631\u0639 \u0645\u0641\u062A\u0648\u062D\u0629 \xB7 \u0627\u0644\u0628\u064A\u0648\u062A \u0648\u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062F\u062E\u0648\u0644" })
+            ] }),
+            streetResidents.map((owner, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", "data-house-id": owner.id, className: `cbi-street-house ${HOUSE_SHAPES[index * 2 % 3]} ${owner.id === account.id ? "is-owned" : ""} ${pets[owner.id] ? "has-pet" : ""}`, style: { left: `${STREET_HOUSE_START + index * STREET_HOUSE_STEP}px`, "--cbi-house-roof": HOUSE_ROOFS[index % 4] }, onClick: action(() => openHouse(owner.id, owner.name)), "aria-label": `\u0628\u064A\u062A ${owner.name}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-town-sign", children: owner.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-town-house-art cbi-street-house-v4", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-yard" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-path" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-tree", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-bush" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-roof-v4" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-wall-v4", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-win win-l" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-win win-r" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-door-v4" })
+                  ] })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-home-resident", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: streetCharacterProfile(cityAvatarProfile(owner.id, owner.name, profiles, pets), index), view: "three-quarter", className: "cbi-town-resident-avatar" }) }),
+              pets[owner.id] && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-home-pet", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ChibiCat, { variant: "mishmish" }) })
+            ] }, owner.id)),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-housing-backdrop", "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-street-shops", children: [
+              STREET_FACADES.map((shop, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: `cbi-street-facade cbi-fa-${shop.art}`, style: { left: `${index * STREET_FACADE_STEP}px` }, onClick: action(() => shop.project ? openProject(shop.project) : openCityPlace(shop.place)), "aria-label": shop.name, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: FACADE_ART[shop.art] } }) }, shop.id)),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-mario", style: { left: `${STREET_FACADES.length * STREET_FACADE_STEP}px`, top: "64%" }, onClick: action(() => openCityPlace("mario")), "aria-label": "\u0645\u0627\u0631\u064A\u0648\u060C \u062E\u0645\u0633\u0629 OMS \u0644\u0643\u0644 \u0639\u0645\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0627\u0631\u064A\u0648 \xB7 \u0665 OMS" }) }),
+              FIGHTS_ENABLED && streetChallengers.map((citizen, index) => {
+                const stops = [{ left: 26, top: 86 }, { left: 54, top: 86 }, { left: 77, top: 86 }];
+                const point = stops[index];
+                return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", "data-citizen-id": citizen.id, className: `cbi-map-hotspot cbi-map-challenger ${nearbyDoor?.dataset.citizenId === citizen.id ? "is-ready" : ""}`, style: { left: `${point.left}%`, top: `${point.top}%` }, onClick: action(() => {
+                  if (nearbyDoor?.dataset.citizenId !== citizen.id) {
+                    setStatusMessage(`\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 ${citizen.name} \u0644\u0628\u062F\u0621 \u0627\u0644\u062A\u062D\u062F\u064A.`);
+                    return;
+                  }
+                  challengeCitizen(citizen);
+                }), "aria-label": `\u0645\u0648\u0627\u0637\u0646 ${citizen.name}\u060C \u0627\u0642\u062A\u0631\u0628 \u0648\u0627\u0636\u063A\u0637 \u062A\u062D\u062F\u064A`, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-map-tag ${streetChallengerTagClass(point.left)}`, children: citizen.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: streetCharacterProfile(cityAvatarProfile(citizen.id, citizen.name, profiles, pets), index), view: "three-quarter", className: "cbi-map-challenger-avatar" })
+                ] }, `challenge-${citizen.id}`);
+              }),
+              Array.from({ length: Math.min(mapEmptyLotCount, 5) }, (_2, index) => {
+                const lots = [{ left: 12, top: 82 }, { left: 31, top: 91 }, { left: 69, top: 89 }, { left: 86, top: 83 }, { left: 94, top: 71 }];
+                const point = lots[index];
+                return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-empty-lot", style: { left: `${point.left}%`, top: `${point.top}%` }, children: "\u0623\u0631\u0636 \u0645\u062A\u0627\u062D\u0629" }, `empty-lot-${index}`);
+              }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-park-cats", "aria-label": "\u0642\u0637\u0637 \u0627\u0644\u062D\u064A \u062A\u062A\u062C\u0648\u0644 \u0642\u0631\u0628 \u0627\u0644\u062D\u062F\u064A\u0642\u0629", children: strays.map((stray, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: `cbi-map-cat cbi-stray-${stray.id}`, style: { left: `${index * 34}%` }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: stray.name }),
+                stray.variant === "dog" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "dog", className: "cbi-street-animal" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "cat", className: `cbi-street-animal ${stray.variant === "kitten" ? "is-small" : ""}` })
+              ] }, stray.id)) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-park-label", children: "\u062D\u062F\u064A\u0642\u0629 \u0627\u0644\u062D\u064A" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-ruler-cars", "aria-label": "\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u062D\u0643\u0627\u0645 \u0641\u064A \u0645\u0631\u0622\u0628 \u0627\u0644\u0642\u0635\u0631" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-walker mode-${rideMode} facing-${cityWalkerDirection}${cityEntryAnimation ? " is-entering-home" : ""}`, style: { left: `${cityWalkerPosition.x}%`, top: `${cityWalkerPosition.y}%` }, "aria-hidden": "true", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag cbi-walker-name", children: account.name }),
+              rideMode === "walk" ? account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WalkerArt, { walking: cityWalkerWalking, direction: cityWalkerDirection }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, facing: cityWalkerDirection, walking: cityWalkerWalking, className: "cbi-walker-avatar" }) : rideMode === "car" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-rider-car", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: visibleProfile, className: "cbi-car-rider-avatar", walking: cityWalkerWalking }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: "car", color: currentRulerCar?.color })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-rider-bike", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: visibleProfile, className: "cbi-bike-rider-avatar", walking: cityWalkerWalking }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: rideMode, color: "#7d9992" })
+              ] })
+            ] })
+          ] }) }),
+          account && heldItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(HeldBar, { items: heldItems, onRemove: removeHeldItem, onUse: useHeldItem }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: `cbi-city-navigation cbi-side-on-controls ${streetControlsOpen ? "is-open" : ""}`, "aria-label": "\u062A\u062D\u0643\u0645 \u0627\u0644\u062D\u0631\u0643\u0629", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-controls-toggle", "aria-expanded": streetControlsOpen, onClick: () => setStreetControlsOpen((open) => !open), "aria-label": streetControlsOpen ? "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u062D\u0643\u0645" : "\u0641\u062A\u062D \u0627\u0644\u062A\u062D\u0643\u0645", children: "\u2630" }),
+            streetControlsOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-controls-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-nav-copy", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u062A\u062D\u0631\u0643 \u0641\u064A \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634\u0650 \u0639\u0644\u0649 \u0627\u0644\u0634\u0648\u0627\u0631\u0639 \u0627\u0644\u0645\u0639\u0628\u062F\u0629 \u0628\u064A\u0646 \u0627\u0644\u0628\u064A\u0648\u062A. \u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0645\u0628\u0646\u0649 \u0644\u0641\u062A\u062D\u0647. \u0627\u0633\u062D\u0628 \u0644\u0644\u062E\u0631\u064A\u0637\u0629\u060C \u0648\u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0639\u062C\u0644\u0629 \u0623\u0648 \u0625\u0635\u0628\u0639\u064A\u0646 \u0644\u0644\u062A\u0643\u0628\u064A\u0631." })
+              ] }),
+              account.kind !== "ruler" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0648\u0633\u064A\u0644\u0629 \u0627\u0644\u062D\u0631\u0643\u0629", value: rideMode, onChange: (value) => setRideMode(value), options: [{ value: "walk", label: "\u0645\u0634\u064A" }, { value: "bicycle", label: "\u062F\u0631\u0627\u062C\u0629" }, { value: "motorcycle", label: "\u0645\u0648\u062A\u0648\u0633\u064A\u0643\u0644" }] }) : rideMode === "car" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: leaveVehicle, children: "\u0627\u0646\u0632\u0644 \u0645\u0646 \u0627\u0644\u0639\u0631\u0628\u064A\u0629" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-city-nav-copy", children: "\u0633\u064A\u0627\u0631\u062A\u0643 \u0627\u0644\u0641\u0627\u062E\u0631\u0629 \u0641\u064A \u062C\u0631\u0627\u062C \u0627\u0644\u0642\u0635\u0631. \u0627\u0645\u0634\u0650 \u0644\u0644\u0642\u0635\u0631 \u0639\u0634\u0627\u0646 \u062A\u0631\u0643\u0628\u0647\u0627." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-dpad", dir: "ltr", role: "group", "aria-label": "\u0623\u0633\u0647\u0645 \u0627\u0644\u062D\u0631\u0643\u0629", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u062D\u0631\u0643 \u0644\u0623\u0639\u0644\u0649", onPointerDown: (event) => {
+                  event.preventDefault();
+                  dpadPointerActiveRef.current = true;
+                  window.setTimeout(() => {
+                    dpadPointerActiveRef.current = false;
+                  }, 650);
+                  try {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                  } catch {
+                  }
+                  startCityWalk(0, -1);
+                }, onClick: () => {
+                  if (!dpadPointerActiveRef.current) moveCityWalkerRef.current(0, -1);
+                }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, onKeyDown: (event) => {
+                  if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
+                    event.preventDefault();
+                    startCityWalk(0, -1);
+                  }
+                }, onKeyUp: stopCityWalk, children: "\u25B2" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u062D\u0631\u0643 \u0644\u0644\u064A\u0633\u0627\u0631", onPointerDown: (event) => {
+                  event.preventDefault();
+                  dpadPointerActiveRef.current = true;
+                  window.setTimeout(() => {
+                    dpadPointerActiveRef.current = false;
+                  }, 650);
+                  try {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                  } catch {
+                  }
+                  startCityWalk(-1, 0);
+                }, onClick: () => {
+                  if (!dpadPointerActiveRef.current) moveCityWalkerRef.current(-1, 0);
+                }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, onKeyDown: (event) => {
+                  if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
+                    event.preventDefault();
+                    startCityWalk(-1, 0);
+                  }
+                }, onKeyUp: stopCityWalk, children: "\u25C0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-dpad-center", "aria-label": "\u0645\u0643\u0627\u0646\u0643 \u0641\u064A \u0627\u0644\u0645\u062F\u064A\u0646\u0629", disabled: true, children: "\u25CF" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u062D\u0631\u0643 \u0644\u0644\u064A\u0645\u064A\u0646", onPointerDown: (event) => {
+                  event.preventDefault();
+                  dpadPointerActiveRef.current = true;
+                  window.setTimeout(() => {
+                    dpadPointerActiveRef.current = false;
+                  }, 650);
+                  try {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                  } catch {
+                  }
+                  startCityWalk(1, 0);
+                }, onClick: () => {
+                  if (!dpadPointerActiveRef.current) moveCityWalkerRef.current(1, 0);
+                }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, onKeyDown: (event) => {
+                  if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
+                    event.preventDefault();
+                    startCityWalk(1, 0);
+                  }
+                }, onKeyUp: stopCityWalk, children: "\u25B6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u062D\u0631\u0643 \u0644\u0623\u0633\u0641\u0644", onPointerDown: (event) => {
+                  event.preventDefault();
+                  dpadPointerActiveRef.current = true;
+                  window.setTimeout(() => {
+                    dpadPointerActiveRef.current = false;
+                  }, 650);
+                  try {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                  } catch {
+                  }
+                  startCityWalk(0, 1);
+                }, onClick: () => {
+                  if (!dpadPointerActiveRef.current) moveCityWalkerRef.current(0, 1);
+                }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, onKeyDown: (event) => {
+                  if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
+                    event.preventDefault();
+                    startCityWalk(0, 1);
+                  }
+                }, onKeyUp: stopCityWalk, children: "\u25BC" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {})
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-zoom-controls", role: "group", "aria-label": "\u062A\u0643\u0628\u064A\u0631 \u0648\u062A\u0635\u063A\u064A\u0631 \u0627\u0644\u062E\u0631\u064A\u0637\u0629", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u0643\u0628\u064A\u0631 \u0627\u0644\u062E\u0631\u064A\u0637\u0629", onClick: () => setCityZoom(cityView.scale + 0.25), children: "+" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                  Math.round(cityView.scale * 100),
+                  "%"
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u0635\u063A\u064A\u0631 \u0627\u0644\u062E\u0631\u064A\u0637\u0629", onClick: () => setCityZoom(cityView.scale - 0.25), children: "\u2212" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0625\u0639\u0627\u062F\u0629 \u0639\u0631\u0636 \u0627\u0644\u0634\u0627\u0631\u0639", onClick: resetCityStreetView, children: "\u0625\u0639\u0627\u062F\u0629 \u0639\u0631\u0636 \u0627\u0644\u0634\u0627\u0631\u0639" })
+              ] })
+            ] })
+          ] }),
+          cityInteriorOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-store-interior-screen", role: "dialog", "aria-modal": "true", "aria-label": "\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A \u0645\u0646 \u0627\u0644\u062F\u0627\u062E\u0644", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-store-header", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062F\u064A\u0646\u0629 CBI \xB7 \u0645\u062A\u062C\u0631 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u062A\u0645\u0634\u0651\u064A \u0628\u064A\u0646 \u0627\u0644\u0631\u0641\u0648\u0641\u060C \u0627\u062E\u062A\u0627\u0631 \u062D\u0627\u062C\u062A\u0643\u060C \u0648\u0627\u062F\u0641\u0639\u064A \u0639\u0646\u062F \u0627\u0644\u0643\u0627\u0634\u064A\u0631." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0644\u062E\u0631\u0648\u062C \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639", onClick: () => {
+                setCityInteriorOpen(false);
+                setStoreBasket({});
+              }, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-scene", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-backwall", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0633\u0648\u0642 \u0627\u0644\u0645\u0631\u0643\u0632\u064A" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0637\u0627\u0632\u062C \u0643\u0644 \u064A\u0648\u0645" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-store-window" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-store-clock", children: "10:30" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-aisle cbi-store-aisle-left", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0631\u0641 \u0627\u0644\u062E\u0636\u0627\u0631 \u0648\u0627\u0644\u062A\u0645\u0648\u064A\u0646" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-store-shelf-items", children: storeItems.slice(0, 6).map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-store-product", onClick: () => addStoreItem(item.id), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StoreIcon, { id: item.id }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-store-product-text", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
+                      item.price,
+                      " OMS"
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: "\u0623\u0636\u064A\u0641\u064A \u0644\u0644\u0633\u0644\u0629 +" })
+                  ] })
                 ] }, item.id)) })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0631\u0641\u064A\u0642 \u0627\u0644\u0643\u062A\u0641\u060C \u0644\u0644\u0632\u064A\u0646\u0629 \u0641\u0642\u0637", value: currentProfile.pet !== void 0 ? currentProfile.pet || "none" : pets[account.id] || "none", onChange: (value) => updateProfile({ pet: value === "none" ? "" : value }), options: [{ value: "none", label: "\u0628\u062F\u0648\u0646" }, { value: "cat", label: "\u0642\u0637\u0629" }, { value: "dog", label: "\u0643\u0644\u0628" }, { value: "rabbit", label: "\u0623\u0631\u0646\u0628" }, { value: "hamster", label: "\u0647\u0627\u0645\u0633\u062A\u0631" }, { value: "duck", label: "\u0628\u0637\u0629" }] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0633\u0644\u0633\u0644\u0629", value: currentProfile.chain ? "chain" : "none", onChange: (value) => updateProfile({ chain: value === "chain" }), options: [{ value: "none", label: "\u0628\u062F\u0648\u0646" }, { value: "chain", label: "\u0633\u0644\u0633\u0644\u0629" }] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-creator-note", children: "\u0661\u0660 \u0644\u0628\u0633\u0627\u062A \u0628\u0623\u0644\u0648\u0627\u0646 \u0648\u0623\u0634\u0643\u0627\u0644 \u0645\u062E\u062A\u0644\u0641\u0629. \u0627\u0644\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A \u0634\u0643\u0644\u064A\u0629\u060C \u0648\u0631\u0641\u064A\u0642 \u0627\u0644\u0643\u062A\u0641 \u0644\u0627 \u064A\u0636\u064A\u0641 \u062D\u064A\u0648\u0627\u0646\u064B\u0627 \u0644\u062D\u0633\u0627\u0628\u0643." })
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red cbi-save-button", onClick: action(saveCharacter), children: [
-          "\u0627\u062D\u0641\u0638 \u0634\u062E\u0635\u064A\u062A\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2713" })
-        ] }),
-        statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: "\u0634\u062E\u0635\u064A\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0639 \u0628\u0627\u0642\u064A \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062F\u064A\u0646\u0629." })
-      ] }),
-      screen === "city" && account && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-screen cbi-stories-city", "aria-label": "\u0645\u062F\u064A\u0646\u0629 CBI", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-turn-device-screen", role: "status", "aria-live": "polite", "aria-labelledby": "cbi-turn-device-title", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-turn-device-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device-brand", children: "CBI \xB7 \u0634\u0627\u0631\u0639 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-turn-device-art", "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device cbi-turn-device-portrait", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device-arrow", children: "\u21BB" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device cbi-turn-device-landscape", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-turn-device-title", children: "\u0644\u0641\u0651\u064A \u0627\u0644\u062A\u0627\u0628\u0644\u062A \u0628\u0627\u0644\u0639\u0631\u0636" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0644\u0644\u0639\u0628\u0629 \u0628\u062A\u0634\u062A\u063A\u0644 \u0628\u0627\u0644\u0639\u0631\u0636. \u0644\u0641\u064A \u062C\u0647\u0627\u0632\u0643 \u0639\u0634\u0627\u0646 \u062A\u0643\u0645\u0651\u0644\u064A \u0627\u0644\u0644\u0639\u0628." })
-        ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-topline", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-identity", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-city-mark", "aria-hidden": "true", children: "\u25A6" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "CBI \xB7 Sara Mohammed" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-                "\u0623\u0647\u0644\u064B\u0627 \u064A\u0627 ",
-                account.name
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: account.kind === "ruler" ? account.role : "\u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632" })
-            ] })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-account", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-oms", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0627\u0644\u0631\u0635\u064A\u062F" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { children: formatOMS(mainAccountBalance) })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-inbox-button", "aria-label": `\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0632\u064A\u0627\u0631\u0629\u060C ${pendingOwnerVisits.length} \u062C\u062F\u064A\u062F\u0629`, onClick: () => setVisitInboxOpen(true), children: [
-              "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0632\u064A\u0627\u0631\u0629",
-              pendingOwnerVisits.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: pendingOwnerVisits.length })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-inbox-button cbi-city-houses-button", onClick: () => setHousesOpen(true), children: "\u0628\u064A\u0648\u062A \u0627\u0644\u062D\u0627\u0631\u0629" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-exit", onClick: action(backHome), children: "\u062E\u0631\u0648\u062C" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-needs", "aria-label": "\u0627\u062D\u062A\u064A\u0627\u062C\u0627\u062A\u0643", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NeedMeter, { label: "\u0627\u0644\u0637\u0627\u0642\u0629", value: currentNeeds.energy }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NeedMeter, { label: "\u0627\u0644\u062C\u0648\u0639", value: currentNeeds.hunger }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NeedMeter, { label: "\u0627\u0644\u0639\u0637\u0634", value: currentNeeds.thirst })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-messages-launch", onClick: action(openMessages), "aria-label": `\u0627\u0644\u0631\u0633\u0627\u0626\u0644\u060C ${unreadMessageCount} \u063A\u064A\u0631 \u0645\u0642\u0631\u0648\u0621\u0629`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { "aria-hidden": "true", children: "\u2709" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: unreadMessageCount })
-        ] }),
-        (currentShift || jailSeconds > 0) && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-alerts", children: [
-          currentShift && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-            "\u0648\u0631\u062F\u064A\u0629 ",
-            currentShift.place === "factory" ? currentShift.factoryLine === "pepsi" ? "\u0628\u064A\u0628\u0633\u064A" : currentShift.factoryLine === "indomie" ? "\u0625\u0646\u062F\u0648\u0645\u064A" : "\u0627\u0644\u0645\u0635\u0646\u0639" : currentShift.place === "restaurant" ? "\u0645\u0637\u0639\u0645 \u0627\u0644\u0634\u0627\u0648\u0631\u0645\u0627" : "\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A",
-            "\u060C \u0628\u0627\u0642\u064A ",
-            formatTime(nowSeconds)
-          ] }),
-          jailSeconds > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-            "\u0627\u0644\u0633\u062C\u0646 \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u060C \u0628\u0627\u0642\u064A ",
-            formatTime(jailSeconds)
-          ] })
-        ] }),
-        statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-map-heading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0634\u0648\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: cityStreetView === "main" ? "\u0627\u0644\u0634\u0627\u0631\u0639 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u060C \u0627\u0633\u062A\u062E\u062F\u0645 \u0633\u0647\u0645 \u0627\u0644\u062D\u0627\u0631\u0629 \u0639\u0646\u062F \u0627\u0644\u062A\u0642\u0627\u0637\u0639" : cityStreetView === "left" ? "\u0627\u0644\u062D\u0627\u0631\u0629 \u0627\u0644\u064A\u0633\u0631\u0649\u060C \u0627\u0645\u0634\u0650 \u062D\u062A\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0634\u0627\u0631\u0639 \u0622\u062E\u0631" : "\u0627\u0644\u062D\u0627\u0631\u0629 \u0627\u0644\u064A\u0645\u0646\u0649\u060C \u0627\u0645\u0634\u0650 \u062D\u062A\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0634\u0627\u0631\u0639 \u0622\u062E\u0631" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-map cbi-town-map cbi-dollhouse-map cbi-isometric-map cbi-side-on-map", ref: cityMapRef, role: "region", "aria-label": `\u0634\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI ${cityStreetView === "main" ? "\u0627\u0644\u0631\u0626\u064A\u0633\u064A" : cityStreetView === "left" ? "\u0627\u0644\u0641\u0631\u0639\u064A \u0627\u0644\u0623\u064A\u0633\u0631" : "\u0627\u0644\u0641\u0631\u0639\u064A \u0627\u0644\u0623\u064A\u0645\u0646"}\u060C \u0627\u0645\u0634 \u0625\u0644\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u062D\u0627\u0631\u0629`, onWheel: onCityWheel, onPointerDown: onCityPointerDown, onPointerMove: onCityPointerMove, onPointerUp: onCityPointerUp, onPointerCancel: onCityPointerUp, onClickCapture: onCityClickCapture, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-map-world cbi-side-on-world", ref: cityWorldRef, style: { transform: `translate3d(${cityView.panX}px, ${cityView.panY}px, 0) scale(${cityView.scale})`, "--cbi-street-len": `${STREET_HOUSE_START + Math.max(1, streetResidents.length) * STREET_HOUSE_STEP + STREET_FACADES.length * STREET_FACADE_STEP + 240}px`, "--cbi-housing-w": `${streetResidents.length === 0 ? 0 : STREET_HOUSE_START + streetResidents.length * STREET_HOUSE_STEP}px` }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-far", "aria-hidden": "true" }, cityStreetView),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-curb", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-road", "aria-hidden": "true" }),
-          Math.abs(cityWalkerPosition.y - 86) < 9 && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-junction-turns route-${cityStreetView}`, "aria-label": "\u0627\u062E\u062A\u0627\u0631 \u0634\u0627\u0631\u0639\u064B\u0627 \u062C\u0627\u0646\u0628\u064A\u064B\u0627", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "turn-left", "aria-label": "\u0627\u0646\u0639\u0637\u0641 \u064A\u0633\u0627\u0631\u064B\u0627 \u0625\u0644\u0649 \u0634\u0627\u0631\u0639 \u062C\u0627\u0646\u0628\u064A", onClick: (event) => {
-              event.stopPropagation();
-              turnToStreet(cityStreetView === "main" ? "left" : cityStreetView === "left" ? "main" : "left");
-            }, children: [
-              "\u2190",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u062D\u0627\u0631\u0629" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "turn-right", "aria-label": "\u0627\u0646\u0639\u0637\u0641 \u064A\u0645\u064A\u0646\u064B\u0627 \u0625\u0644\u0649 \u0634\u0627\u0631\u0639 \u062C\u0627\u0646\u0628\u064A", onClick: (event) => {
-              event.stopPropagation();
-              turnToStreet(cityStreetView === "main" ? "right" : cityStreetView === "right" ? "main" : "right");
-            }, children: [
-              "\u2192",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u062D\u0627\u0631\u0629" })
-            ] })
-          ] }),
-          nearbyDoor && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-enter-prompt", style: { left: `${cityWalkerPosition.x}%`, top: `calc(${cityWalkerPosition.y}% - 17vh)` }, "aria-label": `${nearbyDoor.classList.contains("cbi-map-challenger") ? "\u062A\u062D\u062F\u0649" : "\u0627\u062F\u062E\u0644"} ${nearbyDoor.getAttribute("aria-label") || ""}`, onPointerDown: (event) => event.stopPropagation(), onClick: (event) => {
-            event.stopPropagation();
-            nearbyDoor.click();
-            setNearbyDoor(null);
-          }, children: nearbyDoor.classList.contains("cbi-map-challenger") ? "\u062A\u062D\u062F\u0649" : "\u0627\u062F\u062E\u0644" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-lane cbi-town-road-vertical road-west", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-lane cbi-town-road-vertical road-east", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-lane cbi-town-road-horizontal lane-main", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-lane cbi-town-road-horizontal lane-south", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-map-town-name", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0645\u062F\u064A\u0646\u0629 CBI" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0634\u0648\u0627\u0631\u0639 \u0645\u0641\u062A\u0648\u062D\u0629 \xB7 \u0627\u0644\u0628\u064A\u0648\u062A \u0648\u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062F\u062E\u0648\u0644" })
-          ] }),
-          streetResidents.map((owner, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", "data-house-id": owner.id, className: `cbi-street-house ${HOUSE_SHAPES[index * 2 % 3]} ${owner.id === account.id ? "is-owned" : ""} ${pets[owner.id] ? "has-pet" : ""}`, style: { left: `${STREET_HOUSE_START + index * STREET_HOUSE_STEP}px`, "--cbi-house-roof": HOUSE_ROOFS[index % 4] }, onClick: action(() => openHouse(owner.id, owner.name)), "aria-label": `\u0628\u064A\u062A ${owner.name}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-town-sign", children: owner.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-town-house-art cbi-street-house-v4", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-yard" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-path" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-tree", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-bush" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-body", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-roof-v4" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-wall-v4", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-win win-l" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-win win-r" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-door-v4" })
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-home-resident", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: streetCharacterProfile(cityAvatarProfile(owner.id, owner.name, profiles, pets), index), view: "three-quarter", className: "cbi-town-resident-avatar" }) }),
-            pets[owner.id] && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-home-pet", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ChibiCat, { variant: "mishmish" }) })
-          ] }, owner.id)),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-housing-backdrop", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-street-shops", children: [
-            STREET_FACADES.map((shop, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: `cbi-street-facade cbi-fa-${shop.art}`, style: { left: `${index * STREET_FACADE_STEP}px` }, onClick: action(() => shop.project ? openProject(shop.project) : openCityPlace(shop.place)), "aria-label": shop.name, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: FACADE_ART[shop.art] } }) }, shop.id)),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-mario", style: { left: `${STREET_FACADES.length * STREET_FACADE_STEP}px`, top: "64%" }, onClick: action(() => openCityPlace("mario")), "aria-label": "\u0645\u0627\u0631\u064A\u0648\u060C \u062E\u0645\u0633\u0629 OMS \u0644\u0643\u0644 \u0639\u0645\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0627\u0631\u064A\u0648 \xB7 \u0665 OMS" }) }),
-            FIGHTS_ENABLED && streetChallengers.map((citizen, index) => {
-              const stops = [{ left: 26, top: 86 }, { left: 54, top: 86 }, { left: 77, top: 86 }];
-              const point = stops[index];
-              return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", "data-citizen-id": citizen.id, className: `cbi-map-hotspot cbi-map-challenger ${nearbyDoor?.dataset.citizenId === citizen.id ? "is-ready" : ""}`, style: { left: `${point.left}%`, top: `${point.top}%` }, onClick: action(() => {
-                if (nearbyDoor?.dataset.citizenId !== citizen.id) {
-                  setStatusMessage(`\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 ${citizen.name} \u0644\u0628\u062F\u0621 \u0627\u0644\u062A\u062D\u062F\u064A.`);
-                  return;
-                }
-                challengeCitizen(citizen);
-              }), "aria-label": `\u0645\u0648\u0627\u0637\u0646 ${citizen.name}\u060C \u0627\u0642\u062A\u0631\u0628 \u0648\u0627\u0636\u063A\u0637 \u062A\u062D\u062F\u064A`, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-map-tag ${streetChallengerTagClass(point.left)}`, children: citizen.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: streetCharacterProfile(cityAvatarProfile(citizen.id, citizen.name, profiles, pets), index), view: "three-quarter", className: "cbi-map-challenger-avatar" })
-              ] }, `challenge-${citizen.id}`);
-            }),
-            Array.from({ length: Math.min(mapEmptyLotCount, 5) }, (_2, index) => {
-              const lots = [{ left: 12, top: 82 }, { left: 31, top: 91 }, { left: 69, top: 89 }, { left: 86, top: 83 }, { left: 94, top: 71 }];
-              const point = lots[index];
-              return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-empty-lot", style: { left: `${point.left}%`, top: `${point.top}%` }, children: "\u0623\u0631\u0636 \u0645\u062A\u0627\u062D\u0629" }, `empty-lot-${index}`);
-            }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-park-cats", "aria-label": "\u0642\u0637\u0637 \u0627\u0644\u062D\u064A \u062A\u062A\u062C\u0648\u0644 \u0642\u0631\u0628 \u0627\u0644\u062D\u062F\u064A\u0642\u0629", children: strays.map((stray, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: `cbi-map-cat cbi-stray-${stray.id}`, style: { left: `${index * 34}%` }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: stray.name }),
-              stray.variant === "dog" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "dog", className: "cbi-street-animal" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "cat", className: `cbi-street-animal ${stray.variant === "kitten" ? "is-small" : ""}` })
-            ] }, stray.id)) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-park-label", children: "\u062D\u062F\u064A\u0642\u0629 \u0627\u0644\u062D\u064A" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-ruler-cars", "aria-label": "\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u062D\u0643\u0627\u0645 \u0641\u064A \u0645\u0631\u0622\u0628 \u0627\u0644\u0642\u0635\u0631" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-walker mode-${rideMode} facing-${cityWalkerDirection}${cityEntryAnimation ? " is-entering-home" : ""}`, style: { left: `${cityWalkerPosition.x}%`, top: `${cityWalkerPosition.y}%` }, "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag cbi-walker-name", children: account.name }),
-            rideMode === "walk" ? account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WalkerArt, { walking: cityWalkerWalking, direction: cityWalkerDirection }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, facing: cityWalkerDirection, walking: cityWalkerWalking, className: "cbi-walker-avatar" }) : rideMode === "car" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-rider-car", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: visibleProfile, className: "cbi-car-rider-avatar", walking: cityWalkerWalking }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: "car", color: currentRulerCar?.color })
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-rider-bike", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: visibleProfile, className: "cbi-bike-rider-avatar", walking: cityWalkerWalking }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: rideMode, color: "#7d9992" })
-            ] })
-          ] })
-        ] }) }),
-        account && heldItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(HeldBar, { items: heldItems, onRemove: removeHeldItem, onUse: useHeldItem }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: `cbi-city-navigation cbi-side-on-controls ${streetControlsOpen ? "is-open" : ""}`, "aria-label": "\u062A\u062D\u0643\u0645 \u0627\u0644\u062D\u0631\u0643\u0629", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-controls-toggle", "aria-expanded": streetControlsOpen, onClick: () => setStreetControlsOpen((open) => !open), "aria-label": streetControlsOpen ? "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u062D\u0643\u0645" : "\u0641\u062A\u062D \u0627\u0644\u062A\u062D\u0643\u0645", children: "\u2630" }),
-          streetControlsOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-controls-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-nav-copy", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u062A\u062D\u0631\u0643 \u0641\u064A \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634\u0650 \u0639\u0644\u0649 \u0627\u0644\u0634\u0648\u0627\u0631\u0639 \u0627\u0644\u0645\u0639\u0628\u062F\u0629 \u0628\u064A\u0646 \u0627\u0644\u0628\u064A\u0648\u062A. \u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0645\u0628\u0646\u0649 \u0644\u0641\u062A\u062D\u0647. \u0627\u0633\u062D\u0628 \u0644\u0644\u062E\u0631\u064A\u0637\u0629\u060C \u0648\u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0639\u062C\u0644\u0629 \u0623\u0648 \u0625\u0635\u0628\u0639\u064A\u0646 \u0644\u0644\u062A\u0643\u0628\u064A\u0631." })
-            ] }),
-            account.kind !== "ruler" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Zc, { label: "\u0648\u0633\u064A\u0644\u0629 \u0627\u0644\u062D\u0631\u0643\u0629", value: rideMode, onChange: (value) => setRideMode(value), options: [{ value: "walk", label: "\u0645\u0634\u064A" }, { value: "bicycle", label: "\u062F\u0631\u0627\u062C\u0629" }, { value: "motorcycle", label: "\u0645\u0648\u062A\u0648\u0633\u064A\u0643\u0644" }] }) : rideMode === "car" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: leaveVehicle, children: "\u0627\u0646\u0632\u0644 \u0645\u0646 \u0627\u0644\u0639\u0631\u0628\u064A\u0629" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-city-nav-copy", children: "\u0633\u064A\u0627\u0631\u062A\u0643 \u0627\u0644\u0641\u0627\u062E\u0631\u0629 \u0641\u064A \u062C\u0631\u0627\u062C \u0627\u0644\u0642\u0635\u0631. \u0627\u0645\u0634\u0650 \u0644\u0644\u0642\u0635\u0631 \u0639\u0634\u0627\u0646 \u062A\u0631\u0643\u0628\u0647\u0627." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-dpad", dir: "ltr", role: "group", "aria-label": "\u0623\u0633\u0647\u0645 \u0627\u0644\u062D\u0631\u0643\u0629", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u062D\u0631\u0643 \u0644\u0623\u0639\u0644\u0649", onPointerDown: (event) => {
-                event.preventDefault();
-                dpadPointerActiveRef.current = true;
-                window.setTimeout(() => {
-                  dpadPointerActiveRef.current = false;
-                }, 650);
-                try {
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                } catch {
-                }
-                startCityWalk(0, -1);
-              }, onClick: () => {
-                if (!dpadPointerActiveRef.current) moveCityWalkerRef.current(0, -1);
-              }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, onKeyDown: (event) => {
-                if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
-                  event.preventDefault();
-                  startCityWalk(0, -1);
-                }
-              }, onKeyUp: stopCityWalk, children: "\u25B2" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u062D\u0631\u0643 \u0644\u0644\u064A\u0633\u0627\u0631", onPointerDown: (event) => {
-                event.preventDefault();
-                dpadPointerActiveRef.current = true;
-                window.setTimeout(() => {
-                  dpadPointerActiveRef.current = false;
-                }, 650);
-                try {
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                } catch {
-                }
-                startCityWalk(-1, 0);
-              }, onClick: () => {
-                if (!dpadPointerActiveRef.current) moveCityWalkerRef.current(-1, 0);
-              }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, onKeyDown: (event) => {
-                if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
-                  event.preventDefault();
-                  startCityWalk(-1, 0);
-                }
-              }, onKeyUp: stopCityWalk, children: "\u25C0" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-dpad-center", "aria-label": "\u0645\u0643\u0627\u0646\u0643 \u0641\u064A \u0627\u0644\u0645\u062F\u064A\u0646\u0629", disabled: true, children: "\u25CF" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u062D\u0631\u0643 \u0644\u0644\u064A\u0645\u064A\u0646", onPointerDown: (event) => {
-                event.preventDefault();
-                dpadPointerActiveRef.current = true;
-                window.setTimeout(() => {
-                  dpadPointerActiveRef.current = false;
-                }, 650);
-                try {
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                } catch {
-                }
-                startCityWalk(1, 0);
-              }, onClick: () => {
-                if (!dpadPointerActiveRef.current) moveCityWalkerRef.current(1, 0);
-              }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, onKeyDown: (event) => {
-                if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
-                  event.preventDefault();
-                  startCityWalk(1, 0);
-                }
-              }, onKeyUp: stopCityWalk, children: "\u25B6" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u062D\u0631\u0643 \u0644\u0623\u0633\u0641\u0644", onPointerDown: (event) => {
-                event.preventDefault();
-                dpadPointerActiveRef.current = true;
-                window.setTimeout(() => {
-                  dpadPointerActiveRef.current = false;
-                }, 650);
-                try {
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                } catch {
-                }
-                startCityWalk(0, 1);
-              }, onClick: () => {
-                if (!dpadPointerActiveRef.current) moveCityWalkerRef.current(0, 1);
-              }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, onKeyDown: (event) => {
-                if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
-                  event.preventDefault();
-                  startCityWalk(0, 1);
-                }
-              }, onKeyUp: stopCityWalk, children: "\u25BC" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {})
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-zoom-controls", role: "group", "aria-label": "\u062A\u0643\u0628\u064A\u0631 \u0648\u062A\u0635\u063A\u064A\u0631 \u0627\u0644\u062E\u0631\u064A\u0637\u0629", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u0643\u0628\u064A\u0631 \u0627\u0644\u062E\u0631\u064A\u0637\u0629", onClick: () => setCityZoom(cityView.scale + 0.25), children: "+" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-                Math.round(cityView.scale * 100),
-                "%"
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u062A\u0635\u063A\u064A\u0631 \u0627\u0644\u062E\u0631\u064A\u0637\u0629", onClick: () => setCityZoom(cityView.scale - 0.25), children: "\u2212" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0625\u0639\u0627\u062F\u0629 \u0639\u0631\u0636 \u0627\u0644\u0634\u0627\u0631\u0639", onClick: resetCityStreetView, children: "\u0625\u0639\u0627\u062F\u0629 \u0639\u0631\u0636 \u0627\u0644\u0634\u0627\u0631\u0639" })
-            ] })
-          ] })
-        ] }),
-        cityInteriorOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-store-interior-screen", role: "dialog", "aria-modal": "true", "aria-label": "\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A \u0645\u0646 \u0627\u0644\u062F\u0627\u062E\u0644", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-store-header", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062F\u064A\u0646\u0629 CBI \xB7 \u0645\u062A\u062C\u0631 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u062A\u0645\u0634\u0651\u064A \u0628\u064A\u0646 \u0627\u0644\u0631\u0641\u0648\u0641\u060C \u0627\u062E\u062A\u0627\u0631 \u062D\u0627\u062C\u062A\u0643\u060C \u0648\u0627\u062F\u0641\u0639\u064A \u0639\u0646\u062F \u0627\u0644\u0643\u0627\u0634\u064A\u0631." })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0644\u062E\u0631\u0648\u062C \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639", onClick: () => {
-              setCityInteriorOpen(false);
-              setStoreBasket({});
-            }, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-scene", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-backwall", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0633\u0648\u0642 \u0627\u0644\u0645\u0631\u0643\u0632\u064A" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0637\u0627\u0632\u062C \u0643\u0644 \u064A\u0648\u0645" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-store-window" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-store-clock", children: "10:30" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-aisle cbi-store-aisle-left", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0631\u0641 \u0627\u0644\u062E\u0636\u0627\u0631 \u0648\u0627\u0644\u062A\u0645\u0648\u064A\u0646" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-store-shelf-items", children: storeItems.slice(0, 6).map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-store-product", onClick: () => addStoreItem(item.id), children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StoreIcon, { id: item.id }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-store-product-text", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
-                    item.price,
-                    " OMS"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: "\u0623\u0636\u064A\u0641\u064A \u0644\u0644\u0633\u0644\u0629 +" })
-                ] })
-              ] }, item.id)) })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-aisle cbi-store-aisle-right", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0631\u0641 \u0627\u0644\u0628\u0642\u0627\u0644\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-store-shelf-items", children: storeItems.slice(6).map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-store-product", onClick: () => addStoreItem(item.id), children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StoreIcon, { id: item.id }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-store-product-text", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
-                    item.price,
-                    " OMS"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: "\u0623\u0636\u064A\u0641\u064A \u0644\u0644\u0633\u0644\u0629 +" })
-                ] })
-              ] }, item.id)) })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-staff cbi-store-staff-cashier", style: { left: "26%", top: "75%" }, role: "img", "aria-label": "\u0627\u0644\u0643\u0627\u0634\u064A\u0631 \u0641\u064A \u0627\u0644\u0633\u0648\u0642", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-store-staff-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: SHOP_STAFF_PROFILES[0], className: "cbi-store-staff-avatar" }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0627\u0644\u0643\u0627\u0634\u064A\u0631" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-staff cbi-store-staff-grocer", style: { left: "74%", top: "75%" }, role: "img", "aria-label": "\u0645\u0633\u0624\u0648\u0644\u0629 \u0627\u0644\u0631\u0641\u0648\u0641", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-store-staff-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: SHOP_STAFF_PROFILES[1], className: "cbi-store-staff-avatar" }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u0633\u0624\u0648\u0644\u0629 \u0627\u0644\u0631\u0641\u0648\u0641" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-store-floor-line", "aria-hidden": "true" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: `cbi-store-player${storeWalkMoving ? " is-walking" : ""}`, style: { left: `${storeWalkerPosition.x}%`, top: `${storeWalkerPosition.y}%`, ...walkLegVars(storeWalkDist, storeWalkMoving) }, "aria-label": "\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-store-avatar-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-store-avatar-mini" }) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("aside", { className: "cbi-store-counter", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-register", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u25A3" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0627\u0644\u0643\u0627\u0634\u064A\u0631" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0627\u062F\u0641\u0639\u064A \u0647\u0646\u0627" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-basket", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0633\u0644\u062A\u0643" }),
-                storeTotal ? storeItems.filter((item) => storeBasket[item.id]).map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-                  item.name,
-                  " \xD7 ",
-                  storeBasket[item.id]
-                ] }, item.id)) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0644\u0633\u0647 \u0641\u0627\u0636\u064A\u0629\u060C \u062E\u062F \u062D\u0627\u062C\u0629 \u0645\u0646 \u0627\u0644\u0631\u0641" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
-                  "\u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A: ",
-                  storeTotal,
-                  " OMS"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: !storeTotal || storeTotal > mainAccountBalance || !atStoreCounter, onClick: checkoutStoreBasket, children: atStoreCounter ? "\u0627\u062F\u0641\u0639\u064A \u0639\u0646\u062F \u0627\u0644\u0643\u0627\u0634\u064A\u0631" : "\u0627\u0645\u0634 \u0644\u0644\u0643\u0627\u0634\u064A\u0631 \u0644\u0644\u062F\u0641\u0639" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
-                  "\u0631\u0635\u064A\u062F\u0643 ",
-                  formatOMS(mainAccountBalance)
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-pet-shelf", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0631\u0641 \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A" }),
-              PET_SHOP_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-store-product", disabled: account.kind === "ruler" || mainAccountBalance < item.price || item.id === "bed" && currentHouse.petBed, onClick: () => buyPetItem(item.id), children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-store-product-text", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
-                  item.price,
-                  " OMS"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: item.id === "bed" && currentHouse.petBed ? "\u0645\u0648\u062C\u0648\u062F" : "\u0627\u0634\u062A\u0631\u064A +" })
-              ] }) }, item.id))
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-store-shift-button", disabled: account.kind === "ruler" || !!currentShift, onClick: () => startShift(account.id, "supermarket"), children: currentShift?.place === "supermarket" ? `\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \xB7 \u0628\u0627\u0642\u064A ${formatTime(nowSeconds)}` : "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \xB7 4 \u062F\u0642\u0627\u0626\u0642 / 60 OMS" })
-          ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("nav", { className: "cbi-store-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u062D\u0644" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0639\u0644\u0649", onClick: () => walkInsideStore(0, -1), children: "\u25B2" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onClick: () => walkInsideStore(-1, 0), children: "\u25C0" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onClick: () => walkInsideStore(1, 0), children: "\u25B6" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0633\u0641\u0644", onClick: () => walkInsideStore(0, 1), children: "\u25BC" })
-            ] })
-          ] }),
-          statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-store-status", role: "status", children: statusMessage })
-        ] }),
-        factoryInteriorOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-factory-interior-screen", role: "dialog", "aria-modal": "true", "aria-label": "\u0645\u0635\u0646\u0639 \u0625\u0646\u062F\u0648\u0645\u064A \u0648\u0628\u064A\u0628\u0633\u064A \u0645\u0646 \u0627\u0644\u062F\u0627\u062E\u0644", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-factory-interior-header", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062F\u064A\u0646\u0629 CBI \xB7 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0645\u0635\u0627\u0646\u0639 \u0625\u0646\u062F\u0648\u0645\u064A \u0648\u0628\u064A\u0628\u0633\u064A" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u062A\u0645\u0634\u0651\u064A \u0628\u064A\u0646 \u062E\u0637\u0651\u064A \u0627\u0644\u0625\u0646\u062A\u0627\u062C. \u0627\u0628\u062F\u0623 \u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0648\u0625\u0646\u062A\u0650 \u0648\u0627\u0642\u0641\u0629 \u062C\u0646\u0628 \u0627\u0644\u0645\u0627\u0643\u064A\u0646\u0629." })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0644\u062E\u0631\u0648\u062C \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639", onClick: () => {
-              setFactoryInteriorOpen(false);
-              setStatusMessage("\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0645\u0635\u0646\u0639 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
-            }, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-room", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-room-wall", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-window window-a" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-window window-b" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0645\u0635\u0646\u0639 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0625\u0646\u062A\u0627\u062C \u064A\u0648\u0645\u064A \xB7 \u0648\u0631\u062F\u064A\u0627\u062A \u0664 \u062F\u0642\u0627\u0626\u0642" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-factory-room-pipe pipe-one" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-factory-room-pipe pipe-two" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-factory-room-beam beam-one" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-factory-room-beam beam-two" }),
-            ["indomie", "pepsi"].map((kind) => {
-              const isIndomie = kind === "indomie";
-              const lineName = isIndomie ? "\u0625\u0646\u062F\u0648\u0645\u064A" : "\u0628\u064A\u0628\u0633\u064A";
-              const near = nearFactoryLine(kind);
-              const active = currentShift?.place === "factory" && currentShift.factoryLine === kind;
-              return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: `cbi-factory-room-line line-${kind}${near ? " is-near" : ""}${active ? " is-active" : ""}`, "aria-label": `\u062E\u0637 \u0625\u0646\u062A\u0627\u062C ${lineName}`, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-line-title", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-factory-room-brand brand-${kind}`, children: lineName }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-                      "\u062E\u0637 \u0625\u0646\u062A\u0627\u062C ",
-                      lineName
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-aisle cbi-store-aisle-right", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0631\u0641 \u0627\u0644\u0628\u0642\u0627\u0644\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-store-shelf-items", children: storeItems.slice(6).map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-store-product", onClick: () => addStoreItem(item.id), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StoreIcon, { id: item.id }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-store-product-text", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
+                      item.price,
+                      " OMS"
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: active ? `\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \xB7 \u0628\u0627\u0642\u064A ${formatTime(nowSeconds)}` : "\u0645\u0627\u0643\u064A\u0646\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629 \u0648\u0627\u0644\u0633\u064A\u0631 \u0627\u0644\u0645\u062A\u062D\u0631\u0643" })
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: "\u0623\u0636\u064A\u0641\u064A \u0644\u0644\u0633\u0644\u0629 +" })
                   ] })
+                ] }, item.id)) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-staff cbi-store-staff-cashier", style: { left: "26%", top: "75%" }, role: "img", "aria-label": "\u0627\u0644\u0643\u0627\u0634\u064A\u0631 \u0641\u064A \u0627\u0644\u0633\u0648\u0642", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-store-staff-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: SHOP_STAFF_PROFILES[0], className: "cbi-store-staff-avatar" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0627\u0644\u0643\u0627\u0634\u064A\u0631" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-staff cbi-store-staff-grocer", style: { left: "74%", top: "75%" }, role: "img", "aria-label": "\u0645\u0633\u0624\u0648\u0644\u0629 \u0627\u0644\u0631\u0641\u0648\u0641", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-store-staff-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: SHOP_STAFF_PROFILES[1], className: "cbi-store-staff-avatar" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u0633\u0624\u0648\u0644\u0629 \u0627\u0644\u0631\u0641\u0648\u0641" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-store-floor-line", "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: `cbi-store-player${storeWalkMoving ? " is-walking" : ""}`, style: { left: `${storeWalkerPosition.x}%`, top: `${storeWalkerPosition.y}%`, ...walkLegVars(storeWalkDist, storeWalkMoving) }, "aria-label": "\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-store-avatar-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-store-avatar-mini" }) }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("aside", { className: "cbi-store-counter", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-register", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u25A3" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0627\u0644\u0643\u0627\u0634\u064A\u0631" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0627\u062F\u0641\u0639\u064A \u0647\u0646\u0627" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-factory-room-machine machine-${kind}`, "aria-hidden": "true", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "room-machine-tank" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "room-machine-pipe" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "room-machine-window" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "room-machine-gear" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", {})
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-factory-room-conveyor conveyor-${kind}`, "aria-hidden": "true", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "conveyor-track" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  [0, 1, 2].map((product, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-factory-product ${isIndomie ? "product-noodle" : "product-can"}`, style: { left: `${7 + index * 29}%`, animationDelay: `${index * -1.1}s` }, children: isIndomie ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "noodle-art" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0625\u0646\u062F\u0648\u0645\u064A" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0646\u0648\u062F\u0644\u0632" })
-                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "pepsi-can-top" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "pepsi-logo" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "PEPSI" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "pepsi-can-bottom" })
-                  ] }) }, product))
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-factory-line-action", disabled: !near || account.kind === "ruler" || !!currentShift, onClick: () => startFactoryShift(kind), children: active ? "\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629" : near ? "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \xB7 \u0664 \u062F\u0642\u0627\u0626\u0642 / \u0666\u0660 OMS" : "\u0627\u0642\u062A\u0631\u0628\u064A \u0645\u0646 \u0627\u0644\u0645\u0627\u0643\u064A\u0646\u0629" })
-              ] }, kind);
-            }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-worker worker-indomie", role: "img", "aria-label": "Indomie line worker", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: FACTORY_WORKER_PROFILES[1], className: "cbi-factory-worker-avatar" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-worker worker-pepsi", role: "img", "aria-label": "Pepsi line worker", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: FACTORY_WORKER_PROFILES[0], className: "cbi-factory-worker-avatar" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-floor-mark", "aria-hidden": "true" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: `cbi-factory-room-player${factoryWalkMoving ? " is-walking" : ""}`, style: { left: `${factoryWalkerPosition.x}%`, top: `${factoryWalkerPosition.y}%`, ...walkLegVars(factoryWalkDist, factoryWalkMoving) }, "aria-label": `\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639 \u0642\u0631\u0628 ${nearFactoryLine("indomie") ? "\u062E\u0637 \u0625\u0646\u062F\u0648\u0645\u064A" : nearFactoryLine("pepsi") ? "\u062E\u0637 \u0628\u064A\u0628\u0633\u064A" : "\u0627\u0644\u0645\u062F\u062E\u0644"}`, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-avatar-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-factory-room-avatar" }) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-exit", children: "\u0628\u0627\u0628 \u0627\u0644\u0634\u0627\u0631\u0639" }),
-            statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-status", role: "status", children: statusMessage })
-          ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("nav", { className: "cbi-store-controls cbi-factory-room-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0639\u0644\u0649", onClick: () => walkInsideFactory(0, -1), children: "\u25B2" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onClick: () => walkInsideFactory(-1, 0), children: "\u25C0" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onClick: () => walkInsideFactory(1, 0), children: "\u25B6" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0633\u0641\u0644", onClick: () => walkInsideFactory(0, 1), children: "\u25BC" })
-            ] })
-          ] })
-        ] }),
-        houseInteriorOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: `cbi-house-interior-screen${houseSleeping ? " is-sleeping" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": `\u062F\u0627\u062E\u0644 \u0628\u064A\u062A ${selectedHouseOwner.name}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-house-interior-header", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
-                "\u0645\u062F\u064A\u0646\u0629 CBI \xB7 ",
-                selectedHouseOwnerId === account.id ? "\u0628\u064A\u062A\u0643" : "\u0632\u064A\u0627\u0631\u0629 \u0628\u0625\u0630\u0646 \u0635\u0627\u062D\u0628 \u0627\u0644\u0628\u064A\u062A"
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-basket", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0633\u0644\u062A\u0643" }),
+                  storeTotal ? storeItems.filter((item) => storeBasket[item.id]).map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                    item.name,
+                    " \xD7 ",
+                    storeBasket[item.id]
+                  ] }, item.id)) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0644\u0633\u0647 \u0641\u0627\u0636\u064A\u0629\u060C \u062E\u062F \u062D\u0627\u062C\u0629 \u0645\u0646 \u0627\u0644\u0631\u0641" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
+                    "\u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A: ",
+                    storeTotal,
+                    " OMS"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: !storeTotal || storeTotal > mainAccountBalance || !atStoreCounter, onClick: checkoutStoreBasket, children: atStoreCounter ? "\u0627\u062F\u0641\u0639\u064A \u0639\u0646\u062F \u0627\u0644\u0643\u0627\u0634\u064A\u0631" : "\u0627\u0645\u0634 \u0644\u0644\u0643\u0627\u0634\u064A\u0631 \u0644\u0644\u062F\u0641\u0639" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
+                    "\u0631\u0635\u064A\u062F\u0643 ",
+                    formatOMS(mainAccountBalance)
+                  ] })
+                ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h2", { children: [
-                "\u0628\u064A\u062A ",
-                selectedHouseOwner.name
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u063A\u0631\u0641\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \u062A\u0645\u0634\u064A \u0641\u064A\u0647\u0627. \u0627\u0642\u0631\u0651\u0628\u064A \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u0645\u0646 \u0627\u0644\u0633\u0631\u064A\u0631 \u0648\u0627\u0636\u063A\u0637 \u0639\u0644\u064A\u0647 \u0644\u0644\u0646\u0648\u0645." })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-energy", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u0637\u0627\u0642\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-                currentNeeds.energy,
-                "%"
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: houseSleeping, "aria-label": "\u0627\u0644\u062E\u0631\u0648\u062C \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639", onClick: () => {
-              setHouseInteriorOpen(false);
-              setHouseFurnitureShopOpen(false);
-              setStatusMessage("\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0628\u064A\u062A \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
-            }, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-walkable", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-backwall", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-room-window", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u063A\u0631\u0641\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-room-shelf", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-room-lamp" }),
-              selectedHouseOwnerId === account.id && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-house-furniture-wall-button", "aria-label": "\u0627\u0641\u062A\u062D \u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B", title: "\u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B", onClick: () => setHouseFurnitureShopOpen(true), children: "\u{1F6CB}" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-floor", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-rug" }),
-              selectedHouse.furniture.includes("carpet") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-extra-rug" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-room-door" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-room-plant" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: `cbi-house-bed-block${nearHouseBed ? " is-near" : ""}`, "aria-label": nearHouseBed ? "\u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0633\u0631\u064A\u0631 \u0644\u0644\u0646\u0648\u0645 \u0648\u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0627\u0644\u0637\u0627\u0642\u0629" : "\u0627\u0642\u062A\u0631\u0628\u064A \u0645\u0646 \u0627\u0644\u0633\u0631\u064A\u0631 \u0644\u0644\u0646\u0648\u0645", disabled: selectedHouseOwnerId !== account.id || !nearHouseBed || houseSleeping, onClick: sleepInBed, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-headboard" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-frame" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-mattress" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-pillow" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-quilt" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-leg leg-a" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-leg leg-b" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: nearHouseBed ? "\u0627\u0636\u063A\u0637 \u0644\u0644\u0646\u0648\u0645" : "\u0633\u0631\u064A\u0631\u0643" })
-              ] }),
-              selectedHouse.furniture.includes("sofa") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-sofa", children: "\u0643\u0646\u0628\u0629" }),
-              selectedHouse.furniture.includes("tv") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-tv", children: "\u062A\u0644\u0641\u0632\u064A\u0648\u0646" }),
-              selectedHouse.furniture.includes("kitchen") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-kitchen", children: "\u0645\u0637\u0628\u062E" }),
-              selectedHouse.furniture.includes("fireplace") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-fireplace", children: "\u0645\u062F\u0641\u0623\u0629" }),
-              selectedHouse.furniture.includes("desk") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-desk", children: "\u0645\u0643\u062A\u0628" }),
-              selectedHouse.furniture.includes("wardrobe") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-wardrobe", children: "\u062F\u0648\u0644\u0627\u0628" }),
-              selectedHouse.petBed && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-petbed", children: "\u0633\u0631\u064A\u0631 \u0627\u0644\u062D\u064A\u0648\u0627\u0646" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-house-room-walker${houseSleeping ? " is-lying-down" : ""}`, style: { left: `${houseWalkerPosition.x}%`, top: `${houseWalkerPosition.y}%` }, "aria-label": houseSleeping ? `${account.name} \u0646\u0627\u0626\u0645\u0629` : `\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0628\u064A\u062A ${selectedHouseOwner.name}`, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-house-room-avatar", pose: houseSleeping ? "stand" : housePose === "eat" || housePose === "drink" ? "eat" : housePose === "sit" ? "sit" : "stand" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: account.name })
-              ] })
-            ] }),
-            houseFurnitureShopOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-house-furniture-shop", role: "dialog", "aria-modal": "false", "aria-labelledby": "cbi-house-furniture-shop-title", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u062A\u062C\u0647\u064A\u0632 \u0627\u0644\u063A\u0631\u0641\u0629" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { id: "cbi-house-furniture-shop-title", children: "\u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B" })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B", onClick: () => setHouseFurnitureShopOpen(false), children: "\xD7" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u062E\u062A\u0627\u0631 \u0642\u0637\u0639\u0629 \u0644\u0644\u0623\u0648\u0636\u0629. \u0627\u0644\u0633\u0639\u0631 \u0628\u0639\u0645\u0644\u0629 OMS." }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-house-furniture-shop-grid", children: FURNITURE.map((item) => {
-                const owned = selectedHouse.furniture.includes(item.id);
-                return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-house-furniture-shop-item", disabled: owned || mainAccountBalance < item.price, onClick: () => buyFurniture(item.id), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-pet-shelf", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0631\u0641 \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A" }),
+                PET_SHOP_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-store-product", disabled: account.kind === "ruler" || mainAccountBalance < item.price || item.id === "bed" && currentHouse.petBed, onClick: () => buyPetItem(item.id), children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-store-product-text", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: owned ? "\u0641\u064A \u0627\u0644\u0628\u064A\u062A" : `${item.price} OMS` })
-                ] }, item.id);
-              }) })
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
+                    item.price,
+                    " OMS"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: item.id === "bed" && currentHouse.petBed ? "\u0645\u0648\u062C\u0648\u062F" : "\u0627\u0634\u062A\u0631\u064A +" })
+                ] }) }, item.id))
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-store-shift-button", disabled: account.kind === "ruler" || !!currentShift, onClick: () => startShift(account.id, "supermarket"), children: currentShift?.place === "supermarket" ? `\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \xB7 \u0628\u0627\u0642\u064A ${formatTime(nowSeconds)}` : "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \xB7 4 \u062F\u0642\u0627\u0626\u0642 / 60 OMS" })
+            ] }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("nav", { className: "cbi-store-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u062D\u0644" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0639\u0644\u0649", onClick: () => walkInsideStore(0, -1), children: "\u25B2" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onClick: () => walkInsideStore(-1, 0), children: "\u25C0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onClick: () => walkInsideStore(1, 0), children: "\u25B6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0633\u0641\u0644", onClick: () => walkInsideStore(0, 1), children: "\u25BC" })
+              ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-caption", children: "\u0627\u0644\u0628\u0627\u0628 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639" }),
-            houseSleeping && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-night", role: "status", "aria-live": "polite", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "house-night-stars", children: "\u2726\u3000\u22C6\u3000\u2726\u3000\u22C6\u3000\u2727" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0644\u064A\u0644 \u0628\u064A\u0639\u062F\u0651\u064A" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0631\u0627\u062D\u0629 \u0642\u0635\u064A\u0631\u0629 \u0641\u064A \u0633\u0631\u064A\u0631\u0643..." })
-            ] }),
-            statusMessage && !houseSleeping && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-house-room-status", role: "status", children: statusMessage })
+            statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-store-status", role: "status", children: statusMessage })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("nav", { className: "cbi-house-walk-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0628\u064A\u062A", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634 \u0641\u064A \u0627\u0644\u0628\u064A\u062A" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0639\u0644\u0649", onClick: () => walkInsideHouse(0, -1), children: "\u25B2" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onClick: () => walkInsideHouse(-1, 0), children: "\u25C0" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onClick: () => walkInsideHouse(1, 0), children: "\u25B6" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0633\u0641\u0644", onClick: () => walkInsideHouse(0, 1), children: "\u25BC" })
+          factoryInteriorOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-factory-interior-screen", role: "dialog", "aria-modal": "true", "aria-label": "\u0645\u0635\u0646\u0639 \u0625\u0646\u062F\u0648\u0645\u064A \u0648\u0628\u064A\u0628\u0633\u064A \u0645\u0646 \u0627\u0644\u062F\u0627\u062E\u0644", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-factory-interior-header", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062F\u064A\u0646\u0629 CBI \xB7 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0645\u0635\u0627\u0646\u0639 \u0625\u0646\u062F\u0648\u0645\u064A \u0648\u0628\u064A\u0628\u0633\u064A" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u062A\u0645\u0634\u0651\u064A \u0628\u064A\u0646 \u062E\u0637\u0651\u064A \u0627\u0644\u0625\u0646\u062A\u0627\u062C. \u0627\u0628\u062F\u0623 \u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0648\u0625\u0646\u062A\u0650 \u0648\u0627\u0642\u0641\u0629 \u062C\u0646\u0628 \u0627\u0644\u0645\u0627\u0643\u064A\u0646\u0629." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0644\u062E\u0631\u0648\u062C \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639", onClick: () => {
+                setFactoryInteriorOpen(false);
+                setStatusMessage("\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0645\u0635\u0646\u0639 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
+              }, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-room", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-room-wall", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-window window-a" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-window window-b" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0645\u0635\u0646\u0639 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0625\u0646\u062A\u0627\u062C \u064A\u0648\u0645\u064A \xB7 \u0648\u0631\u062F\u064A\u0627\u062A \u0664 \u062F\u0642\u0627\u0626\u0642" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-factory-room-pipe pipe-one" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-factory-room-pipe pipe-two" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-factory-room-beam beam-one" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-factory-room-beam beam-two" }),
+              ["indomie", "pepsi"].map((kind) => {
+                const isIndomie = kind === "indomie";
+                const lineName = isIndomie ? "\u0625\u0646\u062F\u0648\u0645\u064A" : "\u0628\u064A\u0628\u0633\u064A";
+                const near = nearFactoryLine(kind);
+                const active = currentShift?.place === "factory" && currentShift.factoryLine === kind;
+                return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: `cbi-factory-room-line line-${kind}${near ? " is-near" : ""}${active ? " is-active" : ""}`, "aria-label": `\u062E\u0637 \u0625\u0646\u062A\u0627\u062C ${lineName}`, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-line-title", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-factory-room-brand brand-${kind}`, children: lineName }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
+                        "\u062E\u0637 \u0625\u0646\u062A\u0627\u062C ",
+                        lineName
+                      ] }),
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: active ? `\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \xB7 \u0628\u0627\u0642\u064A ${formatTime(nowSeconds)}` : "\u0645\u0627\u0643\u064A\u0646\u0629 \u0627\u0644\u062A\u0639\u0628\u0626\u0629 \u0648\u0627\u0644\u0633\u064A\u0631 \u0627\u0644\u0645\u062A\u062D\u0631\u0643" })
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-factory-room-machine machine-${kind}`, "aria-hidden": "true", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "room-machine-tank" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "room-machine-pipe" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "room-machine-window" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "room-machine-gear" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", {})
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-factory-room-conveyor conveyor-${kind}`, "aria-hidden": "true", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "conveyor-track" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    [0, 1, 2].map((product, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-factory-product ${isIndomie ? "product-noodle" : "product-can"}`, style: { left: `${7 + index * 29}%`, animationDelay: `${index * -1.1}s` }, children: isIndomie ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "noodle-art" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0625\u0646\u062F\u0648\u0645\u064A" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0646\u0648\u062F\u0644\u0632" })
+                    ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "pepsi-can-top" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "pepsi-logo" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "PEPSI" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "pepsi-can-bottom" })
+                    ] }) }, product))
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-factory-line-action", disabled: !near || account.kind === "ruler" || !!currentShift, onClick: () => startFactoryShift(kind), children: active ? "\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629" : near ? "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \xB7 \u0664 \u062F\u0642\u0627\u0626\u0642 / \u0666\u0660 OMS" : "\u0627\u0642\u062A\u0631\u0628\u064A \u0645\u0646 \u0627\u0644\u0645\u0627\u0643\u064A\u0646\u0629" })
+                ] }, kind);
+              }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-worker worker-indomie", role: "img", "aria-label": "Indomie line worker", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: FACTORY_WORKER_PROFILES[1], className: "cbi-factory-worker-avatar" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-worker worker-pepsi", role: "img", "aria-label": "Pepsi line worker", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: FACTORY_WORKER_PROFILES[0], className: "cbi-factory-worker-avatar" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-floor-mark", "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: `cbi-factory-room-player${factoryWalkMoving ? " is-walking" : ""}`, style: { left: `${factoryWalkerPosition.x}%`, top: `${factoryWalkerPosition.y}%`, ...walkLegVars(factoryWalkDist, factoryWalkMoving) }, "aria-label": `\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639 \u0642\u0631\u0628 ${nearFactoryLine("indomie") ? "\u062E\u0637 \u0625\u0646\u062F\u0648\u0645\u064A" : nearFactoryLine("pepsi") ? "\u062E\u0637 \u0628\u064A\u0628\u0633\u064A" : "\u0627\u0644\u0645\u062F\u062E\u0644"}`, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-avatar-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-factory-room-avatar" }) }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-exit", children: "\u0628\u0627\u0628 \u0627\u0644\u0634\u0627\u0631\u0639" }),
+              statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-status", role: "status", children: statusMessage })
+            ] }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("nav", { className: "cbi-store-controls cbi-factory-room-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0639\u0644\u0649", onClick: () => walkInsideFactory(0, -1), children: "\u25B2" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onClick: () => walkInsideFactory(-1, 0), children: "\u25C0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onClick: () => walkInsideFactory(1, 0), children: "\u25B6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0633\u0641\u0644", onClick: () => walkInsideFactory(0, 1), children: "\u25BC" })
+              ] })
             ] })
           ] }),
-          selectedHouseOwnerId === account.id ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("footer", { className: "cbi-house-interior-footer", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-needs", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-                "\u0637\u0627\u0642\u0629 ",
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
+          houseInteriorOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: `cbi-house-interior-screen${houseSleeping ? " is-sleeping" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": `\u062F\u0627\u062E\u0644 \u0628\u064A\u062A ${selectedHouseOwner.name}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-house-interior-header", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
+                  "\u0645\u062F\u064A\u0646\u0629 CBI \xB7 ",
+                  selectedHouseOwnerId === account.id ? "\u0628\u064A\u062A\u0643" : "\u0632\u064A\u0627\u0631\u0629 \u0628\u0625\u0630\u0646 \u0635\u0627\u062D\u0628 \u0627\u0644\u0628\u064A\u062A"
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h2", { children: [
+                  "\u0628\u064A\u062A ",
+                  selectedHouseOwner.name
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u063A\u0631\u0641\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \u062A\u0645\u0634\u064A \u0641\u064A\u0647\u0627. \u0627\u0642\u0631\u0651\u0628\u064A \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u0645\u0646 \u0627\u0644\u0633\u0631\u064A\u0631 \u0648\u0627\u0636\u063A\u0637 \u0639\u0644\u064A\u0647 \u0644\u0644\u0646\u0648\u0645." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-energy", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u0637\u0627\u0642\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
                   currentNeeds.energy,
                   "%"
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-                "\u062C\u0648\u0639 ",
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
-                  currentNeeds.hunger,
-                  "%"
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: houseSleeping, "aria-label": "\u0627\u0644\u062E\u0631\u0648\u062C \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639", onClick: () => {
+                setHouseInteriorOpen(false);
+                setHouseFurnitureShopOpen(false);
+                setStatusMessage("\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0628\u064A\u062A \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
+              }, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-walkable", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-backwall", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-room-window", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u063A\u0631\u0641\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-room-shelf", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-room-lamp" }),
+                selectedHouseOwnerId === account.id && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-house-furniture-wall-button", "aria-label": "\u0627\u0641\u062A\u062D \u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B", title: "\u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B", onClick: () => setHouseFurnitureShopOpen(true), children: "\u{1F6CB}" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-floor", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-rug" }),
+                selectedHouse.furniture.includes("carpet") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-extra-rug" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-room-door" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-room-plant" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: `cbi-house-bed-block${nearHouseBed ? " is-near" : ""}`, "aria-label": nearHouseBed ? "\u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0633\u0631\u064A\u0631 \u0644\u0644\u0646\u0648\u0645 \u0648\u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0627\u0644\u0637\u0627\u0642\u0629" : "\u0627\u0642\u062A\u0631\u0628\u064A \u0645\u0646 \u0627\u0644\u0633\u0631\u064A\u0631 \u0644\u0644\u0646\u0648\u0645", disabled: selectedHouseOwnerId !== account.id || !nearHouseBed || houseSleeping, onClick: sleepInBed, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-headboard" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-frame" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-mattress" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-pillow" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-quilt" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-leg leg-a" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "block-bed-leg leg-b" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: nearHouseBed ? "\u0627\u0636\u063A\u0637 \u0644\u0644\u0646\u0648\u0645" : "\u0633\u0631\u064A\u0631\u0643" })
+                ] }),
+                selectedHouse.furniture.includes("sofa") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-sofa", children: "\u0643\u0646\u0628\u0629" }),
+                selectedHouse.furniture.includes("tv") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-tv", children: "\u062A\u0644\u0641\u0632\u064A\u0648\u0646" }),
+                selectedHouse.furniture.includes("kitchen") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-kitchen", children: "\u0645\u0637\u0628\u062E" }),
+                selectedHouse.furniture.includes("fireplace") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-fireplace", children: "\u0645\u062F\u0641\u0623\u0629" }),
+                selectedHouse.furniture.includes("desk") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-desk", children: "\u0645\u0643\u062A\u0628" }),
+                selectedHouse.furniture.includes("wardrobe") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-wardrobe", children: "\u062F\u0648\u0644\u0627\u0628" }),
+                selectedHouse.petBed && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-petbed", children: "\u0633\u0631\u064A\u0631 \u0627\u0644\u062D\u064A\u0648\u0627\u0646" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-house-room-walker${houseSleeping ? " is-lying-down" : ""}`, style: { left: `${houseWalkerPosition.x}%`, top: `${houseWalkerPosition.y}%` }, "aria-label": houseSleeping ? `${account.name} \u0646\u0627\u0626\u0645\u0629` : `\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0628\u064A\u062A ${selectedHouseOwner.name}`, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-house-room-avatar", pose: houseSleeping ? "stand" : housePose === "eat" || housePose === "drink" ? "eat" : housePose === "sit" ? "sit" : "stand" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: account.name })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-                "\u0639\u0637\u0634 ",
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
-                  currentNeeds.thirst,
-                  "%"
+              houseFurnitureShopOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-house-furniture-shop", role: "dialog", "aria-modal": "false", "aria-labelledby": "cbi-house-furniture-shop-title", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u062A\u062C\u0647\u064A\u0632 \u0627\u0644\u063A\u0631\u0641\u0629" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { id: "cbi-house-furniture-shop-title", children: "\u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B" })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B", onClick: () => setHouseFurnitureShopOpen(false), children: "\xD7" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u062E\u062A\u0627\u0631 \u0642\u0637\u0639\u0629 \u0644\u0644\u0623\u0648\u0636\u0629. \u0627\u0644\u0633\u0639\u0631 \u0628\u0639\u0645\u0644\u0629 OMS." }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-house-furniture-shop-grid", children: FURNITURE.map((item) => {
+                  const owned = selectedHouse.furniture.includes(item.id);
+                  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-house-furniture-shop-item", disabled: owned || mainAccountBalance < item.price, onClick: () => buyFurniture(item.id), children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: owned ? "\u0641\u064A \u0627\u0644\u0628\u064A\u062A" : `${item.price} OMS` })
+                  ] }, item.id);
+                }) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-room-caption", children: "\u0627\u0644\u0628\u0627\u0628 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639" }),
+              houseSleeping && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-night", role: "status", "aria-live": "polite", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "house-night-stars", children: "\u2726\u3000\u22C6\u3000\u2726\u3000\u22C6\u3000\u2727" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0644\u064A\u0644 \u0628\u064A\u0639\u062F\u0651\u064A" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0631\u0627\u062D\u0629 \u0642\u0635\u064A\u0631\u0629 \u0641\u064A \u0633\u0631\u064A\u0631\u0643..." })
+              ] }),
+              statusMessage && !houseSleeping && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-house-room-status", role: "status", children: statusMessage })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("nav", { className: "cbi-house-walk-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0628\u064A\u062A", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634 \u0641\u064A \u0627\u0644\u0628\u064A\u062A" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0639\u0644\u0649", onClick: () => walkInsideHouse(0, -1), children: "\u25B2" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onClick: () => walkInsideHouse(-1, 0), children: "\u25C0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onClick: () => walkInsideHouse(1, 0), children: "\u25B6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0633\u0641\u0644", onClick: () => walkInsideHouse(0, 1), children: "\u25BC" })
+              ] })
+            ] }),
+            selectedHouseOwnerId === account.id ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("footer", { className: "cbi-house-interior-footer", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-needs", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                  "\u0637\u0627\u0642\u0629 ",
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
+                    currentNeeds.energy,
+                    "%"
+                  ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                  "\u062C\u0648\u0639 ",
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
+                    currentNeeds.hunger,
+                    "%"
+                  ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                  "\u0639\u0637\u0634 ",
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
+                    currentNeeds.thirst,
+                    "%"
+                  ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
+                  "\u0645\u062E\u0632\u0648\u0646: \u0648\u062C\u0628\u0627\u062A ",
+                  currentPantry.meals,
+                  " \xB7 \u0645\u0627\u0621 ",
+                  currentPantry.water,
+                  " \xB7 \u062E\u0627\u0645 ",
+                  currentPantry.rawFood
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
-                "\u0645\u062E\u0632\u0648\u0646: \u0648\u062C\u0628\u0627\u062A ",
-                currentPantry.meals,
-                " \xB7 \u0645\u0627\u0621 ",
-                currentPantry.water,
-                " \xB7 \u062E\u0627\u0645 ",
-                currentPantry.rawFood
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-quick-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: houseSleeping || !nearHouseBed, onClick: sleepInBed, children: houseSleeping ? "\u0644\u064A\u0644\u0629 \u0642\u0635\u064A\u0631\u0629..." : nearHouseBed ? "\u0646\u0627\u0645 \u0641\u064A \u0627\u0644\u0633\u0631\u064A\u0631" : "\u0627\u0642\u062A\u0631\u0628\u064A \u0645\u0646 \u0627\u0644\u0633\u0631\u064A\u0631" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", disabled: currentPantry.meals < 1 || houseSleeping, onClick: eatMeal, children: [
-                "\u0643\u0644\u064A \u0648\u062C\u0628\u0629 (",
-                currentPantry.meals,
-                ")"
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-quick-actions", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: houseSleeping || !nearHouseBed, onClick: sleepInBed, children: houseSleeping ? "\u0644\u064A\u0644\u0629 \u0642\u0635\u064A\u0631\u0629..." : nearHouseBed ? "\u0646\u0627\u0645 \u0641\u064A \u0627\u0644\u0633\u0631\u064A\u0631" : "\u0627\u0642\u062A\u0631\u0628\u064A \u0645\u0646 \u0627\u0644\u0633\u0631\u064A\u0631" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", disabled: currentPantry.meals < 1 || houseSleeping, onClick: eatMeal, children: [
+                  "\u0643\u0644\u064A \u0648\u062C\u0628\u0629 (",
+                  currentPantry.meals,
+                  ")"
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", disabled: currentPantry.water < 1 || houseSleeping, onClick: drinkWater, children: [
+                  "\u0627\u0634\u0631\u0628 \u0645\u0627\u0621 (",
+                  currentPantry.water,
+                  ")"
+                ] }),
+                currentHouse.furniture.includes("kitchen") && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", disabled: currentPantry.rawFood < 1 || houseSleeping, onClick: cookMeal, children: [
+                  "\u0627\u0637\u0628\u062E\u064A (",
+                  currentPantry.rawFood,
+                  ")"
+                ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", disabled: currentPantry.water < 1 || houseSleeping, onClick: drinkWater, children: [
-                "\u0627\u0634\u0631\u0628 \u0645\u0627\u0621 (",
-                currentPantry.water,
-                ")"
-              ] }),
-              currentHouse.furniture.includes("kitchen") && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", disabled: currentPantry.rawFood < 1 || houseSleeping, onClick: cookMeal, children: [
-                "\u0627\u0637\u0628\u062E\u064A (",
-                currentPantry.rawFood,
-                ")"
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { className: "cbi-house-management", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("summary", { children: "\u062A\u0648\u0633\u0639\u0629 \u0627\u0644\u0628\u064A\u062A" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-house-management-items", children: HOUSE_UPGRADES.map((upgrade) => {
+                  const owned = upgrade.id === "room" ? currentHouse.rooms > 1 : upgrade.id === "secondFloor" ? currentHouse.secondFloor : upgrade.id === "walls" ? currentHouse.walls : currentHouse.garden;
+                  return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: owned || mainAccountBalance < upgrade.price, onClick: () => buyUpgrade(upgrade.id), children: owned ? `${upgrade.name} \xB7 \u0645\u0648\u062C\u0648\u062F` : `${upgrade.name} \xB7 ${upgrade.price} OMS` }, upgrade.id);
+                }) })
               ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { className: "cbi-house-management", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("summary", { children: "\u062A\u0648\u0633\u0639\u0629 \u0627\u0644\u0628\u064A\u062A" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-house-management-items", children: HOUSE_UPGRADES.map((upgrade) => {
-                const owned = upgrade.id === "room" ? currentHouse.rooms > 1 : upgrade.id === "secondFloor" ? currentHouse.secondFloor : upgrade.id === "walls" ? currentHouse.walls : currentHouse.garden;
-                return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: owned || mainAccountBalance < upgrade.price, onClick: () => buyUpgrade(upgrade.id), children: owned ? `${upgrade.name} \xB7 \u0645\u0648\u062C\u0648\u062F` : `${upgrade.name} \xB7 ${upgrade.price} OMS` }, upgrade.id);
-              }) })
-            ] })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-house-guest-note", children: "\u0623\u0646\u062A\u0650 \u062A\u0632\u0648\u0631\u064A\u0646 \u0627\u0644\u0628\u064A\u062A \u0628\u0625\u0630\u0646 \u0635\u0627\u062D\u0628\u062A\u0647. \u062A\u0642\u062F\u0631 \u062A\u062A\u0645\u0634\u064A \u0641\u064A\u0647\u060C \u0644\u0643\u0646 \u0627\u0644\u0633\u0631\u064A\u0631 \u0648\u0627\u0644\u0645\u0642\u062A\u0646\u064A\u0627\u062A \u062A\u062E\u0635 \u0635\u0627\u062D\u0628 \u0627\u0644\u0628\u064A\u062A." })
-        ] }),
-        palaceInteriorOpen && palaceScene === "hall" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PalaceHall, { chatAuth: sessionAuth, canManage: account.kind === "ruler", notice: statusMessage, playerName: account.name, playerProfile: visibleProfile, onExit: () => {
-          setPalaceInteriorOpen(false);
-          setStatusMessage("\u062E\u0631\u062C\u062A \u0645\u0646 \u0627\u0644\u0642\u0635\u0631 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
-        }, onOffice: () => {
-          setPalaceInteriorOpen(false);
-          setSelectedCityPlace("palace");
-        }, onStairs: () => {
-          setPalaceScene("corridor");
-          setStatusMessage("");
-        } }),
-        palaceInteriorOpen && palaceScene === "corridor" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PalaceCorridor, { playerName: account.name, playerProfile: visibleProfile, onBack: () => {
-          setPalaceScene("hall");
-          setStatusMessage("");
-        }, onRoom: (room) => {
-          setPalaceScene(room);
-          setStatusMessage("");
-        } }),
-        palaceInteriorOpen && (palaceScene === "bedroom-sara" || palaceScene === "bedroom-mo" || palaceScene === "bedroom-omar") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PalaceBedroom, { room: palaceScene, canManage: account.kind === "ruler", onPickUp: () => addHeldItem({ id: "cigarettes", label: "\u0633\u062C\u0627\u064A\u0631", kind: "item", glyph: "\u25AE", color: "#d9533a" }), onOpenActions: () => setCitizenActionsOpen(true), onBack: () => {
-          setPalaceScene("corridor");
-          setStatusMessage("");
-        } }),
-        restaurantInteriorOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ShawarmaInterior, { accountName: account.name, profile: visibleProfile, position: restaurantWalkerPosition, activeShift: account.kind === "ruler" || !!currentShift, timeLabel: formatTime(nowSeconds), status: statusMessage, balance: formatOMS(mainAccountBalance), onExit: () => {
-          setRestaurantInteriorOpen(false);
-          setStatusMessage("");
-        }, onWalk: walkInsideRestaurant, onBuy: () => buyStoreGood("meal", 15), onShift: () => startShift(account.id, "restaurant") }),
-        (policeInteriorOpen || jailInteriorOpen) && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PoliceStationInterior, { inmates: activeJailedCitizens.map((citizen) => {
-          const jailedProfile = cityAvatarProfile(citizen.id, citizen.name, profiles, pets);
-          return { id: citizen.id, name: citizen.name, skinTone: jailedProfile.skinTone, hairColor: jailedProfile.hairColor, clothesColor: jailedProfile.clothesColor, until: jailUntil[citizen.id] || Date.now() };
-        }), canExit: jailSeconds === 0, initialRoom: jailInteriorOpen ? "prison" : "office", onExit: () => {
-          setPoliceInteriorOpen(false);
-          setJailInteriorOpen(false);
-          setStatusMessage(jailInteriorOpen ? "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0633\u062C\u0646 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639." : "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0642\u0633\u0645 \u0627\u0644\u0634\u0631\u0637\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
-        } }),
-        citizenActionsOpen && account.kind === "ruler" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RulerCitizenActionsPanel, { citizens: cityCitizens, selectedId: rulerTargetId, onSelect: (id2) => {
-          setRulerTargetId(id2);
-          const picked = cityCitizens.find((person) => person.id === id2);
-          if (picked) addHeldItem({ id: `citizen-${id2}`, label: picked.name, kind: "citizen", glyph: picked.name.slice(0, 1), color: "#3974c7" });
-        }, balances, jailedIds: new Set(activeJailedCitizens.map((citizen) => citizen.id)), status: statusMessage, onAction: applyRulerPower, onClose: () => setCitizenActionsOpen(false) }),
-        selectedCityPlace && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop", role: "presentation", onMouseDown: (event) => {
-          if (event.target === event.currentTarget) setSelectedCityPlace(null);
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-city-modal-title", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: selectedCityPlace === "house" ? selectedHouseOwnerId === account.id ? "\u0645\u0644\u0643\u064A\u0629 \u062E\u0627\u0635\u0629" : "\u0632\u064A\u0627\u0631\u0629 \u0628\u0625\u0630\u0646 \u0627\u0644\u0645\u0627\u0644\u0643" : "\u0645\u0644\u0643\u064A\u0629 \u0627\u0644\u062F\u0648\u0644\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-city-modal-title", children: selectedCityPlace === "house" ? `\u0628\u064A\u062A ${selectedHouseOwner.name}` : selectedCityPlace === "palace" ? "\u0642\u0635\u0631 \u0627\u0644\u062D\u0643\u0627\u0645" : selectedCityPlace === "petShop" ? "\u0628\u064A\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A" : selectedCityPlace === "shelter" ? "\u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A" : selectedCityPlace === "mall" ? "\u0627\u0644\u0645\u0648\u0644" : CITY_FACILITIES.find((place) => place.id === selectedCityPlace)?.name })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642", onClick: () => setSelectedCityPlace(null), children: "\xD7" })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-house-guest-note", children: "\u0623\u0646\u062A\u0650 \u062A\u0632\u0648\u0631\u064A\u0646 \u0627\u0644\u0628\u064A\u062A \u0628\u0625\u0630\u0646 \u0635\u0627\u062D\u0628\u062A\u0647. \u062A\u0642\u062F\u0631 \u062A\u062A\u0645\u0634\u064A \u0641\u064A\u0647\u060C \u0644\u0643\u0646 \u0627\u0644\u0633\u0631\u064A\u0631 \u0648\u0627\u0644\u0645\u0642\u062A\u0646\u064A\u0627\u062A \u062A\u062E\u0635 \u0635\u0627\u062D\u0628 \u0627\u0644\u0628\u064A\u062A." })
           ] }),
-          selectedCityPlace === "house" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0628\u064A\u062A \u0635\u063A\u064A\u0631 \u0644\u0643\u0644 \u0645\u0648\u0627\u0637\u0646\u060C \u0648\u0627\u0644\u0633\u0631\u064A\u0631 \u0645\u0648\u062C\u0648\u062F \u0645\u0646 \u0627\u0644\u0628\u062F\u0627\u064A\u0629. \u0627\u0644\u062A\u0648\u0633\u0639\u0627\u062A \u0648\u0627\u0644\u0623\u062B\u0627\u062B \u062A\u0643\u0644\u0641 OMS \u062A\u062C\u0631\u064A\u0628\u064A\u0629." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-facts", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-                selectedHouse.rooms,
-                " \u063A\u0631\u0641\u0629"
+          palaceInteriorOpen && palaceScene === "hall" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PalaceHall, { chatAuth: sessionAuth, canManage: account.kind === "ruler", notice: statusMessage, playerName: account.name, playerProfile: visibleProfile, onExit: () => {
+            setPalaceInteriorOpen(false);
+            setStatusMessage("\u062E\u0631\u062C\u062A \u0645\u0646 \u0627\u0644\u0642\u0635\u0631 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
+          }, onOffice: () => {
+            setPalaceInteriorOpen(false);
+            setSelectedCityPlace("palace");
+          }, onStairs: () => {
+            setPalaceScene("corridor");
+            setStatusMessage("");
+          } }),
+          palaceInteriorOpen && palaceScene === "corridor" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PalaceCorridor, { playerName: account.name, playerProfile: visibleProfile, onBack: () => {
+            setPalaceScene("hall");
+            setStatusMessage("");
+          }, onRoom: (room) => {
+            setPalaceScene(room);
+            setStatusMessage("");
+          } }),
+          palaceInteriorOpen && (palaceScene === "bedroom-sara" || palaceScene === "bedroom-mo" || palaceScene === "bedroom-omar") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PalaceBedroom, { room: palaceScene, canManage: account.kind === "ruler", onPickUp: () => addHeldItem({ id: "cigarettes", label: "\u0633\u062C\u0627\u064A\u0631", kind: "item", glyph: "\u25AE", color: "#d9533a" }), onOpenActions: () => setCitizenActionsOpen(true), onBack: () => {
+            setPalaceScene("corridor");
+            setStatusMessage("");
+          } }),
+          restaurantInteriorOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ShawarmaInterior, { accountName: account.name, profile: visibleProfile, position: restaurantWalkerPosition, activeShift: account.kind === "ruler" || !!currentShift, timeLabel: formatTime(nowSeconds), status: statusMessage, balance: formatOMS(mainAccountBalance), onExit: () => {
+            setRestaurantInteriorOpen(false);
+            setStatusMessage("");
+          }, onWalk: walkInsideRestaurant, onBuy: () => buyStoreGood("meal", 15), onShift: () => startShift(account.id, "restaurant") }),
+          (policeInteriorOpen || jailInteriorOpen) && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PoliceStationInterior, { inmates: activeJailedCitizens.map((citizen) => {
+            const jailedProfile = cityAvatarProfile(citizen.id, citizen.name, profiles, pets);
+            return { id: citizen.id, name: citizen.name, skinTone: jailedProfile.skinTone, hairColor: jailedProfile.hairColor, clothesColor: jailedProfile.clothesColor, until: jailUntil[citizen.id] || Date.now() };
+          }), canExit: jailSeconds === 0, initialRoom: jailInteriorOpen ? "prison" : "office", onExit: () => {
+            setPoliceInteriorOpen(false);
+            setJailInteriorOpen(false);
+            setStatusMessage(jailInteriorOpen ? "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0633\u062C\u0646 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639." : "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0642\u0633\u0645 \u0627\u0644\u0634\u0631\u0637\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
+          } }),
+          citizenActionsOpen && account.kind === "ruler" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RulerCitizenActionsPanel, { citizens: cityCitizens, selectedId: rulerTargetId, onSelect: (id2) => {
+            setRulerTargetId(id2);
+            const picked = cityCitizens.find((person) => person.id === id2);
+            if (picked) addHeldItem({ id: `citizen-${id2}`, label: picked.name, kind: "citizen", glyph: picked.name.slice(0, 1), color: "#3974c7" });
+          }, balances, jailedIds: new Set(activeJailedCitizens.map((citizen) => citizen.id)), status: statusMessage, onAction: applyRulerPower, onClose: () => setCitizenActionsOpen(false) }),
+          selectedCityPlace && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop", role: "presentation", onMouseDown: (event) => {
+            if (event.target === event.currentTarget) setSelectedCityPlace(null);
+          }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-city-modal-title", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: selectedCityPlace === "house" ? selectedHouseOwnerId === account.id ? "\u0645\u0644\u0643\u064A\u0629 \u062E\u0627\u0635\u0629" : "\u0632\u064A\u0627\u0631\u0629 \u0628\u0625\u0630\u0646 \u0627\u0644\u0645\u0627\u0644\u0643" : "\u0645\u0644\u0643\u064A\u0629 \u0627\u0644\u062F\u0648\u0644\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-city-modal-title", children: selectedCityPlace === "house" ? `\u0628\u064A\u062A ${selectedHouseOwner.name}` : selectedCityPlace === "palace" ? "\u0642\u0635\u0631 \u0627\u0644\u062D\u0643\u0627\u0645" : selectedCityPlace === "petShop" ? "\u0628\u064A\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A" : selectedCityPlace === "shelter" ? "\u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A" : selectedCityPlace === "mall" ? "\u0627\u0644\u0645\u0648\u0644" : CITY_FACILITIES.find((place) => place.id === selectedCityPlace)?.name })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: selectedHouse.secondFloor ? "\u062F\u0648\u0631\u0627\u0646" : "\u062F\u0648\u0631 \u0648\u0627\u062D\u062F" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: selectedHouse.garden ? "\u062D\u062F\u064A\u0642\u0629" : "\u0645\u0646 \u062F\u0648\u0646 \u062D\u062F\u064A\u0642\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0633\u0631\u064A\u0631 \u0645\u0648\u062C\u0648\u062F" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: selectedHouse.walls ? "\u062C\u062F\u0631\u0627\u0646 \u0645\u0637\u0648\u0651\u0631\u0629" : "\u062C\u062F\u0631\u0627\u0646 \u0623\u0633\u0627\u0633\u064A\u0629" }),
-              selectedHouse.petBed && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0633\u0631\u064A\u0631 \u062D\u064A\u0648\u0627\u0646" })
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642", onClick: () => setSelectedCityPlace(null), children: "\xD7" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-scene", role: "img", "aria-label": `\u063A\u0631\u0641\u0629 \u0628\u064A\u062A ${selectedHouseOwner.name} \u0645\u0641\u062A\u0648\u062D\u0629 \u0645\u0646 \u0627\u0644\u0623\u0645\u0627\u0645\u060C \u0633\u0631\u064A\u0631 \u0648\u0623\u062B\u0627\u062B \u0642\u0627\u0628\u0644 \u0644\u0644\u0625\u0636\u0627\u0641\u0629 \u0628\u0640 OMS`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { className: "cbi-house-illustration", src: cbi_house_interior_painted_default, alt: "", "aria-hidden": "true" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-room-back-wall", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-window", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
+            selectedCityPlace === "house" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0628\u064A\u062A \u0635\u063A\u064A\u0631 \u0644\u0643\u0644 \u0645\u0648\u0627\u0637\u0646\u060C \u0648\u0627\u0644\u0633\u0631\u064A\u0631 \u0645\u0648\u062C\u0648\u062F \u0645\u0646 \u0627\u0644\u0628\u062F\u0627\u064A\u0629. \u0627\u0644\u062A\u0648\u0633\u0639\u0627\u062A \u0648\u0627\u0644\u0623\u062B\u0627\u062B \u062A\u0643\u0644\u0641 OMS \u062A\u062C\u0631\u064A\u0628\u064A\u0629." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-facts", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                  selectedHouse.rooms,
+                  " \u063A\u0631\u0641\u0629"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-room-picture", children: "C" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-shelf", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: selectedHouse.secondFloor ? "\u062F\u0648\u0631\u0627\u0646" : "\u062F\u0648\u0631 \u0648\u0627\u062D\u062F" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: selectedHouse.garden ? "\u062D\u062F\u064A\u0642\u0629" : "\u0645\u0646 \u062F\u0648\u0646 \u062D\u062F\u064A\u0642\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0633\u0631\u064A\u0631 \u0645\u0648\u062C\u0648\u062F" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: selectedHouse.walls ? "\u062C\u062F\u0631\u0627\u0646 \u0645\u0637\u0648\u0651\u0631\u0629" : "\u062C\u062F\u0631\u0627\u0646 \u0623\u0633\u0627\u0633\u064A\u0629" }),
+                selectedHouse.petBed && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0633\u0631\u064A\u0631 \u062D\u064A\u0648\u0627\u0646" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-room-scene", role: "img", "aria-label": `\u063A\u0631\u0641\u0629 \u0628\u064A\u062A ${selectedHouseOwner.name} \u0645\u0641\u062A\u0648\u062D\u0629 \u0645\u0646 \u0627\u0644\u0623\u0645\u0627\u0645\u060C \u0633\u0631\u064A\u0631 \u0648\u0623\u062B\u0627\u062B \u0642\u0627\u0628\u0644 \u0644\u0644\u0625\u0636\u0627\u0641\u0629 \u0628\u0640 OMS`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { className: "cbi-house-illustration", src: cbi_house_interior_painted_default, alt: "", "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-room-back-wall", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-window", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-room-picture", children: "C" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-shelf", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {})
+                  ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-room-side-wall", "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-room-floor", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-room-rug" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-bed", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0633\u0631\u064A\u0631" })
+                  ] }),
+                  selectedHouse.furniture.includes("sofa") && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-sofa", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0643\u0646\u0628\u0629" })
+                  ] }),
+                  selectedHouse.furniture.includes("tv") && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-tv", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u062A\u0644\u0641\u0632\u064A\u0648\u0646" })
+                  ] }),
+                  selectedHouse.furniture.includes("kitchen") && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-kitchen", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0645\u0637\u0628\u062E" })
+                  ] }),
+                  selectedHouse.furniture.includes("carpet") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-room-extra-rug" }),
+                  selectedHouse.petBed && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-pet-bed", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0633\u0631\u064A\u0631 \u0627\u0644\u062D\u064A\u0648\u0627\u0646" })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-plant", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0646\u0628\u062A\u0629" })
+                  ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-room-scene-caption", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u063A\u0631\u0641\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("bdi", { children: [
+                    selectedHouse.furniture.length + 1,
+                    " \u0642\u0637\u0639 \u0623\u062B\u0627\u062B"
+                  ] })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-room-side-wall", "aria-hidden": "true" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-room-floor", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-room-rug" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-bed", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0633\u0631\u064A\u0631" })
-                ] }),
-                selectedHouse.furniture.includes("sofa") && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-sofa", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0643\u0646\u0628\u0629" })
-                ] }),
-                selectedHouse.furniture.includes("tv") && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-tv", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u062A\u0644\u0641\u0632\u064A\u0648\u0646" })
-                ] }),
-                selectedHouse.furniture.includes("kitchen") && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-kitchen", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0645\u0637\u0628\u062E" })
-                ] }),
-                selectedHouse.furniture.includes("carpet") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-room-extra-rug" }),
-                selectedHouse.petBed && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-pet-bed", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0633\u0631\u064A\u0631 \u0627\u0644\u062D\u064A\u0648\u0627\u0646" })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-room-plant", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: "\u0646\u0628\u062A\u0629" })
-                ] })
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-house-pets", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0628\u064A\u062A" }),
+                houseAnimals.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-note", children: [
+                  "\u0644\u0627 \u064A\u0648\u062C\u062F \u062D\u064A\u0648\u0627\u0646 \u0647\u0646\u0627. ",
+                  selectedHouseOwnerId === account.id ? "\u062A\u0642\u062F\u0631 \u062A\u062A\u0628\u0646\u0649 \u062D\u064A\u0648\u0627\u0646 \u0645\u0646 \u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A \u0648\u0647\u0648 \u064A\u0639\u064A\u0634 \u0645\u0639\u0627\u0643." : ""
+                ] }) : houseAnimals.map((animal) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-pet-card", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pet-sprite", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: animal.species === "cat" ? pet_cat_default : animal.species === "dog" ? pet_dog_default : animal.species === "rabbit" ? pet_rabbit_default : animal.species === "duck" ? pet_duck_default : pet_hamster_default, alt: speciesLabel(animal.species) }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-pet-copy", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
+                      animal.name,
+                      " \xB7 ",
+                      speciesLabel(animal.species)
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pet-mood", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": animal.mood, "aria-label": `\u062D\u0627\u0644\u0629 ${animal.name}`, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { style: { width: `${animal.mood}%` } }) })
+                  ] }),
+                  selectedHouseOwnerId === account.id && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: currentPetFood < 1, onClick: () => feedAnimal(animal.id), children: [
+                    "\u0623\u0643\u0644 (",
+                    currentPetFood,
+                    ")"
+                  ] })
+                ] }, animal.id))
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-room-scene-caption", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u063A\u0631\u0641\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("bdi", { children: [
-                  selectedHouse.furniture.length + 1,
-                  " \u0642\u0637\u0639 \u0623\u062B\u0627\u062B"
+              selectedHouseOwnerId === account.id ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-action-row", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: sleepInBed, children: "\u0646\u0645 \u0641\u064A \u0627\u0644\u0633\u0631\u064A\u0631\u060C +40 \u0637\u0627\u0642\u0629" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: currentPantry.meals < 1, onClick: eatMeal, children: [
+                    "\u0643\u0644 \u0648\u062C\u0628\u0629 (",
+                    currentPantry.meals,
+                    ")"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: currentPantry.water < 1, onClick: drinkWater, children: [
+                    "\u0627\u0634\u0631\u0628 \u0645\u0627\u0621 (",
+                    currentPantry.water,
+                    ")"
+                  ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-inventory", children: [
+                  "\u0627\u0644\u0645\u062E\u0632\u0648\u0646: \u0637\u0639\u0627\u0645 \u062E\u0627\u0645 ",
+                  currentPantry.rawFood,
+                  " \xB7 \u0648\u062C\u0628\u0627\u062A ",
+                  currentPantry.meals,
+                  " \xB7 \u0645\u0627\u0621 ",
+                  currentPantry.water,
+                  " \xB7 \u0623\u0643\u0644 \u062D\u064A\u0648\u0627\u0646\u0627\u062A ",
+                  currentPetFood
+                ] }),
+                currentHouse.furniture.includes("kitchen") ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", disabled: currentPantry.rawFood < 1, onClick: cookMeal, children: "\u0627\u0637\u0628\u062E \u0648\u062C\u0628\u0629 \u0645\u0646 \u0627\u0644\u0637\u0639\u0627\u0645 \u0627\u0644\u062E\u0627\u0645" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0634\u062A\u0631\u064A \u0645\u0637\u0628\u062E\u064B\u0627 \u0645\u0646 \u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B \u0641\u064A \u063A\u0631\u0641\u062A\u0643 \u0644\u062A\u0637\u0628\u062E\u064A \u0627\u0644\u0637\u0639\u0627\u0645 \u0627\u0644\u062E\u0627\u0645." }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u062A\u0648\u0633\u0639\u0629 \u0627\u0644\u0628\u064A\u062A" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-shop-grid", children: HOUSE_UPGRADES.map((upgrade) => {
+                  const owned = upgrade.id === "room" ? selectedHouse.rooms > 1 : upgrade.id === "secondFloor" ? selectedHouse.secondFloor : upgrade.id === "walls" ? selectedHouse.walls : selectedHouse.garden;
+                  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-shop-item", disabled: owned || mainAccountBalance < upgrade.price, onClick: () => buyUpgrade(upgrade.id), children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: owned ? "\u062A\u0645" : upgrade.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: owned ? "\u0645\u0648\u062C\u0648\u062F" : `${upgrade.price} OMS` })
+                  ] }, upgrade.id);
+                }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0623\u062B\u0627\u062B \u0627\u0644\u063A\u0631\u0641\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-inventory", children: selectedHouse.furniture.length ? selectedHouse.furniture.map((id2) => FURNITURE.find((item) => item.id === id2)?.name).filter(Boolean).join(" \xB7 ") : "\u0627\u0644\u063A\u0631\u0641\u0629 \u062C\u0627\u0647\u0632\u0629 \u0628\u0633\u0631\u064A\u0631\u0647\u0627. \u0627\u0641\u062A\u062D \u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B \u0645\u0646 \u0623\u064A\u0642\u0648\u0646\u0629 \u0627\u0644\u062D\u0627\u0626\u0637 \u062F\u0627\u062E\u0644 \u0627\u0644\u0628\u064A\u062A." }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u062F\u062E\u0644 \u0627\u0644\u063A\u0631\u0641\u0629 \u0648\u0627\u0636\u063A\u0637 \u0623\u064A\u0642\u0648\u0646\u0629 \u0627\u0644\u062D\u0627\u0626\u0637 \u0644\u0634\u0631\u0627\u0621 \u0642\u0637\u0639 \u062C\u062F\u064A\u062F\u0629." })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0623\u0646\u062A \u062F\u0627\u062E\u0644 \u0627\u0644\u0628\u064A\u062A \u0628\u0625\u0630\u0646 \u0635\u0627\u062D\u0628\u0647. \u0644\u0627 \u064A\u0645\u0643\u0646\u0643 \u062A\u0639\u062F\u064A\u0644 \u0628\u064A\u062A\u0647 \u0623\u0648 \u0623\u062E\u0630 \u0623\u063A\u0631\u0627\u0636\u0647\u060C \u0644\u0643\u0646 \u062A\u0642\u062F\u0631 \u062A\u0634\u0648\u0641 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0627\u0644\u0644\u064A \u0639\u0627\u064A\u0634\u0629 \u0645\u0639\u0627\u0647." })
+            ] }),
+            selectedCityPlace === "supermarket" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0645\u062A\u062C\u0631 \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u064A\u0628\u064A\u0639 \u0627\u0644\u0637\u0639\u0627\u0645 \u0648\u0627\u0644\u0628\u0642\u0627\u0644\u0629 \u0641\u0642\u0637. \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0644\u0644\u062A\u062C\u0631\u0628\u0629 \u0627\u0644\u0645\u062D\u0644\u064A\u0629." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-shop-grid", children: storeItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-shop-item cbi-shop-static", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                  item.icon,
+                  " ",
+                  item.name
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
+                  item.price,
+                  " OMS"
                 ] })
+              ] }, item.id)) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-footer", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", disabled: account.kind === "ruler" || !!currentShift, onClick: () => startShift(account.id, "supermarket"), children: "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 4 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 60 OMS" }) })
+            ] }),
+            selectedCityPlace === "factory" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content cbi-factory-modal", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u062E\u062A\u0627\u0631 \u0648\u0627\u062D\u062F\u064B\u0627 \u0645\u0646 \u062E\u0637\u0651\u064A \u0627\u0644\u0625\u0646\u062A\u0627\u062C. \u0633\u0627\u0639\u0627\u062A \u0627\u0644\u0639\u0645\u0644 \u0645\u062A\u0633\u0627\u0648\u064A\u0629: \u0664 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 \u0666\u0660 OMS." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ProductionLine, { kind: "indomie", active: currentShift?.place === "factory" && currentShift.factoryLine === "indomie", disabled: account.kind === "ruler" || !!currentShift, onShift: () => startShift(account.id, "factory", "indomie") }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ProductionLine, { kind: "pepsi", active: currentShift?.place === "factory" && currentShift.factoryLine === "pepsi", disabled: account.kind === "ruler" || !!currentShift, onShift: () => startShift(account.id, "factory", "pepsi") }),
+              statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage })
+            ] }),
+            selectedCityPlace === "restaurant" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0633\u064A\u062E \u0634\u0627\u0648\u0631\u0645\u0627\u060C \u062C\u0631\u064A\u0644 \u0648\u0641\u0631\u0646 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0637\u0639\u0645." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => openCityPlace("restaurant"), children: "\u0627\u062F\u062E\u0644 \u0645\u0637\u0639\u0645 \u0627\u0644\u0634\u0627\u0648\u0631\u0645\u0627" })
+            ] }),
+            selectedCityPlace === "police" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0645\u0643\u062A\u0628 \u0634\u0631\u0637\u0629 \u0635\u063A\u064A\u0631\u060C \u0645\u0643\u062A\u0628 \u0648\u062F\u0641\u062A\u0631 \u062A\u0633\u062C\u064A\u0644 \u0641\u0642\u0637." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => openCityPlace("police"), children: "\u0627\u062F\u062E\u0644 \u0645\u0643\u062A\u0628 \u0627\u0644\u0634\u0631\u0637\u0629" })
+            ] }),
+            selectedCityPlace === "jail" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0632\u0646\u0632\u0627\u0646\u0627\u062A \u0628\u0633\u064A\u0637\u0629. \u0627\u0644\u0645\u0648\u0627\u0637\u0646 \u0627\u0644\u0644\u064A \u064A\u064F\u0633\u062C\u0646 \u064A\u0642\u0641 \u062F\u0627\u062E\u0644 \u062E\u0644\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u062A\u062E\u0644\u0635 \u0645\u062F\u062A\u0647." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => openCityPlace("jail"), children: "\u0627\u062F\u062E\u0644 \u0627\u0644\u0633\u062C\u0646" }),
+              activeJailedCitizens.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-inventory", children: [
+                "\u062F\u0627\u062E\u0644 \u0627\u0644\u062E\u0644\u0627\u064A\u0627 \u0627\u0644\u0622\u0646: ",
+                activeJailedCitizens.map((citizen) => citizen.name).join("\u060C ")
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-house-pets", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0628\u064A\u062A" }),
-              houseAnimals.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-note", children: [
-                "\u0644\u0627 \u064A\u0648\u062C\u062F \u062D\u064A\u0648\u0627\u0646 \u0647\u0646\u0627. ",
-                selectedHouseOwnerId === account.id ? "\u062A\u0642\u062F\u0631 \u062A\u062A\u0628\u0646\u0649 \u062D\u064A\u0648\u0627\u0646 \u0645\u0646 \u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A \u0648\u0647\u0648 \u064A\u0639\u064A\u0634 \u0645\u0639\u0627\u0643." : ""
-              ] }) : houseAnimals.map((animal) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-pet-card", children: [
+            selectedCityPlace === "mall" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0644\u0645\u0648\u0644 \u0645\u0641\u062A\u0648\u062D \u0644\u0644\u062A\u0645\u0634\u064A\u0629. \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0628\u062A\u0641\u062A\u062D \u0648\u0627\u062D\u062F\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u064A \u0627\u0644\u0645\u0631\u0627\u062D\u0644 \u0627\u0644\u062C\u0627\u064A\u0629." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-shop-grid", children: MALL_SHOPS.map((shop) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-shop-item cbi-shop-static ${shop.note === "\u0645\u0641\u062A\u0648\u062D \u0644\u0644\u062C\u0644\u0648\u0633" ? "is-open" : ""}`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: shop.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: shop.note })
+              ] }, shop.id)) })
+            ] }),
+            selectedCityPlace === "petShop" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0644\u0645\u0643\u0627\u0646 \u062F\u0647 \u0628\u0642\u0649 \u062D\u062F\u064A\u0642\u0629 \u062D\u064A\u0648\u0627\u0646. \u0623\u0643\u0644 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0648\u0633\u0631\u064A\u0631\u0647\u0627 \u0627\u0646\u062A\u0642\u0644\u0648\u0627 \u0644\u0631\u0641 \u0641\u064A \u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-inventory", children: [
+                "\u0623\u0643\u0644 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0641\u064A \u0645\u062E\u0632\u0648\u0646\u0643: ",
+                currentPetFood
+              ] })
+            ] }),
+            selectedCityPlace === "shelter" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-note", children: [
+                "\u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A \u0645\u0644\u0643 \u0627\u0644\u062F\u0648\u0644\u0629. \u062A\u062A\u0628\u0646\u0649 \u062D\u064A\u0648\u0627\u0646 \u0628\u0631\u0633\u0648\u0645 ",
+                ADOPTION_FEE_OMS,
+                " OMS\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0639\u064A\u0634 \u0645\u0639\u0627\u0643 \u0641\u064A \u0628\u064A\u062A\u0643 \u0632\u064A \u0623\u064A \u062A\u0628\u0646\u064A \u0641\u064A \u0623\u0645\u0631\u064A\u0643\u0627: \u0627\u0633\u0645\u0647 \u0628\u064A\u0638\u0647\u0631 \u0641\u0648\u0642\u0647\u060C \u0648\u0628\u062A\u0623\u0643\u0644\u0647 \u0645\u0646 \u0645\u062E\u0632\u0648\u0646\u0643."
+              ] }),
+              shelterAnimals.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0643\u0644 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0645\u0644\u062C\u0623 \u0627\u062A\u062A\u0628\u0646\u062A." }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-shelter-list", children: shelterAnimals.map((animal) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-pet-card", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pet-sprite", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: animal.species === "cat" ? pet_cat_default : animal.species === "dog" ? pet_dog_default : animal.species === "rabbit" ? pet_rabbit_default : animal.species === "duck" ? pet_duck_default : pet_hamster_default, alt: speciesLabel(animal.species) }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-pet-copy", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
@@ -17529,396 +17642,293 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                     " \xB7 ",
                     speciesLabel(animal.species)
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pet-mood", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": animal.mood, "aria-label": `\u062D\u0627\u0644\u0629 ${animal.name}`, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { style: { width: `${animal.mood}%` } }) })
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-city-note", children: animal.note })
                 ] }),
-                selectedHouseOwnerId === account.id && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: currentPetFood < 1, onClick: () => feedAnimal(animal.id), children: [
-                  "\u0623\u0643\u0644 (",
-                  currentPetFood,
-                  ")"
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: account.kind === "ruler" || mainAccountBalance < ADOPTION_FEE_OMS, onClick: () => adoptAnimal(animal.id), children: [
+                  "\u062A\u0628\u0646\u064A (",
+                  ADOPTION_FEE_OMS,
+                  " OMS)"
                 ] })
-              ] }, animal.id))
+              ] }, animal.id)) })
             ] }),
-            selectedHouseOwnerId === account.id ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-action-row", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: sleepInBed, children: "\u0646\u0645 \u0641\u064A \u0627\u0644\u0633\u0631\u064A\u0631\u060C +40 \u0637\u0627\u0642\u0629" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: currentPantry.meals < 1, onClick: eatMeal, children: [
-                  "\u0643\u0644 \u0648\u062C\u0628\u0629 (",
-                  currentPantry.meals,
-                  ")"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: currentPantry.water < 1, onClick: drinkWater, children: [
-                  "\u0627\u0634\u0631\u0628 \u0645\u0627\u0621 (",
-                  currentPantry.water,
-                  ")"
+            selectedCityPlace === "palace" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-palace-garden", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u062D\u062F\u064A\u0642\u0629 \u0627\u0644\u0642\u0635\u0631" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-garden-cats", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-garden-cat", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: "\u0645\u0634\u0645\u0634" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "cat", className: "cbi-palace-cat", cart: true }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0642\u0637\u0629 \u0633\u0627\u0631\u0647 \xB7 \u0623\u0628\u064A\u0636 \u0648\u0645\u0634\u0645\u0634\u064A \xB7 \u0628\u064A\u0644\u0641 \u0627\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u0639\u0631\u0628\u064A\u0629 \u0635\u063A\u064A\u0631\u0629 \u0628\u0639\u062C\u0644" })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-garden-cat", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: "\u0641\u064A\u0631\u0648\u0632" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "cat", className: "cbi-palace-cat cbi-animal-fayrouz" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0642\u0637 \u0630\u0643\u0631 \xB7 \u0623\u0628\u064A\u0636 \u0648\u0628\u0642\u0639 \u0628\u0646\u064A \u062A\u0627\u0628\u064A \xB7 \u0639\u064A\u0648\u0646 \u0639\u0646\u0628\u0631\u064A\u0629" })
+                  ] })
                 ] })
               ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-palace-rulers", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u062D\u0643\u0627\u0645" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-palace-ruler-row", children: RULERS.map((ruler) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-ruler", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: ruler.label }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: ruler.portrait, alt: `\u0634\u062E\u0635\u064A\u0629 ${ruler.name}` }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: ruler.role })
+                ] }, ruler.id)) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-palace-garage", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u062C\u0631\u0627\u062C \u0627\u0644\u062D\u0643\u0627\u0645" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-palace-garage-row", children: RULER_CARS.map((car) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-garage-car", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: "car", color: car.color }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
+                    car.name,
+                    " \xB7 ",
+                    car.ownerName
+                  ] }),
+                  account.id === car.ownerId ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: enterRulerCar, children: "\u0627\u0631\u0643\u0628 \u0633\u064A\u0627\u0631\u062A\u0643" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062A\u0648\u0642\u0641\u0629 \u0641\u064A \u0627\u0644\u0642\u0635\u0631" })
+                ] }, car.ownerId)) })
+              ] }),
+              account.kind === "ruler" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0644\u0642\u0635\u0631 \u0645\u0644\u0643 \u0627\u0644\u062F\u0648\u0644\u0629\u060C \u0648\u0645\u0642\u0631 \u0627\u0644\u062D\u0643\u0627\u0645 \u0627\u0644\u062B\u0644\u0627\u062B\u0629. \u0643\u0644 \u0627\u0644\u0623\u062F\u0648\u0627\u062A \u0647\u0646\u0627 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0648\u0645\u0624\u0642\u062A\u0629." }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-ruler-tools", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-inventory", children: "\u0627\u0641\u062A\u062D \u0644\u0648\u062D\u0629 \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646 \u0645\u0646 \u0623\u064A\u0642\u0648\u0646\u0629 \u063A\u0631\u0641\u062A\u0643 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0648\u0627\u0637\u0646 \u0648\u0625\u062C\u0631\u0627\u0621 \u0648\u0627\u062D\u062F." }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => setCitizenActionsOpen(true), children: "\u2696 \u0625\u062C\u0631\u0627\u0621\u0627\u062A \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0632\u064A\u0627\u0631\u0629 \u0644\u0644\u0642\u0635\u0631", children: visitRequests.filter((request) => request.ownerId === "palace" && request.status === "pending").length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0632\u064A\u0627\u0631\u0629 \u0644\u0644\u0642\u0635\u0631." }) : visitRequests.filter((request) => request.ownerId === "palace" && request.status === "pending").map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: request.visitorName }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-inline-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-accept", onClick: () => decideVisit(request.id, "approved"), children: "\u0648\u0627\u0641\u0642" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-reject", onClick: () => decideVisit(request.id, "rejected"), children: "\u0627\u0631\u0641\u0636" })
+                  ] })
+                ] }, request.id)) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645", badge: pendingRegistrations.length, children: pendingRegistrations.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0627\u0646\u0636\u0645\u0627\u0645 \u062D\u0627\u0644\u064A\u064B\u0627." }) : pendingRegistrations.map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: request.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+                    "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: ",
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { dir: "ltr", children: request.number })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+                    "\u0627\u0644\u0623\u0631\u0636 \u0627\u0644\u0641\u0627\u0636\u064A\u0629 \u0627\u0644\u0644\u064A \u0647\u062A\u062A\u062E\u0635\u0635 \u0644\u0647: ",
+                    emptyPlotCount > 0 ? `${emptyPlotCount} \u0645\u062A\u0627\u062D\u0629` : "\u0645\u0627\u0641\u064A\u0634 \u0623\u0631\u0627\u0636\u064A \u0641\u0627\u0636\u064A\u0629"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-inline-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-accept", onClick: () => decideRegistration(request.id, "accepted"), children: "\u0627\u0642\u0628\u0644" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-reject", onClick: () => decideRegistration(request.id, "rejected"), children: "\u0627\u0631\u0641\u0636" })
+                  ] })
+                ] }, request.id)) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0637\u0644\u0628\u0627\u062A \u0645\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631", badge: cloudRequests.length, children: cloudRequests.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0645\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631. \u0627\u0643\u062A\u0628 \u0631\u0642\u0645\u0643 \u0641\u064A \u0635\u0641\u062D\u0629 \u062F\u062E\u0648\u0644 \u0627\u0644\u062D\u0643\u0627\u0645 \u0648\u0627\u062F\u062E\u0644 \u0639\u0634\u0627\u0646 \u062A\u0634\u0648\u0641\u0647\u0627." }) : cloudRequests.map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: request.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+                    "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: ",
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { dir: "ltr", children: request.number })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-inline-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-accept", onClick: () => decideCloudRequest(request.id, true), children: "\u0627\u0642\u0628\u0644" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-reject", onClick: () => decideCloudRequest(request.id, false), children: "\u0627\u0631\u0641\u0636" })
+                  ] })
+                ] }, `cloud-${request.id}`)) }),
+                cloudNote && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: cloudNote }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646", badge: cityCitizens.length, children: cityCitizens.map((person) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-roster-row", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-roster-avatar", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: cityAvatarProfile(person.id, person.name, profiles, pets), className: "cbi-roster-person-avatar" }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-roster-copy", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: person.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: person.number ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+                      "\u0627\u0644\u0631\u0642\u0645: ",
+                      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { children: person.number })
+                    ] }) : "\u0645\u0648\u0627\u0637\u0646 \u0641\u064A \u0627\u0644\u0645\u062F\u064A\u0646\u0629" })
+                  ] })
+                ] }, person.id)) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(PanelSection, { title: "\u0625\u0639\u0644\u0627\u0646 \u0644\u0644\u062C\u0645\u064A\u0639", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0646\u0635 \u0627\u0644\u0625\u0639\u0644\u0627\u0646", value: announcementText, onChange: setAnnouncementText, placeholder: "\u0627\u0643\u062A\u0628 \u0646\u0635 \u0627\u0644\u0625\u0639\u0644\u0627\u0646", multiline: true }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(sendAnnouncement), children: [
+                    "\u0623\u0636\u0641 \u0627\u0644\u0625\u0639\u0644\u0627\u0646 ",
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\uFF0B" })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(InfoFeed, { title: "\u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062A \u0627\u0644\u062D\u0627\u0644\u064A\u0629", items: announcements.map((item) => ({ id: item.id, title: item.author, text: item.text })), empty: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0625\u0639\u0644\u0627\u0646\u0627\u062A \u062D\u062A\u0649 \u0627\u0644\u0622\u0646." })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(PanelSection, { title: "\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u0628\u0629", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-inventory", children: "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0636\u0628\u0637 \u0628\u062A\u0645\u0633\u062D \u0627\u0644\u062D\u0633\u0627\u0628\u0627\u062A \u0648\u0627\u0644\u0623\u0643\u0648\u0627\u062F \u0648\u0627\u0644\u0628\u064A\u0648\u062A \u0648\u0627\u0644\u0623\u0631\u0635\u062F\u0629 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u062A\u0631\u062C\u0639 \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0644\u062D\u0627\u0644\u062A\u0647\u0627 \u0627\u0644\u0623\u0648\u0644\u0649." }),
+                  resetArmed ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-action-row", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button cbi-danger", onClick: resetDemoData, children: "\u0623\u064A\u0648\u0629\u060C \u0627\u0645\u0633\u062D \u0643\u0644 \u062D\u0627\u062C\u0629" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => setResetArmed(false), children: "\u0625\u0644\u063A\u0627\u0621" })
+                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => setResetArmed(true), children: "\u0625\u0639\u0627\u062F\u0629 \u0636\u0628\u0637 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629" })
+                ] })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0632\u064A\u0627\u0631\u062A\u0643 \u0644\u0644\u0642\u0635\u0631. \u062A\u0642\u062F\u0631 \u062A\u062A\u0641\u0631\u062C \u0639\u0644\u0649 \u0627\u0644\u062D\u062F\u064A\u0642\u0629 \u0648\u0627\u0644\u0642\u0637\u0637\u060C \u0648\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062D\u0643\u0645 \u0645\u062A\u0627\u062D\u0629 \u0644\u0644\u062D\u0643\u0627\u0645 \u0641\u0642\u0637." })
+            ] })
+          ] }) }),
+          selectedProject && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop", role: "presentation", onMouseDown: (event) => {
+            if (event.target === event.currentTarget) {
+              setSelectedProjectId("");
+            }
+          }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-project-title", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: selectedProject.status === "open" ? "\u0645\u0641\u062A\u0648\u062D" : selectedProject.status === "building" ? "\u062A\u062D\u062A \u0627\u0644\u0625\u0646\u0634\u0627\u0621" : "\u064A\u0641\u062A\u062D \u0642\u0631\u064A\u0628\u064B\u0627" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-project-title", children: selectedProject.name })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642", onClick: () => setSelectedProjectId(""), children: "\xD7" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: selectedProject.status === "open" ? "\u0627\u0644\u0645\u0648\u0644 \u0645\u0641\u062A\u0648\u062D." : "\u0627\u0644\u0645\u0643\u0627\u0646 \u062F\u0647 \u0644\u0633\u0647 \u0628\u064A\u062A\u062C\u0647\u0632\u060C \u0648\u0647\u064A\u0641\u062A\u062D \u0641\u064A \u0645\u0631\u062D\u0644\u0629 \u062C\u0627\u064A\u0629. \u0627\u0644\u0634\u0627\u0634\u0629 \u0633\u0627\u064A\u0628\u0629 \u0645\u0633\u0627\u062D\u0629 \u0644\u0647 \u0645\u0646 \u062F\u0644\u0648\u0642\u062A\u064A." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-project-progress", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { style: { width: `${selectedProject.progress}%` } }) }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-inventory", children: [
-                "\u0627\u0644\u0645\u062E\u0632\u0648\u0646: \u0637\u0639\u0627\u0645 \u062E\u0627\u0645 ",
-                currentPantry.rawFood,
-                " \xB7 \u0648\u062C\u0628\u0627\u062A ",
-                currentPantry.meals,
-                " \xB7 \u0645\u0627\u0621 ",
-                currentPantry.water,
-                " \xB7 \u0623\u0643\u0644 \u062D\u064A\u0648\u0627\u0646\u0627\u062A ",
-                currentPetFood
+                "\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u062C\u0647\u064A\u0632: ",
+                selectedProject.progress,
+                "%"
               ] }),
-              currentHouse.furniture.includes("kitchen") ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", disabled: currentPantry.rawFood < 1, onClick: cookMeal, children: "\u0627\u0637\u0628\u062E \u0648\u062C\u0628\u0629 \u0645\u0646 \u0627\u0644\u0637\u0639\u0627\u0645 \u0627\u0644\u062E\u0627\u0645" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0634\u062A\u0631\u064A \u0645\u0637\u0628\u062E\u064B\u0627 \u0645\u0646 \u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B \u0641\u064A \u063A\u0631\u0641\u062A\u0643 \u0644\u062A\u0637\u0628\u062E\u064A \u0627\u0644\u0637\u0639\u0627\u0645 \u0627\u0644\u062E\u0627\u0645." }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u062A\u0648\u0633\u0639\u0629 \u0627\u0644\u0628\u064A\u062A" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-shop-grid", children: HOUSE_UPGRADES.map((upgrade) => {
-                const owned = upgrade.id === "room" ? selectedHouse.rooms > 1 : upgrade.id === "secondFloor" ? selectedHouse.secondFloor : upgrade.id === "walls" ? selectedHouse.walls : selectedHouse.garden;
-                return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-shop-item", disabled: owned || mainAccountBalance < upgrade.price, onClick: () => buyUpgrade(upgrade.id), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: owned ? "\u062A\u0645" : upgrade.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: owned ? "\u0645\u0648\u062C\u0648\u062F" : `${upgrade.price} OMS` })
-                ] }, upgrade.id);
-              }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0623\u062B\u0627\u062B \u0627\u0644\u063A\u0631\u0641\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-inventory", children: selectedHouse.furniture.length ? selectedHouse.furniture.map((id2) => FURNITURE.find((item) => item.id === id2)?.name).filter(Boolean).join(" \xB7 ") : "\u0627\u0644\u063A\u0631\u0641\u0629 \u062C\u0627\u0647\u0632\u0629 \u0628\u0633\u0631\u064A\u0631\u0647\u0627. \u0627\u0641\u062A\u062D \u0645\u062A\u062C\u0631 \u0627\u0644\u0623\u062B\u0627\u062B \u0645\u0646 \u0623\u064A\u0642\u0648\u0646\u0629 \u0627\u0644\u062D\u0627\u0626\u0637 \u062F\u0627\u062E\u0644 \u0627\u0644\u0628\u064A\u062A." }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u062F\u062E\u0644 \u0627\u0644\u063A\u0631\u0641\u0629 \u0648\u0627\u0636\u063A\u0637 \u0623\u064A\u0642\u0648\u0646\u0629 \u0627\u0644\u062D\u0627\u0626\u0637 \u0644\u0634\u0631\u0627\u0621 \u0642\u0637\u0639 \u062C\u062F\u064A\u062F\u0629." })
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0623\u0646\u062A \u062F\u0627\u062E\u0644 \u0627\u0644\u0628\u064A\u062A \u0628\u0625\u0630\u0646 \u0635\u0627\u062D\u0628\u0647. \u0644\u0627 \u064A\u0645\u0643\u0646\u0643 \u062A\u0639\u062F\u064A\u0644 \u0628\u064A\u062A\u0647 \u0623\u0648 \u0623\u062E\u0630 \u0623\u063A\u0631\u0627\u0636\u0647\u060C \u0644\u0643\u0646 \u062A\u0642\u062F\u0631 \u062A\u0634\u0648\u0641 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0627\u0644\u0644\u064A \u0639\u0627\u064A\u0634\u0629 \u0645\u0639\u0627\u0647." })
-          ] }),
-          selectedCityPlace === "supermarket" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0645\u062A\u062C\u0631 \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u064A\u0628\u064A\u0639 \u0627\u0644\u0637\u0639\u0627\u0645 \u0648\u0627\u0644\u0628\u0642\u0627\u0644\u0629 \u0641\u0642\u0637. \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0644\u0644\u062A\u062C\u0631\u0628\u0629 \u0627\u0644\u0645\u062D\u0644\u064A\u0629." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-shop-grid", children: storeItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-shop-item cbi-shop-static", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-                item.icon,
-                " ",
-                item.name
+              selectedProject.id === "mall" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-shop-grid", children: MALL_SHOPS.map((shop) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-shop-item cbi-shop-static ${shop.note === "\u0645\u0641\u062A\u0648\u062D \u0644\u0644\u062C\u0644\u0648\u0633" ? "is-open" : ""}`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: shop.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: shop.note })
+              ] }, shop.id)) })
+            ] })
+          ] }) }),
+          visitInboxOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop", role: "presentation", onMouseDown: (event) => {
+            if (event.target === event.currentTarget) setVisitInboxOpen(false);
+          }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal cbi-city-inbox", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-city-inbox-title", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u0648\u0627\u0641\u0642\u0629 \u0635\u0627\u062D\u0628 \u0627\u0644\u0645\u0643\u0627\u0646 \u0645\u0637\u0644\u0648\u0628\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-city-inbox-title", children: "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0632\u064A\u0627\u0631\u0629" })
               ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642", onClick: () => setVisitInboxOpen(false), children: "\xD7" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-content", children: pendingOwnerVisits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0632\u064A\u0627\u0631\u0629 \u0645\u0639\u0644\u0642\u0629." }) : pendingOwnerVisits.map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-                item.price,
-                " OMS"
+                request.visitorName,
+                " \u064A\u0637\u0644\u0628 \u0632\u064A\u0627\u0631\u0629 ",
+                request.placeName
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-inline-actions", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-accept", onClick: () => decideVisit(request.id, "approved"), children: "\u0648\u0627\u0641\u0642" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-reject", onClick: () => decideVisit(request.id, "rejected"), children: "\u0627\u0631\u0641\u0636" })
               ] })
-            ] }, item.id)) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-footer", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", disabled: account.kind === "ruler" || !!currentShift, onClick: () => startShift(account.id, "supermarket"), children: "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 4 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 60 OMS" }) })
-          ] }),
-          selectedCityPlace === "factory" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content cbi-factory-modal", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u062E\u062A\u0627\u0631 \u0648\u0627\u062D\u062F\u064B\u0627 \u0645\u0646 \u062E\u0637\u0651\u064A \u0627\u0644\u0625\u0646\u062A\u0627\u062C. \u0633\u0627\u0639\u0627\u062A \u0627\u0644\u0639\u0645\u0644 \u0645\u062A\u0633\u0627\u0648\u064A\u0629: \u0664 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 \u0666\u0660 OMS." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ProductionLine, { kind: "indomie", active: currentShift?.place === "factory" && currentShift.factoryLine === "indomie", disabled: account.kind === "ruler" || !!currentShift, onShift: () => startShift(account.id, "factory", "indomie") }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ProductionLine, { kind: "pepsi", active: currentShift?.place === "factory" && currentShift.factoryLine === "pepsi", disabled: account.kind === "ruler" || !!currentShift, onShift: () => startShift(account.id, "factory", "pepsi") }),
-            statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage })
-          ] }),
-          selectedCityPlace === "restaurant" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0633\u064A\u062E \u0634\u0627\u0648\u0631\u0645\u0627\u060C \u062C\u0631\u064A\u0644 \u0648\u0641\u0631\u0646 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0637\u0639\u0645." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => openCityPlace("restaurant"), children: "\u0627\u062F\u062E\u0644 \u0645\u0637\u0639\u0645 \u0627\u0644\u0634\u0627\u0648\u0631\u0645\u0627" })
-          ] }),
-          selectedCityPlace === "police" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0645\u0643\u062A\u0628 \u0634\u0631\u0637\u0629 \u0635\u063A\u064A\u0631\u060C \u0645\u0643\u062A\u0628 \u0648\u062F\u0641\u062A\u0631 \u062A\u0633\u062C\u064A\u0644 \u0641\u0642\u0637." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => openCityPlace("police"), children: "\u0627\u062F\u062E\u0644 \u0645\u0643\u062A\u0628 \u0627\u0644\u0634\u0631\u0637\u0629" })
-          ] }),
-          selectedCityPlace === "jail" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0632\u0646\u0632\u0627\u0646\u0627\u062A \u0628\u0633\u064A\u0637\u0629. \u0627\u0644\u0645\u0648\u0627\u0637\u0646 \u0627\u0644\u0644\u064A \u064A\u064F\u0633\u062C\u0646 \u064A\u0642\u0641 \u062F\u0627\u062E\u0644 \u062E\u0644\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u062A\u062E\u0644\u0635 \u0645\u062F\u062A\u0647." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => openCityPlace("jail"), children: "\u0627\u062F\u062E\u0644 \u0627\u0644\u0633\u062C\u0646" }),
-            activeJailedCitizens.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-inventory", children: [
-              "\u062F\u0627\u062E\u0644 \u0627\u0644\u062E\u0644\u0627\u064A\u0627 \u0627\u0644\u0622\u0646: ",
-              activeJailedCitizens.map((citizen) => citizen.name).join("\u060C ")
-            ] })
-          ] }),
-          selectedCityPlace === "mall" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0644\u0645\u0648\u0644 \u0645\u0641\u062A\u0648\u062D \u0644\u0644\u062A\u0645\u0634\u064A\u0629. \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0628\u062A\u0641\u062A\u062D \u0648\u0627\u062D\u062F\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u064A \u0627\u0644\u0645\u0631\u0627\u062D\u0644 \u0627\u0644\u062C\u0627\u064A\u0629." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-shop-grid", children: MALL_SHOPS.map((shop) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-shop-item cbi-shop-static ${shop.note === "\u0645\u0641\u062A\u0648\u062D \u0644\u0644\u062C\u0644\u0648\u0633" ? "is-open" : ""}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: shop.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: shop.note })
-            ] }, shop.id)) })
-          ] }),
-          selectedCityPlace === "petShop" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0644\u0645\u0643\u0627\u0646 \u062F\u0647 \u0628\u0642\u0649 \u062D\u062F\u064A\u0642\u0629 \u062D\u064A\u0648\u0627\u0646. \u0623\u0643\u0644 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0648\u0633\u0631\u064A\u0631\u0647\u0627 \u0627\u0646\u062A\u0642\u0644\u0648\u0627 \u0644\u0631\u0641 \u0641\u064A \u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-inventory", children: [
-              "\u0623\u0643\u0644 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0641\u064A \u0645\u062E\u0632\u0648\u0646\u0643: ",
-              currentPetFood
-            ] })
-          ] }),
-          selectedCityPlace === "shelter" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-note", children: [
-              "\u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A \u0645\u0644\u0643 \u0627\u0644\u062F\u0648\u0644\u0629. \u062A\u062A\u0628\u0646\u0649 \u062D\u064A\u0648\u0627\u0646 \u0628\u0631\u0633\u0648\u0645 ",
-              ADOPTION_FEE_OMS,
-              " OMS\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0639\u064A\u0634 \u0645\u0639\u0627\u0643 \u0641\u064A \u0628\u064A\u062A\u0643 \u0632\u064A \u0623\u064A \u062A\u0628\u0646\u064A \u0641\u064A \u0623\u0645\u0631\u064A\u0643\u0627: \u0627\u0633\u0645\u0647 \u0628\u064A\u0638\u0647\u0631 \u0641\u0648\u0642\u0647\u060C \u0648\u0628\u062A\u0623\u0643\u0644\u0647 \u0645\u0646 \u0645\u062E\u0632\u0648\u0646\u0643."
+            ] }, request.id)) })
+          ] }) }),
+          messagesOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop cbi-message-backdrop", role: "presentation", onMouseDown: (event) => {
+            if (event.target === event.currentTarget) setMessagesOpen(false);
+          }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal cbi-message-inbox", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-message-title", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062D\u0644\u064A \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-message-title", children: "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0631\u0633\u0627\u0626\u0644", onClick: () => setMessagesOpen(false), children: "\xD7" })
             ] }),
-            shelterAnimals.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0643\u0644 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0645\u0644\u062C\u0623 \u0627\u062A\u062A\u0628\u0646\u062A." }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-shelter-list", children: shelterAnimals.map((animal) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-pet-card", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pet-sprite", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: animal.species === "cat" ? pet_cat_default : animal.species === "dog" ? pet_dog_default : animal.species === "rabbit" ? pet_rabbit_default : animal.species === "duck" ? pet_duck_default : pet_hamster_default, alt: speciesLabel(animal.species) }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-pet-copy", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-local-note", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0648\u0627\u0644\u062F\u0639\u0648\u0627\u062A \u0644\u0627 \u062A\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646 \u0627\u0644\u0622\u0646." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u062A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0641\u0642\u0637 \u062D\u062A\u0649 \u0631\u0628\u0637 Supabase." })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-message-list", "aria-label": "\u0627\u0644\u0631\u0633\u0627\u0626\u0644", children: inboxMessages.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0631\u0633\u0627\u0626\u0644 \u0628\u0639\u062F. \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0648\u0627\u0644\u062F\u0639\u0648\u0627\u062A \u0627\u0644\u0645\u062D\u0644\u064A\u0629 \u0633\u062A\u0638\u0647\u0631 \u0647\u0646\u0627 \u0645\u0639 \u0627\u0633\u0645 \u0627\u0644\u0645\u0631\u0633\u0644." }) : inboxMessages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `cbi-message-card ${message.toId === account.id ? "is-incoming" : "is-outgoing"}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-sender", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-                  animal.name,
-                  " \xB7 ",
-                  speciesLabel(animal.species)
+                  "\u0645\u0646 ",
+                  message.fromName
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-city-note", children: animal.note })
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                  "\u0625\u0644\u0649 ",
+                  message.toName
+                ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: account.kind === "ruler" || mainAccountBalance < ADOPTION_FEE_OMS, onClick: () => adoptAnimal(animal.id), children: [
-                "\u062A\u0628\u0646\u064A (",
-                ADOPTION_FEE_OMS,
-                " OMS)"
-              ] })
-            ] }, animal.id)) })
-          ] }),
-          selectedCityPlace === "palace" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-palace-garden", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u062D\u062F\u064A\u0642\u0629 \u0627\u0644\u0642\u0635\u0631" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-garden-cats", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-garden-cat", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: "\u0645\u0634\u0645\u0634" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "cat", className: "cbi-palace-cat", cart: true }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0642\u0637\u0629 \u0633\u0627\u0631\u0647 \xB7 \u0623\u0628\u064A\u0636 \u0648\u0645\u0634\u0645\u0634\u064A \xB7 \u0628\u064A\u0644\u0641 \u0627\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u0639\u0631\u0628\u064A\u0629 \u0635\u063A\u064A\u0631\u0629 \u0628\u0639\u062C\u0644" })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-garden-cat", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: "\u0641\u064A\u0631\u0648\u0632" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "cat", className: "cbi-palace-cat cbi-animal-fayrouz" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0642\u0637 \u0630\u0643\u0631 \xB7 \u0623\u0628\u064A\u0636 \u0648\u0628\u0642\u0639 \u0628\u0646\u064A \u062A\u0627\u0628\u064A \xB7 \u0639\u064A\u0648\u0646 \u0639\u0646\u0628\u0631\u064A\u0629" })
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-palace-rulers", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0627\u0644\u062D\u0643\u0627\u0645" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-palace-ruler-row", children: RULERS.map((ruler) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-ruler", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: ruler.label }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: ruler.portrait, alt: `\u0634\u062E\u0635\u064A\u0629 ${ruler.name}` }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: ruler.role })
-              ] }, ruler.id)) })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-palace-garage", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u062C\u0631\u0627\u062C \u0627\u0644\u062D\u0643\u0627\u0645" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-palace-garage-row", children: RULER_CARS.map((car) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-garage-car", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: "car", color: car.color }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-                  car.name,
-                  " \xB7 ",
-                  car.ownerName
-                ] }),
-                account.id === car.ownerId ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: enterRulerCar, children: "\u0627\u0631\u0643\u0628 \u0633\u064A\u0627\u0631\u062A\u0643" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062A\u0648\u0642\u0641\u0629 \u0641\u064A \u0627\u0644\u0642\u0635\u0631" })
-              ] }, car.ownerId)) })
-            ] }),
-            account.kind === "ruler" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0644\u0642\u0635\u0631 \u0645\u0644\u0643 \u0627\u0644\u062F\u0648\u0644\u0629\u060C \u0648\u0645\u0642\u0631 \u0627\u0644\u062D\u0643\u0627\u0645 \u0627\u0644\u062B\u0644\u0627\u062B\u0629. \u0643\u0644 \u0627\u0644\u0623\u062F\u0648\u0627\u062A \u0647\u0646\u0627 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0648\u0645\u0624\u0642\u062A\u0629." }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-ruler-tools", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-inventory", children: "\u0627\u0641\u062A\u062D \u0644\u0648\u062D\u0629 \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646 \u0645\u0646 \u0623\u064A\u0642\u0648\u0646\u0629 \u063A\u0631\u0641\u062A\u0643 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0648\u0627\u0637\u0646 \u0648\u0625\u062C\u0631\u0627\u0621 \u0648\u0627\u062D\u062F." }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => setCitizenActionsOpen(true), children: "\u2696 \u0625\u062C\u0631\u0627\u0621\u0627\u062A \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0632\u064A\u0627\u0631\u0629 \u0644\u0644\u0642\u0635\u0631", children: visitRequests.filter((request) => request.ownerId === "palace" && request.status === "pending").length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0632\u064A\u0627\u0631\u0629 \u0644\u0644\u0642\u0635\u0631." }) : visitRequests.filter((request) => request.ownerId === "palace" && request.status === "pending").map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: request.visitorName }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-inline-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-accept", onClick: () => decideVisit(request.id, "approved"), children: "\u0648\u0627\u0641\u0642" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-reject", onClick: () => decideVisit(request.id, "rejected"), children: "\u0627\u0631\u0641\u0636" })
-                ] })
-              ] }, request.id)) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645", badge: pendingRegistrations.length, children: pendingRegistrations.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0627\u0646\u0636\u0645\u0627\u0645 \u062D\u0627\u0644\u064A\u064B\u0627." }) : pendingRegistrations.map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: request.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-                  "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: ",
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { dir: "ltr", children: request.number })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-                  "\u0627\u0644\u0623\u0631\u0636 \u0627\u0644\u0641\u0627\u0636\u064A\u0629 \u0627\u0644\u0644\u064A \u0647\u062A\u062A\u062E\u0635\u0635 \u0644\u0647: ",
-                  emptyPlotCount > 0 ? `${emptyPlotCount} \u0645\u062A\u0627\u062D\u0629` : "\u0645\u0627\u0641\u064A\u0634 \u0623\u0631\u0627\u0636\u064A \u0641\u0627\u0636\u064A\u0629"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-inline-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-accept", onClick: () => decideRegistration(request.id, "accepted"), children: "\u0627\u0642\u0628\u0644" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-reject", onClick: () => decideRegistration(request.id, "rejected"), children: "\u0627\u0631\u0641\u0636" })
-                ] })
-              ] }, request.id)) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0637\u0644\u0628\u0627\u062A \u0645\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631", badge: cloudRequests.length, children: cloudRequests.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0645\u0646 \u0627\u0644\u0633\u064A\u0631\u0641\u0631. \u0627\u0643\u062A\u0628 \u0631\u0642\u0645\u0643 \u0641\u064A \u0635\u0641\u062D\u0629 \u062F\u062E\u0648\u0644 \u0627\u0644\u062D\u0643\u0627\u0645 \u0648\u0627\u062F\u062E\u0644 \u0639\u0634\u0627\u0646 \u062A\u0634\u0648\u0641\u0647\u0627." }) : cloudRequests.map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: request.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-                  "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: ",
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { dir: "ltr", children: request.number })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-inline-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-accept", onClick: () => decideCloudRequest(request.id, true), children: "\u0627\u0642\u0628\u0644" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-reject", onClick: () => decideCloudRequest(request.id, false), children: "\u0627\u0631\u0641\u0636" })
-                ] })
-              ] }, `cloud-${request.id}`)) }),
-              cloudNote && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: cloudNote }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646", badge: cityCitizens.length, children: cityCitizens.map((person) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-roster-row", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-roster-avatar", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: cityAvatarProfile(person.id, person.name, profiles, pets), className: "cbi-roster-person-avatar" }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-roster-copy", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: person.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: person.number ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-                    "\u0627\u0644\u0631\u0642\u0645: ",
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { children: person.number })
-                  ] }) : "\u0645\u0648\u0627\u0637\u0646 \u0641\u064A \u0627\u0644\u0645\u062F\u064A\u0646\u0629" })
-                ] })
-              ] }, person.id)) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(PanelSection, { title: "\u0625\u0639\u0644\u0627\u0646 \u0644\u0644\u062C\u0645\u064A\u0639", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0646\u0635 \u0627\u0644\u0625\u0639\u0644\u0627\u0646", value: announcementText, onChange: setAnnouncementText, placeholder: "\u0627\u0643\u062A\u0628 \u0646\u0635 \u0627\u0644\u0625\u0639\u0644\u0627\u0646", multiline: true }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(sendAnnouncement), children: [
-                  "\u0623\u0636\u0641 \u0627\u0644\u0625\u0639\u0644\u0627\u0646 ",
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\uFF0B" })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(InfoFeed, { title: "\u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062A \u0627\u0644\u062D\u0627\u0644\u064A\u0629", items: announcements.map((item) => ({ id: item.id, title: item.author, text: item.text })), empty: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0625\u0639\u0644\u0627\u0646\u0627\u062A \u062D\u062A\u0649 \u0627\u0644\u0622\u0646." })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(PanelSection, { title: "\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u0628\u0629", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-inventory", children: "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0636\u0628\u0637 \u0628\u062A\u0645\u0633\u062D \u0627\u0644\u062D\u0633\u0627\u0628\u0627\u062A \u0648\u0627\u0644\u0623\u0643\u0648\u0627\u062F \u0648\u0627\u0644\u0628\u064A\u0648\u062A \u0648\u0627\u0644\u0623\u0631\u0635\u062F\u0629 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u062A\u0631\u062C\u0639 \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0644\u062D\u0627\u0644\u062A\u0647\u0627 \u0627\u0644\u0623\u0648\u0644\u0649." }),
-                resetArmed ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-action-row", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button cbi-danger", onClick: resetDemoData, children: "\u0623\u064A\u0648\u0629\u060C \u0627\u0645\u0633\u062D \u0643\u0644 \u062D\u0627\u062C\u0629" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => setResetArmed(false), children: "\u0625\u0644\u063A\u0627\u0621" })
-                ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => setResetArmed(true), children: "\u0625\u0639\u0627\u062F\u0629 \u0636\u0628\u0637 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629" })
-              ] })
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0632\u064A\u0627\u0631\u062A\u0643 \u0644\u0644\u0642\u0635\u0631. \u062A\u0642\u062F\u0631 \u062A\u062A\u0641\u0631\u062C \u0639\u0644\u0649 \u0627\u0644\u062D\u062F\u064A\u0642\u0629 \u0648\u0627\u0644\u0642\u0637\u0637\u060C \u0648\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062D\u0643\u0645 \u0645\u062A\u0627\u062D\u0629 \u0644\u0644\u062D\u0643\u0627\u0645 \u0641\u0642\u0637." })
-          ] })
-        ] }) }),
-        selectedProject && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop", role: "presentation", onMouseDown: (event) => {
-          if (event.target === event.currentTarget) {
-            setSelectedProjectId("");
-          }
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-project-title", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: selectedProject.status === "open" ? "\u0645\u0641\u062A\u0648\u062D" : selectedProject.status === "building" ? "\u062A\u062D\u062A \u0627\u0644\u0625\u0646\u0634\u0627\u0621" : "\u064A\u0641\u062A\u062D \u0642\u0631\u064A\u0628\u064B\u0627" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-project-title", children: selectedProject.name })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642", onClick: () => setSelectedProjectId(""), children: "\xD7" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: selectedProject.status === "open" ? "\u0627\u0644\u0645\u0648\u0644 \u0645\u0641\u062A\u0648\u062D." : "\u0627\u0644\u0645\u0643\u0627\u0646 \u062F\u0647 \u0644\u0633\u0647 \u0628\u064A\u062A\u062C\u0647\u0632\u060C \u0648\u0647\u064A\u0641\u062A\u062D \u0641\u064A \u0645\u0631\u062D\u0644\u0629 \u062C\u0627\u064A\u0629. \u0627\u0644\u0634\u0627\u0634\u0629 \u0633\u0627\u064A\u0628\u0629 \u0645\u0633\u0627\u062D\u0629 \u0644\u0647 \u0645\u0646 \u062F\u0644\u0648\u0642\u062A\u064A." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-project-progress", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { style: { width: `${selectedProject.progress}%` } }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-inventory", children: [
-              "\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u062C\u0647\u064A\u0632: ",
-              selectedProject.progress,
-              "%"
-            ] }),
-            selectedProject.id === "mall" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-shop-grid", children: MALL_SHOPS.map((shop) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-shop-item cbi-shop-static ${shop.note === "\u0645\u0641\u062A\u0648\u062D \u0644\u0644\u062C\u0644\u0648\u0633" ? "is-open" : ""}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: shop.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: shop.note })
-            ] }, shop.id)) })
-          ] })
-        ] }) }),
-        visitInboxOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop", role: "presentation", onMouseDown: (event) => {
-          if (event.target === event.currentTarget) setVisitInboxOpen(false);
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal cbi-city-inbox", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-city-inbox-title", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u0648\u0627\u0641\u0642\u0629 \u0635\u0627\u062D\u0628 \u0627\u0644\u0645\u0643\u0627\u0646 \u0645\u0637\u0644\u0648\u0628\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-city-inbox-title", children: "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0632\u064A\u0627\u0631\u0629" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642", onClick: () => setVisitInboxOpen(false), children: "\xD7" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-content", children: pendingOwnerVisits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0632\u064A\u0627\u0631\u0629 \u0645\u0639\u0644\u0642\u0629." }) : pendingOwnerVisits.map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-              request.visitorName,
-              " \u064A\u0637\u0644\u0628 \u0632\u064A\u0627\u0631\u0629 ",
-              request.placeName
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-inline-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-accept", onClick: () => decideVisit(request.id, "approved"), children: "\u0648\u0627\u0641\u0642" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-mini-button cbi-mini-reject", onClick: () => decideVisit(request.id, "rejected"), children: "\u0627\u0631\u0641\u0636" })
-            ] })
-          ] }, request.id)) })
-        ] }) }),
-        messagesOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop cbi-message-backdrop", role: "presentation", onMouseDown: (event) => {
-          if (event.target === event.currentTarget) setMessagesOpen(false);
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal cbi-message-inbox", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-message-title", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062D\u0644\u064A \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-message-title", children: "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0631\u0633\u0627\u0626\u0644", onClick: () => setMessagesOpen(false), children: "\xD7" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-local-note", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0648\u0627\u0644\u062F\u0639\u0648\u0627\u062A \u0644\u0627 \u062A\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646 \u0627\u0644\u0622\u0646." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u062A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0641\u0642\u0637 \u062D\u062A\u0649 \u0631\u0628\u0637 Supabase." })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-message-list", "aria-label": "\u0627\u0644\u0631\u0633\u0627\u0626\u0644", children: inboxMessages.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0631\u0633\u0627\u0626\u0644 \u0628\u0639\u062F. \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0648\u0627\u0644\u062F\u0639\u0648\u0627\u062A \u0627\u0644\u0645\u062D\u0644\u064A\u0629 \u0633\u062A\u0638\u0647\u0631 \u0647\u0646\u0627 \u0645\u0639 \u0627\u0633\u0645 \u0627\u0644\u0645\u0631\u0633\u0644." }) : inboxMessages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `cbi-message-card ${message.toId === account.id ? "is-incoming" : "is-outgoing"}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-sender", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
-                "\u0645\u0646 ",
-                message.fromName
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
-                "\u0625\u0644\u0649 ",
-                message.toName
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
-              message.kind === "fight_invite" ? "\u062F\u0639\u0648\u0629 \u0642\u062A\u0627\u0644" : "\u0631\u0633\u0627\u0644\u0629",
-              " \xB7 \u0645\u062D\u0644\u064A\u0629 \u063A\u064A\u0631 \u0645\u0631\u0633\u0644\u0629"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: message.text })
-          ] }, message.id)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-compose", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0625\u0644\u0649" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("select", { value: selectedMessageRecipient?.id || "", onChange: (event) => setMessageRecipientId(event.target.value), children: availableMessageRecipients.map((citizen) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: citizen.id, children: citizen.name }, citizen.id)) })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0646\u0648\u0639 \u0627\u0644\u0631\u0633\u0627\u0644\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("select", { value: messageKind, onChange: (event) => setMessageKind(event.target.value), children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: "text", children: "\u0631\u0633\u0627\u0644\u0629" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: "fight_invite", children: "\u062F\u0639\u0648\u0629 \u0644\u0645\u0648\u0627\u062C\u0647\u0629" })
-              ] })
-            ] }),
-            messageKind === "text" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0646\u0635 \u0627\u0644\u0631\u0633\u0627\u0644\u0629" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("textarea", { className: "cbi-message-textarea", maxLength: 280, value: messageDraft, onChange: (event) => setMessageDraft(event.target.value), placeholder: "\u0627\u0643\u062A\u0628 \u0631\u0633\u0627\u0644\u0629 \u0642\u0635\u064A\u0631\u0629" }),
-              " ",
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
-                messageDraft.length,
-                "/280"
-              ] })
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-message-invite-note", children: "\u062F\u0639\u0648\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0641\u064A \u0634\u0627\u0631\u0639 CBI. \u0644\u0646 \u062A\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646 \u0642\u0628\u0644 \u0631\u0628\u0637 \u0627\u0644\u0633\u064A\u0631\u0641\u0631." }),
-            messageFeedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: messageFeedback }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button cbi-message-send", disabled: !selectedMessageRecipient || messageKind === "text" && !messageDraft.trim(), onClick: () => sendLocalMessage(messageKind), children: messageKind === "fight_invite" ? "\u0627\u062D\u0641\u0638 \u062F\u0639\u0648\u0629 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" : "\u0627\u062D\u0641\u0638 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" })
-          ] })
-        ] }) })
+                message.kind === "fight_invite" ? "\u062F\u0639\u0648\u0629 \u0642\u062A\u0627\u0644" : "\u0631\u0633\u0627\u0644\u0629",
+                " \xB7 \u0645\u062D\u0644\u064A\u0629 \u063A\u064A\u0631 \u0645\u0631\u0633\u0644\u0629"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: message.text })
+            ] }, message.id)) }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-compose", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0625\u0644\u0649" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("select", { value: selectedMessageRecipient?.id || "", onChange: (event) => setMessageRecipientId(event.target.value), children: availableMessageRecipients.map((citizen) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: citizen.id, children: citizen.name }, citizen.id)) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0646\u0648\u0639 \u0627\u0644\u0631\u0633\u0627\u0644\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("select", { value: messageKind, onChange: (event) => setMessageKind(event.target.value), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: "text", children: "\u0631\u0633\u0627\u0644\u0629" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: "fight_invite", children: "\u062F\u0639\u0648\u0629 \u0644\u0645\u0648\u0627\u062C\u0647\u0629" })
+                ] })
+              ] }),
+              messageKind === "text" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0646\u0635 \u0627\u0644\u0631\u0633\u0627\u0644\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("textarea", { className: "cbi-message-textarea", maxLength: 280, value: messageDraft, onChange: (event) => setMessageDraft(event.target.value), placeholder: "\u0627\u0643\u062A\u0628 \u0631\u0633\u0627\u0644\u0629 \u0642\u0635\u064A\u0631\u0629" }),
+                " ",
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
+                  messageDraft.length,
+                  "/280"
+                ] })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-message-invite-note", children: "\u062F\u0639\u0648\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0641\u064A \u0634\u0627\u0631\u0639 CBI. \u0644\u0646 \u062A\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646 \u0642\u0628\u0644 \u0631\u0628\u0637 \u0627\u0644\u0633\u064A\u0631\u0641\u0631." }),
+              messageFeedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: messageFeedback }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button cbi-message-send", disabled: !selectedMessageRecipient || messageKind === "text" && !messageDraft.trim(), onClick: () => sendLocalMessage(messageKind), children: messageKind === "fight_invite" ? "\u0627\u062D\u0641\u0638 \u062F\u0639\u0648\u0629 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" : "\u0627\u062D\u0641\u0638 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" })
+            ] })
+          ] }) })
+        ] }),
+        screen === "rulerLogin" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(backHome) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square red" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u062F\u062E\u0648\u0644 \u0627\u0644\u062D\u0643\u0627\u0645" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: "\u0644\u0643\u0644 \u062D\u0627\u0643\u0645 \u0643\u0648\u062F \u062A\u062C\u0631\u064A\u0628\u064A \u0645\u0633\u062A\u0642\u0644 \u0648\u062D\u0633\u0627\u0628\u0647 \u0628\u0644\u0627 \u062D\u062F \u0644\u0644\u0640OMS." }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { className: "cbi-demo-codes", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("summary", { children: "\u0623\u0643\u0648\u0627\u062F \u0627\u0644\u062A\u062C\u0631\u0628\u0629 \u063A\u064A\u0631 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("ul", { children: RULERS.map((ruler) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("li", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: ruler.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("code", { children: ruler.code })
+            ] }, ruler.id)) }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0647\u0630\u0647 \u0627\u0644\u0623\u0643\u0648\u0627\u062F \u0644\u0644\u0639\u0631\u0636 \u0627\u0644\u0645\u062D\u0644\u064A \u0641\u0642\u0637 \u0648\u0644\u064A\u0633\u062A \u062D\u0645\u0627\u064A\u0629 \u062D\u0642\u064A\u0642\u064A\u0629." })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0631\u0642\u0645 \u0627\u0644\u062D\u0627\u0643\u0645 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A\u060C \u0644\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0633\u064A\u0631\u0641\u0631)", value: rulerNumber, onChange: setRulerNumber, placeholder: "01xxxxxxxxx", inputMode: "numeric" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0643\u0648\u062F \u0627\u0644\u062D\u0627\u0643\u0645", value: rulerCode, onChange: setRulerCode, placeholder: "OMAR-DEMO / SARA-DEMO / MO-DEMO" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(signInRuler), children: [
+            "\u062F\u062E\u0648\u0644 \u0644\u0648\u062D\u0629 \u0627\u0644\u062D\u0627\u0643\u0645 ",
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
+          ] }),
+          statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage })
+        ] }),
+        screen === "game" && account && fighter && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          FightArenaView,
+          {
+            fighter,
+            viewportRef: fightViewport,
+            accountName: account.name,
+            playerAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, view: "side", className: "cbi-fight-mini-person" }),
+            opponentAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: fightOpponentProfile, view: "side", className: "cbi-fight-mini-person cbi-fight-opponent-mini-person" }),
+            cameraOffset: fightCameraOffset,
+            balance: account.kind === "ruler" ? null : mainAccountBalance,
+            shopkeeperAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: KNIFE_SHOPKEEPER_PROFILE, view: "front", className: "cbi-fight-shopkeeper-avatar" }),
+            knifeOptions: KNIFE_DESIGNS,
+            ownedKnifeIds: knifeInventory[account.id] || [],
+            equippedKnifeId: fighter.knifeId,
+            shopOpen: fightShopOpen,
+            shopMessage: statusMessage,
+            onOpenShop: action(openFightShop),
+            onCloseShop: action(() => setFightShopOpen(false)),
+            onBuyKnife: buyKnife,
+            onEquipKnife: equipKnife,
+            muted,
+            onExit: action(returnToStreet),
+            onMute: action(() => setMuted((value) => !value)),
+            onMovePress: fightMovePress,
+            onMoveRelease: fightMoveRelease,
+            onAttackPress: fightAttackPress,
+            onRestart: action(returnToStreet)
+          }
+        ),
+        false,
+        screen !== "game" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("footer", { className: `cbi-footer ${screen === "city" ? "cbi-footer-city" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Xo, { children: "CBI \xB7 Sara Mohammed | \u0644\u0639\u0628\u0629 \u0645\u062D\u0644\u064A\u0629. \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637." }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {})
+        ] })
       ] }),
-      screen === "rulerLogin" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(backHome) }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square red" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u062F\u062E\u0648\u0644 \u0627\u0644\u062D\u0643\u0627\u0645" })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-turn-hint", role: "status", "aria-live": "polite", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-turn-hint-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-turn-hint-art", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-hint-phone", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-hint-arrow", children: "\u21BB" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: "\u0644\u0643\u0644 \u062D\u0627\u0643\u0645 \u0643\u0648\u062F \u062A\u062C\u0631\u064A\u0628\u064A \u0645\u0633\u062A\u0642\u0644 \u0648\u062D\u0633\u0627\u0628\u0647 \u0628\u0644\u0627 \u062D\u062F \u0644\u0644\u0640OMS." }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { className: "cbi-demo-codes", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("summary", { children: "\u0623\u0643\u0648\u0627\u062F \u0627\u0644\u062A\u062C\u0631\u0628\u0629 \u063A\u064A\u0631 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("ul", { children: RULERS.map((ruler) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("li", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: ruler.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("code", { children: ruler.code })
-          ] }, ruler.id)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0647\u0630\u0647 \u0627\u0644\u0623\u0643\u0648\u0627\u062F \u0644\u0644\u0639\u0631\u0636 \u0627\u0644\u0645\u062D\u0644\u064A \u0641\u0642\u0637 \u0648\u0644\u064A\u0633\u062A \u062D\u0645\u0627\u064A\u0629 \u062D\u0642\u064A\u0642\u064A\u0629." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0631\u0642\u0645 \u0627\u0644\u062D\u0627\u0643\u0645 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A\u060C \u0644\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0633\u064A\u0631\u0641\u0631)", value: rulerNumber, onChange: setRulerNumber, placeholder: "01xxxxxxxxx", inputMode: "numeric" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0643\u0648\u062F \u0627\u0644\u062D\u0627\u0643\u0645", value: rulerCode, onChange: setRulerCode, placeholder: "OMAR-DEMO / SARA-DEMO / MO-DEMO" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(signInRuler), children: [
-          "\u062F\u062E\u0648\u0644 \u0644\u0648\u062D\u0629 \u0627\u0644\u062D\u0627\u0643\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
-        ] }),
-        statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage })
-      ] }),
-      screen === "game" && account && fighter && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
-        FightArenaView,
-        {
-          fighter,
-          viewportRef: fightViewport,
-          accountName: account.name,
-          playerAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, view: "side", className: "cbi-fight-mini-person" }),
-          opponentAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: fightOpponentProfile, view: "side", className: "cbi-fight-mini-person cbi-fight-opponent-mini-person" }),
-          cameraOffset: fightCameraOffset,
-          balance: account.kind === "ruler" ? null : mainAccountBalance,
-          shopkeeperAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: KNIFE_SHOPKEEPER_PROFILE, view: "front", className: "cbi-fight-shopkeeper-avatar" }),
-          knifeOptions: KNIFE_DESIGNS,
-          ownedKnifeIds: knifeInventory[account.id] || [],
-          equippedKnifeId: fighter.knifeId,
-          shopOpen: fightShopOpen,
-          shopMessage: statusMessage,
-          onOpenShop: action(openFightShop),
-          onCloseShop: action(() => setFightShopOpen(false)),
-          onBuyKnife: buyKnife,
-          onEquipKnife: equipKnife,
-          muted,
-          onExit: action(returnToStreet),
-          onMute: action(() => setMuted((value) => !value)),
-          onMovePress: fightMovePress,
-          onMoveRelease: fightMoveRelease,
-          onAttackPress: fightAttackPress,
-          onRestart: action(returnToStreet)
-        }
-      ),
-      false,
-      screen !== "game" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("footer", { className: `cbi-footer ${screen === "city" ? "cbi-footer-city" : ""}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Xo, { children: "CBI \xB7 Sara Mohammed | \u0644\u0639\u0628\u0629 \u0645\u062D\u0644\u064A\u0629. \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637." }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {})
-      ] })
-    ] }) });
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0644\u0641 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644 \u0639\u0634\u0627\u0646 \u062A\u0644\u0639\u0628" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0627\u0644\u0644\u0639\u0628\u0629 \u0628\u0627\u0644\u0639\u0631\u0636. \u0644\u0641 \u062C\u0647\u0627\u0632\u0643 \u0646\u0627\u062D\u064A\u0629 \u0627\u0644\u064A\u0645\u064A\u0646." })
+      ] }) })
+    ] });
   }
   function BackButton({ onClick }) {
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-back-button", onClick, children: "\u2190 \u0631\u062C\u0648\u0639" });
