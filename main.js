@@ -13137,6 +13137,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "CBI ",
           /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("b", { children: "\u0642\u062A\u0627\u0644 \u0627\u0644\u0634\u0627\u0631\u0639" })
         ] }) }),
+        !fighter.knifeId && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "cbi-fight-noknife", children: "\u0645\u0641\u064A\u0634 \u0633\u0643\u064A\u0646\u0629 \u0641\u064A \u0625\u064A\u062F\u0643 \u2014 \u0627\u0641\u062A\u062D \u0645\u062A\u062C\u0631 \u0627\u0644\u0633\u0643\u0627\u0643\u064A\u0646 \u0645\u0646 \u0641\u0648\u0642" }),
         /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "cbi-fight-shop-button", "aria-expanded": shopOpen, onClick: onOpenShop, children: "\u0645\u062A\u062C\u0631 \u0627\u0644\u0633\u0643\u0627\u0643\u064A\u0646" }),
         /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "cbi-fight-mute", "aria-pressed": muted, "aria-label": muted ? "\u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0635\u0648\u062A" : "\u0643\u062A\u0645 \u0627\u0644\u0635\u0648\u062A", onClick: onMute, children: muted ? "\u266B \xD7" : "\u266B" })
       ] }),
@@ -17787,11 +17788,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           fighter,
           viewportRef: fightViewport,
           accountName: account.name,
-          playerAvatar: account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SaraFigure, { className: "cbi-fight-mini-person" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(MiniPerson, { profile: visibleProfile, className: "cbi-fight-mini-person" }),
-          opponentAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(MiniPerson, { profile: fightOpponentProfile, className: "cbi-fight-mini-person cbi-fight-opponent-mini-person" }),
+          playerAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, view: "side", className: "cbi-fight-mini-person" }),
+          opponentAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: fightOpponentProfile, view: "side", className: "cbi-fight-mini-person cbi-fight-opponent-mini-person" }),
           cameraOffset: fightCameraOffset,
           balance: account.kind === "ruler" ? null : mainAccountBalance,
-          shopkeeperAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(MiniPerson, { profile: KNIFE_SHOPKEEPER_PROFILE, className: "cbi-fight-shopkeeper-avatar" }),
+          shopkeeperAvatar: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: KNIFE_SHOPKEEPER_PROFILE, view: "front", className: "cbi-fight-shopkeeper-avatar" }),
           knifeOptions: KNIFE_DESIGNS,
           ownedKnifeIds: knifeInventory[account.id] || [],
           equippedKnifeId: fighter.knifeId,
