@@ -18103,14 +18103,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         root.style.setProperty("--cbi-w", `${stageW}px`);
         root.style.setProperty("--cbi-page-h", `${stageH}px`);
         root.style.setProperty("--cbi-offset-x", "0px");
-        const fitScale = Math.min(vw / stageW, vh / stageH);
-        const scale2 = Math.max(0.1, Math.floor(fitScale * 1e3) / 1e3);
+        const tall = vh > vw;
+        root.dataset.cbiBox = tall ? "tall" : "wide";
+        const scale2 = Math.max(0.1, Math.floor(Math.min(vw / stageW, vh / stageH) * 1e3) / 1e3);
+        const designH = tall ? Math.max(stageH, Math.ceil(vh / Math.max(0.1, Math.floor(vw / stageW * 1e3) / 1e3))) : stageH;
         root.style.setProperty("--cbi-w", `${stageW}px`);
-        root.style.setProperty("--cbi-page-h", `${stageH}px`);
-        root.style.setProperty("--cbi-h", `${stageH}px`);
+        root.style.setProperty("--cbi-page-h", `${designH}px`);
+        root.style.setProperty("--cbi-h", `${designH}px`);
         root.style.setProperty("--cbi-offset-x", "0px");
-        root.style.setProperty("--cbi-scale", String(scale2));
-        root.dataset.cbiBox = vh > vw ? "tall" : "wide";
+        root.style.setProperty("--cbi-scale", String(tall ? Math.max(0.1, Math.floor(vw / stageW * 1e3) / 1e3) : scale2));
         return;
       }
       const pr2 = page.getBoundingClientRect();
