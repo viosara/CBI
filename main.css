@@ -27524,7 +27524,7 @@ body,
   background: #07101e !important;
 }
 .cbi-page-fight .cbi-fight-screen {
-  height: calc(100dvh - 8px) !important;
+  height: calc(var(--cbi-h) - 6px) !important;
 }
 
 /* src/facades.css */
