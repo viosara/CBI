@@ -5863,6 +5863,11 @@ button.file-compare-head {
 }
 .cbi-house-interior-header span {
   font-size: 9px;
+  display: block;
+  max-width: min(100%, 560px);
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .cbi-house-interior-header button {
   min-height: 36px;
@@ -6628,6 +6633,9 @@ button.file-compare-head {
   }
   .cbi-house-interior-header h2 {
     font-size: 14px;
+  }
+  .cbi-house-interior-header span {
+    max-width: 100%;
   }
   .cbi-house-interior-header span {
     display: none;
@@ -27653,9 +27661,11 @@ body,
 }
 :root[data-cbi-box=tall] .cbi-fight-mid {
   background-size: cover;
+  overflow: hidden;
+  min-height: 0;
 }
 :root[data-cbi-box=tall] .cbi-fight-screen {
-  grid-template-rows: 34px 44px 24px minmax(140px, 1fr) 52px 16px 34% !important;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto !important;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-backdrop {
   position: static;
@@ -27686,16 +27696,16 @@ body,
 :root[data-cbi-box=tall] .cbi-fight-shop-content {
   padding: 3px 6px 5px;
   gap: 4px;
-  height: 100%;
-  align-content: stretch;
+  height: auto;
+  align-content: start;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-list {
-  height: 100%;
+  height: auto;
   align-items: stretch;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-card {
   align-content: space-between;
-  min-height: 190px;
+  min-height: 0;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-card h3 {
   font-size: 11px;
