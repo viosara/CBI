@@ -27670,6 +27670,14 @@ body,
   aspect-ratio: 16 / 9;
   height: auto;
 }
+:root[data-cbi-box=tall] .cbi-fight-screen {
+  background-color: #2475d5;
+  background-image:
+    linear-gradient(
+      180deg,
+      #0b2d6b 0%,
+      rgb(11 45 107 / 0) 52%);
+}
 :root[data-cbi-box=tall] .cbi-fight-mid {
   background-size: cover;
   background-position: center bottom;
