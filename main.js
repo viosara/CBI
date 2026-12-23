@@ -13753,6 +13753,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "mall", name: "\u0627\u0644\u0645\u0648\u0644", art: "mall", project: "mall" }
   ];
   var STREET_HOUSE_STEP = 360;
+  var ROOM_WALK = { minX: 14, maxX: 86, minY: 28, maxY: 74 };
   var FIGHTS_ENABLED = false;
   var STREET_HOUSE_START = 130;
   var CITY_HOME_SPOTS = [
@@ -14181,8 +14182,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [hallDist, setHallDist] = (0, import_react33.useState)(0);
     const hallTimer = (0, import_react33.useRef)(void 0);
     const walkInsideHall = (dx, dy) => {
-      const nx = Math.max(10, Math.min(90, hallPos.x + dx * 7));
-      const ny = Math.max(14, Math.min(86, hallPos.y + dy * 6));
+      const nx = Math.max(ROOM_WALK.minX, Math.min(ROOM_WALK.maxX, hallPos.x + dx * 7));
+      const ny = Math.max(ROOM_WALK.minY - 8, Math.min(ROOM_WALK.maxY, hallPos.y + dy * 6));
       setHallDist((d) => d + Math.hypot((nx - hallPos.x) / 100 * STAGE_W, (ny - hallPos.y) / 100 * STAGE_H));
       setHallMoving(true);
       window.clearTimeout(hallTimer.current);
@@ -14373,8 +14374,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [corDist, setCorDist] = (0, import_react33.useState)(0);
     const corTimer = (0, import_react33.useRef)(void 0);
     const walkInsideCorridor = (dx, dy) => {
-      const nx = Math.max(10, Math.min(90, corPos.x + dx * 7));
-      const ny = Math.max(14, Math.min(84, corPos.y + dy * 6));
+      const nx = Math.max(ROOM_WALK.minX, Math.min(ROOM_WALK.maxX, corPos.x + dx * 7));
+      const ny = Math.max(ROOM_WALK.minY - 8, Math.min(ROOM_WALK.maxY, corPos.y + dy * 6));
       setCorDist((d) => d + Math.hypot((nx - corPos.x) / 100 * STAGE_W, (ny - corPos.y) / 100 * STAGE_H));
       setCorMoving(true);
       window.clearTimeout(corTimer.current);
@@ -15134,11 +15135,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       setSelectedCityPlace(place);
     };
-    const walkInsideRestaurant = (dx, dy) => setRestaurantWalkerPosition((position) => ({ x: Math.max(8, Math.min(92, position.x + dx * 8)), y: Math.max(26, Math.min(84, position.y + dy * 7)) }));
+    const walkInsideRestaurant = (dx, dy) => setRestaurantWalkerPosition((position) => ({ x: Math.max(ROOM_WALK.minX, Math.min(ROOM_WALK.maxX, position.x + dx * 8)), y: Math.max(ROOM_WALK.minY, Math.min(ROOM_WALK.maxY, position.y + dy * 7)) }));
     const walkInsideStore = (dx, dy) => {
-      const nx = Math.max(12, Math.min(88, storeWalkerPosition.x + dx * 8));
+      const nx = Math.max(ROOM_WALK.minX, Math.min(ROOM_WALK.maxX, storeWalkerPosition.x + dx * 8));
       const overCounter = nx > 31 && nx < 69;
-      const ny = Math.max(18, Math.min(overCounter ? 72 : 86, storeWalkerPosition.y + dy * 7));
+      const ny = Math.max(ROOM_WALK.minY, Math.min(overCounter ? ROOM_WALK.maxY - 4 : ROOM_WALK.maxY, storeWalkerPosition.y + dy * 7));
       setStoreWalkDist((d) => d + Math.hypot((nx - storeWalkerPosition.x) / 100 * STAGE_W, (ny - storeWalkerPosition.y) / 100 * STAGE_H));
       setStoreWalkMoving(true);
       window.clearTimeout(storeWalkTimer.current);
@@ -15146,15 +15147,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setStoreWalkerPosition({ x: nx, y: ny });
     };
     const walkInsideFactory = (dx, dy) => {
-      const nx = Math.max(12, Math.min(88, factoryWalkerPosition.x + dx * 9));
-      const ny = Math.max(24, Math.min(84, factoryWalkerPosition.y + dy * 8));
+      const nx = Math.max(ROOM_WALK.minX, Math.min(ROOM_WALK.maxX, factoryWalkerPosition.x + dx * 9));
+      const ny = Math.max(ROOM_WALK.minY, Math.min(ROOM_WALK.maxY, factoryWalkerPosition.y + dy * 8));
       setFactoryWalkDist((d) => d + Math.hypot((nx - factoryWalkerPosition.x) / 100 * STAGE_W, (ny - factoryWalkerPosition.y) / 100 * STAGE_H));
       setFactoryWalkMoving(true);
       window.clearTimeout(factoryWalkTimer.current);
       factoryWalkTimer.current = window.setTimeout(() => setFactoryWalkMoving(false), 240);
       setFactoryWalkerPosition({ x: nx, y: ny });
     };
-    const walkInsideHouse = (dx, dy) => setHouseWalkerPosition((position) => ({ x: Math.max(10, Math.min(90, position.x + dx * 8)), y: Math.max(24, Math.min(86, position.y + dy * 7)) }));
+    const walkInsideHouse = (dx, dy) => setHouseWalkerPosition((position) => ({ x: Math.max(ROOM_WALK.minX, Math.min(ROOM_WALK.maxX, position.x + dx * 8)), y: Math.max(ROOM_WALK.minY, Math.min(ROOM_WALK.maxY, position.y + dy * 7)) }));
     const storeItems = [
       { id: "rawFood", name: "\u062C\u0632\u0631", price: 8, icon: "\u{1F955}" },
       { id: "indomie", name: "\u0625\u0646\u062F\u0648\u0645\u064A", price: 8, icon: "\u{1F35C}" },
@@ -15422,7 +15423,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       };
     }, [screen, account?.id]);
     const moveCityWalker = (dx, dy) => {
-      setCityWalkerDirection(dx < 0 ? "left" : "right");
+      if (dx) setCityWalkerDirection(dx < 0 ? "left" : "right");
+      else if (dy) setCityWalkerDirection(dy < 0 ? "up" : "down");
       const map = cityMapRef.current;
       const world = cityWorldRef.current;
       if (!map || !world || !dx && !dy) return;
@@ -15432,6 +15434,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const step = rideMode === "walk" ? 9 : rideMode === "bicycle" ? 18 : rideMode === "motorcycle" ? 28 : 36;
       const ROAD_TOP = 79;
       const ROAD_BOTTOM = 95;
+      const currentX = bounds.left + cityWalkerPosition.x / 100 * bounds.width;
+      const currentY = bounds.top + cityWalkerPosition.y / 100 * bounds.height;
       const desiredX = Math.max(bounds.left + 8, Math.min(bounds.left + bounds.width - 8, currentX + dx * step));
       const desiredY = Math.max(bounds.top + ROAD_TOP / 100 * bounds.height, Math.min(bounds.top + ROAD_BOTTOM / 100 * bounds.height, currentY + dy * step));
       let nextX = desiredX;
@@ -16931,6 +16935,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ] })
           ] }) }),
           account && heldItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(HeldBar, { items: heldItems, onRemove: removeHeldItem, onUse: useHeldItem }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-street-dpad", dir: "ltr", role: "group", "aria-label": "\u0623\u0633\u0647\u0645 \u0627\u0644\u062D\u0631\u0643\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onPointerDown: (event) => {
+              event.preventDefault();
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch {
+              }
+              startCityWalk(-1, 0);
+            }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, children: "\u25C0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onPointerDown: (event) => {
+              event.preventDefault();
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch {
+              }
+              startCityWalk(1, 0);
+            }, onPointerUp: stopCityWalk, onPointerCancel: stopCityWalk, onPointerLeave: stopCityWalk, children: "\u25B6" })
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: `cbi-city-navigation cbi-side-on-controls ${streetControlsOpen ? "is-open" : ""}`, "aria-label": "\u062A\u062D\u0643\u0645 \u0627\u0644\u062D\u0631\u0643\u0629", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-controls-toggle", "aria-expanded": streetControlsOpen, onClick: () => setStreetControlsOpen((open) => !open), "aria-label": streetControlsOpen ? "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u062D\u0643\u0645" : "\u0641\u062A\u062D \u0627\u0644\u062A\u062D\u0643\u0645", children: "\u2630" }),
             streetControlsOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-controls-content", children: [
