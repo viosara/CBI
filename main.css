@@ -27661,12 +27661,12 @@ body,
   position: static;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   background: transparent;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-backdrop .cbi-fight-shop-dialog {
   width: 100%;
-  height: auto;
+  height: 100%;
   max-height: none;
   border-radius: 0;
   border-inline: 0;
