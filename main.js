@@ -15429,42 +15429,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const bounds = world.getBoundingClientRect();
       const viewport = map.getBoundingClientRect();
       if (!bounds.width || !bounds.height || !viewport.width || !viewport.height) return;
-      const step = rideMode === "walk" ? 13 : rideMode === "bicycle" ? 26 : rideMode === "motorcycle" ? 40 : 52;
-      const paths = [{ a: { x: 0, y: 86 }, b: { x: 100, y: 86 } }];
-      const currentX = bounds.left + cityWalkerPosition.x / 100 * bounds.width;
-      const currentY = bounds.top + cityWalkerPosition.y / 100 * bounds.height;
-      const distanceToPath = (candidate) => {
-        const ax2 = bounds.left + candidate.a.x / 100 * bounds.width;
-        const ay2 = bounds.top + candidate.a.y / 100 * bounds.height;
-        const bx2 = bounds.left + candidate.b.x / 100 * bounds.width;
-        const by2 = bounds.top + candidate.b.y / 100 * bounds.height;
-        const vx2 = bx2 - ax2;
-        const vy2 = by2 - ay2;
-        const t = Math.max(0, Math.min(1, ((currentX - ax2) * vx2 + (currentY - ay2) * vy2) / (vx2 * vx2 + vy2 * vy2)));
-        return Math.hypot(currentX - (ax2 + t * vx2), currentY - (ay2 + t * vy2));
-      };
-      const path = paths.sort((p1, p2) => distanceToPath(p1) - distanceToPath(p2))[0];
-      const ax = bounds.left + path.a.x / 100 * bounds.width;
-      const ay = bounds.top + path.a.y / 100 * bounds.height;
-      const bx = bounds.left + path.b.x / 100 * bounds.width;
-      const by = bounds.top + path.b.y / 100 * bounds.height;
-      const vx = bx - ax;
-      const vy = by - ay;
-      const lengthSquared = vx * vx + vy * vy;
-      const projectT = (x2, y) => Math.max(0, Math.min(1, ((x2 - ax) * vx + (y - ay) * vy) / lengthSquared));
-      const currentT = projectT(currentX, currentY);
-      const currentPathX = ax + currentT * vx;
-      const currentPathY = ay + currentT * vy;
-      const laneOffset = Math.hypot(currentX - currentPathX, currentY - currentPathY);
-      if (laneOffset > Math.max(38, 32 * cityView.scale)) {
-        setNearbyDoor(null);
-        return;
-      }
-      const desiredX = currentX + dx * step;
-      const desiredY = currentY + dy * step;
-      const nextT = projectT(desiredX, desiredY);
-      let nextX = ax + nextT * vx;
-      let nextY = ay + nextT * vy;
+      const step = rideMode === "walk" ? 9 : rideMode === "bicycle" ? 18 : rideMode === "motorcycle" ? 28 : 36;
+      const ROAD_TOP = 79;
+      const ROAD_BOTTOM = 95;
+      const desiredX = Math.max(bounds.left + 8, Math.min(bounds.left + bounds.width - 8, currentX + dx * step));
+      const desiredY = Math.max(bounds.top + ROAD_TOP / 100 * bounds.height, Math.min(bounds.top + ROAD_BOTTOM / 100 * bounds.height, currentY + dy * step));
+      let nextX = desiredX;
+      let nextY = desiredY;
       const footOffset = 48 * cityView.scale;
       const footprint = 8 * cityView.scale;
       const foot = { x: nextX, y: nextY + footOffset };
@@ -15511,7 +15482,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const startCityWalk = (dx, dy) => {
       if (cityWalkRepeatRef.current !== null) window.clearInterval(cityWalkRepeatRef.current);
       moveCityWalkerRef.current(dx, dy);
-      cityWalkRepeatRef.current = window.setInterval(() => moveCityWalkerRef.current(dx, dy), 150);
+      cityWalkRepeatRef.current = window.setInterval(() => moveCityWalkerRef.current(dx, dy), 190);
     };
     const stopCityWalk = () => {
       if (cityWalkRepeatRef.current !== null) window.clearInterval(cityWalkRepeatRef.current);
@@ -16426,6 +16397,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const knifeId = equippedKnifeId && owned.includes(equippedKnifeId) ? equippedKnifeId : owned[0];
       startFight(levels[account.id] ?? 1, account, citizen, knifeId);
     };
+    (0, import_react33.useEffect)(() => {
+      if (!account || screen !== "city") return;
+      if (!new URLSearchParams(window.location.search).has("fighttest")) return;
+      const timer = window.setTimeout(() => startFight(levels[account.id] ?? 1, account, { id: "test-opponent", name: "\u0627\u062E\u062A\u0628\u0627\u0631" }, void 0), 700);
+      return () => window.clearTimeout(timer);
+    }, [account?.id, screen]);
     const returnToStreet = () => {
       const result = fighterRef.current;
       fightMoveDirection.current = 0;
@@ -16648,7 +16625,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square gold" }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0634\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0645\u0634\u0650 \u0641\u064A \u0627\u0644\u0634\u0627\u0631\u0639\u060C \u0627\u062F\u062E\u0644 \u0627\u0644\u0645\u0628\u0627\u0646\u064A \u0645\u0646 \u0623\u0628\u0648\u0627\u0628\u0647\u0627\u060C \u0648\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0645\u0648\u0627\u0637\u0646 \u0648\u0627\u0636\u063A\u0637 \u062A\u062D\u062F\u064A \u0644\u0628\u062F\u0621 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629." }),
+            FIGHTS_ENABLED ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0645\u0634\u0650 \u0641\u064A \u0627\u0644\u0634\u0627\u0631\u0639\u060C \u0627\u062F\u062E\u0644 \u0627\u0644\u0645\u0628\u0627\u0646\u064A \u0645\u0646 \u0623\u0628\u0648\u0627\u0628\u0647\u0627\u060C \u0648\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0645\u0648\u0627\u0637\u0646 \u0648\u0627\u0636\u063A\u0637 \u062A\u062D\u062F\u064A \u0644\u0628\u062F\u0621 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0645\u0634\u0650 \u0641\u064A \u0627\u0644\u0634\u0627\u0631\u0639 \u0648\u0627\u062F\u062E\u0644 \u0627\u0644\u0645\u0628\u0627\u0646\u064A \u0645\u0646 \u0623\u0628\u0648\u0627\u0628\u0647\u0627\u060C \u0648\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0648\u0627\u0644\u0628\u064A\u0648\u062A." }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(quickPlayFight), children: [
               "\u0627\u062F\u062E\u0644 \u0627\u0644\u0634\u0627\u0631\u0639 ",
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2197" })
@@ -18152,7 +18129,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     root.style.setProperty("--cbi-page-h", `${BASE_H}px`);
     root.style.setProperty("--cbi-h", `${BASE_H}px`);
     root.style.setProperty("--cbi-offset-x", "0px");
-    const raw = portrait ? Math.min(vh / DESIGN_W, vw / BASE_H) : Math.min(vw / DESIGN_W, vh / BASE_H);
+    const raw = portrait ? Math.max(vh / DESIGN_W, vw / BASE_H) : Math.max(vw / DESIGN_W, vh / BASE_H);
     root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(raw * 1e3) / 1e3)));
     root.classList.toggle("cbi-turn", portrait);
   }
