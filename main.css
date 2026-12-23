@@ -27632,8 +27632,8 @@ body,
   position: absolute;
   left: 50%;
   top: 45.6%;
-  width: 121.3%;
-  height: 62.5%;
+  width: 103.5%;
+  height: 53.3%;
   transform: translateX(-50%);
   pointer-events: none;
   background-repeat: no-repeat;
@@ -27737,6 +27737,12 @@ body,
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-heading {
   display: none;
+}
+.cbi-pose-head {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(0 0 53.3% 0);
 }
 
 /* src/facades.css */
