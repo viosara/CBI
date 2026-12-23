@@ -27667,7 +27667,7 @@ body,
 :root[data-cbi-box=tall] .cbi-fight-viewport {
   align-self: end;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   height: auto;
   border-top-color: #2475d5;
 }
@@ -27707,6 +27707,19 @@ body,
 }
 :root[data-cbi-box=tall] .cbi-fight-hint {
   grid-area: hint;
+}
+:root[data-cbi-box=tall] .cbi-fight-screen {
+  position: relative;
+}
+:root[data-cbi-box=tall] .cbi-fight-topline {
+  position: static;
+}
+:root[data-cbi-box=tall] .cbi-fight-noknife {
+  position: absolute;
+  top: auto;
+  bottom: 200px;
+  left: 0;
+  right: 0;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-backdrop {
   grid-area: strip;
