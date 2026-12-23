@@ -16745,10 +16745,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }, owner.id)),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-housing-backdrop", "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-street-shops", children: [
-            STREET_FACADES.map((shop, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: `cbi-street-facade cbi-fa-${shop.art}`, style: { left: `${index * STREET_FACADE_STEP}px` }, onClick: action(() => shop.project ? openProject(shop.project) : openCityPlace(shop.place)), "aria-label": shop.name, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-tag", children: shop.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: FACADE_ART[shop.art] } })
-            ] }, shop.id)),
+            STREET_FACADES.map((shop, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: `cbi-street-facade cbi-fa-${shop.art}`, style: { left: `${index * STREET_FACADE_STEP}px` }, onClick: action(() => shop.project ? openProject(shop.project) : openCityPlace(shop.place)), "aria-label": shop.name, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: FACADE_ART[shop.art] } }) }, shop.id)),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-mario", style: { left: `${STREET_FACADES.length * STREET_FACADE_STEP}px`, top: "64%" }, onClick: action(() => openCityPlace("mario")), "aria-label": "\u0645\u0627\u0631\u064A\u0648\u060C \u062E\u0645\u0633\u0629 OMS \u0644\u0643\u0644 \u0639\u0645\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0627\u0631\u064A\u0648 \xB7 \u0665 OMS" }) }),
             streetChallengers.map((citizen, index) => {
               const stops = [{ left: 26, top: 78 }, { left: 54, top: 78 }, { left: 77, top: 78 }];
