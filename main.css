@@ -27824,7 +27824,8 @@ body,
 :root[data-cbi-pulse=a] .cbi-factory-room-player .cbi-sprite-person,
 :root[data-cbi-pulse=a] .cbi-palace-hall-player .cbi-sprite-person,
 :root[data-cbi-pulse=a] .cbi-shawarma-player .cbi-sprite-person,
-:root[data-cbi-pulse=a] .cbi-city-walker .cbi-sprite-person {
+:root[data-cbi-pulse=a] .cbi-city-walker .cbi-sprite-person,
+:root[data-cbi-pulse=a] .cbi-city-walker .cbi-walker-art {
   animation: cbi-action-a .34s ease-out;
 }
 :root[data-cbi-pulse=b] .cbi-house-room-walker .cbi-sprite-person,
@@ -27832,8 +27833,124 @@ body,
 :root[data-cbi-pulse=b] .cbi-factory-room-player .cbi-sprite-person,
 :root[data-cbi-pulse=b] .cbi-palace-hall-player .cbi-sprite-person,
 :root[data-cbi-pulse=b] .cbi-shawarma-player .cbi-sprite-person,
-:root[data-cbi-pulse=b] .cbi-city-walker .cbi-sprite-person {
+:root[data-cbi-pulse=b] .cbi-city-walker .cbi-sprite-person,
+:root[data-cbi-pulse=b] .cbi-city-walker .cbi-walker-art {
   animation: cbi-action-b .34s ease-out;
+}
+.cbi-chat-room {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 40;
+  width: 258px;
+  max-width: 46%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  background: rgb(22 26 24 / .82);
+  border: 2px solid #6f8a72;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / .35), 0 4px 10px rgb(0 0 0 / .3);
+  font-family:
+    "Courier New",
+    ui-monospace,
+    monospace;
+  color: #eef3ec;
+}
+.cbi-chat-room header {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  border-bottom: 1px solid rgb(160 190 160 / .35);
+  padding-bottom: 3px;
+}
+.cbi-chat-room header strong {
+  font-size: 12px;
+  color: #cfe6c8;
+}
+.cbi-chat-room header small {
+  font-size: 9px;
+  color: #9db29b;
+  font-family: inherit;
+}
+.cbi-chat-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  max-height: 132px;
+  min-height: 54px;
+  padding-right: 2px;
+}
+.cbi-chat-empty {
+  margin: 0;
+  font-size: 10px;
+  color: #9db29b;
+}
+.cbi-chat-line {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.35;
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+}
+.cbi-chat-line b {
+  color: #f0c987;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.cbi-chat-line span {
+  color: #eef3ec;
+  word-break: break-word;
+}
+.cbi-chat-line.role-ruler b {
+  color: #ffd479;
+}
+.cbi-chat-room form {
+  display: flex;
+  gap: 4px;
+}
+.cbi-chat-room input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 11px;
+  padding: 4px 6px;
+  background: rgb(12 15 13 / .9);
+  color: #eef3ec;
+  border: 1px solid #6f8a72;
+  border-radius: 2px;
+}
+.cbi-chat-room button {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 11px;
+  padding: 4px 8px;
+  cursor: pointer;
+  background: #6f8a72;
+  color: #10140f;
+  border: 1px solid #9dbaa0;
+  border-radius: 2px;
+}
+.cbi-chat-room button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+.cbi-chat-note {
+  margin: 0;
+  font-size: 9px;
+  color: #f2b6a0;
+}
+@media (max-width: 640px) {
+  .cbi-chat-room {
+    width: 210px;
+    max-width: 62%;
+  }
+  .cbi-chat-lines {
+    max-height: 104px;
+  }
 }
 
 /* src/facades.css */
