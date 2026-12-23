@@ -18091,7 +18091,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         root.style.setProperty("--cbi-w", `${stageW}px`);
         root.style.setProperty("--cbi-page-h", `${stageH}px`);
         root.style.setProperty("--cbi-offset-x", "0px");
-        const fitScale = Math.max(vw / stageW, vh / stageH);
+        const fitScale = Math.min(vw / stageW, vh / stageH);
         root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(fitScale * 1e3) / 1e3)));
         return;
       }
