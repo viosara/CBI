@@ -27520,7 +27520,6 @@ body,
   grid-template-columns: 1fr;
 }
 .cbi-page-fight {
-  min-height: 100dvh;
   background: #07101e !important;
 }
 .cbi-page-fight .cbi-fight-screen {
