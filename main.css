@@ -27669,7 +27669,7 @@ body,
   width: 100%;
   aspect-ratio: 16 / 9;
   height: auto;
-  border-top-color: transparent;
+  border-top-color: #2475d5;
 }
 :root[data-cbi-box=tall] .cbi-fight-screen {
   background-color: #2475d5;
