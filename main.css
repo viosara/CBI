@@ -27068,6 +27068,13 @@ body,
 html.cbi-turn .cbi-page {
   transform: translate(-50%, -50%) scale(var(--cbi-scale)) rotate(90deg) !important;
 }
+.file-card:has(.cbi-page) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
 .cbi-page-home {
   padding: 8px 12px 10px !important;
 }
