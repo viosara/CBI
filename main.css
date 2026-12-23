@@ -25124,6 +25124,16 @@ body {
   transform: translateX(-50%) scale(4.5);
   transform-origin: bottom center;
 }
+.cbi-fight-avatar > .cbi-sprite-person.cbi-fight-mini-person {
+  width: auto !important;
+  height: 56px !important;
+  transform: translateX(-50%) scale(2.25) !important;
+}
+.cbi-fight-shopkeeper-avatar.cbi-sprite-person {
+  width: auto !important;
+  height: 56px !important;
+  transform: translateX(-50%) scale(0.5) !important;
+}
 @media (max-width: 0px) {
   .cbi-store-player {
     width: 82px;
@@ -25147,6 +25157,9 @@ body {
   }
   .cbi-fight-avatar > .cbi-fight-mini-person {
     transform: translateX(-50%) scale(3.8);
+  }
+  .cbi-fight-avatar > .cbi-sprite-person.cbi-fight-mini-person {
+    transform: translateX(-50%) scale(1.9) !important;
   }
 }
 .cbi-mini-person .mp-head {
