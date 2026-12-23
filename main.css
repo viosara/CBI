@@ -5861,13 +5861,18 @@ button.file-compare-head {
   color: #455c5b;
   font-size: 18px;
 }
+.cbi-house-interior-header > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
 .cbi-house-interior-header span {
   font-size: 9px;
   display: block;
-  max-width: min(100%, 560px);
+  max-width: 100%;
   line-height: 1.45;
   white-space: normal;
   overflow-wrap: anywhere;
+  text-align: right;
 }
 .cbi-house-interior-header button {
   min-height: 36px;
