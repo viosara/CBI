@@ -22504,22 +22504,24 @@ body:has(.cbi-page-fight) {
   z-index: 0;
   inset: 0;
   background:
-    repeating-linear-gradient(
-      90deg,
-      #5f93ad 0 96px,
-      #6fa1ba 96px 192px,
-      #568aa3 192px 288px) left bottom / 100% 62% no-repeat,
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 40px,
-      rgb(255 246 205 / .35) 40px 52px,
-      transparent 52px 96px) left bottom / 100% 58% no-repeat,
+    radial-gradient(
+      58% 100% at 18% 100%,
+      #a9c2a6 0 99%,
+      transparent 100%) left bottom / 100% 52% no-repeat,
+    radial-gradient(
+      64% 100% at 62% 100%,
+      #9cb89a 0 99%,
+      transparent 100%) left bottom / 100% 44% no-repeat,
+    radial-gradient(
+      70% 100% at 92% 100%,
+      #b2c9ad 0 99%,
+      transparent 100%) left bottom / 100% 38% no-repeat,
     linear-gradient(
       180deg,
-      #287cc5 0%,
-      #48b6df 14%,
-      #9ec9dd 24%,
-      #bcd8e4 100%);
+      #8fc6e2 0%,
+      #a5d3e8 18%,
+      #c8e2ec 34%,
+      #dbe9ee 100%);
 }
 .cbi-side-on-buildings {
   position: absolute;
@@ -22539,9 +22541,9 @@ body:has(.cbi-page-fight) {
   bottom: 18%;
   left: 0;
   height: 6%;
-  border-top: 4px solid #e8d8b8;
-  background: #7e9090;
-  box-shadow: 0 -3px 0 #46596a;
+  border-top: 4px solid #ece2cd;
+  background: #c3cecb;
+  box-shadow: 0 -3px 0 #a6b3b6;
 }
 .cbi-side-on-road {
   position: absolute;
@@ -22550,24 +22552,24 @@ body:has(.cbi-page-fight) {
   bottom: 0;
   left: 0;
   height: 18%;
-  border-top: 4px solid #263d4f;
+  border-top: 4px solid #9fb2bc;
   background:
     linear-gradient(
       180deg,
-      #56636d,
-      #3d4c59);
+      #c2cdd3,
+      #a9b8c0);
 }
 .cbi-side-on-road::after {
   position: absolute;
-  top: 58%;
+  top: 46%;
   right: 0;
   left: 0;
   height: 5px;
   background:
     repeating-linear-gradient(
       90deg,
-      #f4cb59 0 44px,
-      transparent 44px 90px);
+      #f0e4c6 0 34px,
+      transparent 34px 74px);
   content: "";
   opacity: .95;
 }
@@ -28175,6 +28177,18 @@ body,
   transform: translate(-50%, -100%);
   transform-origin: 50% 100%;
   z-index: 8;
+}
+.cbi-city-map.cbi-side-on-map {
+  background: #c6d2d3 !important;
+}
+.cbi-side-on-map .cbi-walker-art,
+.cbi-side-on-map .cbi-city-walker .cbi-sprite-person,
+.cbi-side-on-map .cbi-house-tree,
+.cbi-side-on-map .cbi-house-bush {
+  filter: drop-shadow(0 4px 3px rgb(74 92 88 / .28));
+}
+.cbi-stories-city .cbi-city-map.cbi-side-on-map {
+  background: #c6d2d3 !important;
 }
 
 /* src/facades.css */
