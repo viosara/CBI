@@ -13665,7 +13665,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ];
   var HOUSE_SHAPES = ["house-shape-a", "house-shape-b", "house-shape-c"];
   var HOUSE_ROOFS = ["#c9797d", "#8cb8c8", "#d7a96c", "#85a793"];
-  var STREET_FACADE_STEP = 250;
+  var STREET_FACADE_STEP = 330;
   var STREET_FACADES = [
     { id: "palace", name: "\u0642\u0635\u0631 \u0627\u0644\u062D\u0643\u0627\u0645", art: "palace", place: "palace" },
     { id: "police", name: "\u0642\u0633\u0645 \u0627\u0644\u0634\u0631\u0637\u0629", art: "police", place: "police" },
@@ -13676,7 +13676,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "petshop", name: "\u0628\u064A\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A", art: "petshop", place: "petShop" },
     { id: "mall", name: "\u0627\u0644\u0645\u0648\u0644", art: "mall", project: "mall" }
   ];
-  var STREET_HOUSE_STEP = 190;
+  var STREET_HOUSE_STEP = 240;
   var STREET_HOUSE_START = 130;
   var CITY_HOME_SPOTS = [
     { left: 5, top: 64 },
@@ -16774,10 +16774,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               stray.variant === "dog" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "dog", className: "cbi-street-animal" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AnimalArt, { species: "cat", className: `cbi-street-animal ${stray.variant === "kitten" ? "is-small" : ""}` })
             ] }, stray.id)) }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-park-label", children: "\u062D\u062F\u064A\u0642\u0629 \u0627\u0644\u062D\u064A" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-ruler-cars", "aria-label": "\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u062D\u0643\u0627\u0645 \u0641\u064A \u0645\u0631\u0622\u0628 \u0627\u0644\u0642\u0635\u0631", children: RULER_CARS.map((car) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-map-ruler-car", title: car.name, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: "car", color: car.color }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: car.ownerName })
-            ] }, car.ownerId)) })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-ruler-cars", "aria-label": "\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u062D\u0643\u0627\u0645 \u0641\u064A \u0645\u0631\u0622\u0628 \u0627\u0644\u0642\u0635\u0631" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-walker mode-${rideMode} facing-${cityWalkerDirection}${cityEntryAnimation ? " is-entering-home" : ""}`, style: { left: `${cityWalkerPosition.x}%`, top: `${cityWalkerPosition.y}%` }, "aria-hidden": "true", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag cbi-walker-name", children: account.name }),
