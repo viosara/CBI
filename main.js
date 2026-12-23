@@ -13551,9 +13551,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return asset[view] ?? NEUTRAL_HAIR;
   }
 
-  // src/sprites/sheet.webp
-  var sheet_default = "3ESYDYMC.webp";
-
   // src/sprites/sheet-big-0.webp
   var sheet_big_0_default = "PJMWECFL.webp";
 
@@ -13588,7 +13585,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   var SPRITE_COLS = 4;
   var SPRITE_ROWS = 14;
-  var POSE_ART = { stand: sheet_default };
+  var POSE_ART = { stand: sheet_small_default };
   function hasPoseArt(pose) {
     return !!POSE_ART[pose];
   }
@@ -14031,7 +14028,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function SpritePerson({ profile, facing = "down", walking = false, view, pose = "stand", className = "" }) {
     const resolved = view || spriteViewFor(facing);
     const cell = spriteCell(profile.hairStyle, resolved);
-    const big = /walker/.test(className);
+    const big = /walker|fight|big/.test(className);
     const bc2 = big ? bigCell(profile.hairStyle, resolved) : null;
     const style = {
       backgroundImage: `url(${bc2 ? bc2.url : SPRITE_SHEET_SMALL})`,
