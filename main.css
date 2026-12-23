@@ -28170,6 +28170,12 @@ body,
   grid-template-columns: repeat(3, 30px);
   grid-template-rows: repeat(3, 28px);
 }
+.cbi-factory-room-player {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+  z-index: 8;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
