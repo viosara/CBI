@@ -27670,7 +27670,7 @@ body,
   min-height: 0;
 }
 :root[data-cbi-box=tall] .cbi-fight-screen {
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto !important;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto max-content !important;
 }
 :root[data-cbi-box=tall] .cbi-fight-shop-backdrop {
   position: static;
