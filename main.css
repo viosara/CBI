@@ -27278,7 +27278,6 @@ html.cbi-turn .cbi-page {
   display: inline-block;
   height: 56px;
   aspect-ratio: 277 / 544;
-  background-image: var(--cbi-sheet, var(--cbi-sheet-half));
   filter: drop-shadow(0 2px 2px rgb(24 30 26 / .28));
 }
 .cbi-city-walker.facing-left .cbi-sprite-person {
@@ -27394,19 +27393,6 @@ html.cbi-turn .cbi-page {
   }
   .cbi-stories-city .cbi-map-home-resident .cbi-sprite-person {
     height: 130px !important;
-  }
-}
-.cbi-town-resident-avatar,
-.cbi-map-home-resident .cbi-sprite-person,
-.cbi-map-challenger-avatar,
-.cbi-store-avatar-mini,
-.cbi-store-staff-avatar,
-.cbi-town-resident-avatar.cbi-sprite-person {
-  --cbi-sheet: var(--cbi-sheet-small) !important;
-}
-@media (max-width: 640px) {
-  .cbi-city-walker .cbi-sprite-person {
-    --cbi-sheet: var(--cbi-sheet-native) !important;
   }
 }
 .cbi-store-avatar-mini.cbi-sprite-person,
