@@ -13050,6 +13050,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/photos/cbi-fight-mid.svg
   var cbi_fight_mid_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDM2MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPCEtLSBoYW5kLWRyYXduIHBpeGVsIHN0b3JlZnJvbnQgc3RyaXAgZm9yIHRoZSBDQkkgZmlnaHRpbmcgYXJlbmEgLS0+CjxnIHN0cm9rZT0iIzE5MzI0ZiIgc3Ryb2tlLXdpZHRoPSI3Ij4KICA8cGF0aCBkPSJNMCAxMzBoMjg1djIzMEgweiIgZmlsbD0iI2U3N2E1NCIvPjxwYXRoIGQ9Ik0wIDEzMGwzOC02NGgyMTJsMzUgNjR6IiBmaWxsPSIjZjFiZDY3Ii8+PHBhdGggZD0iTTM4IDY2aDIxMnYyM0gzOHoiIGZpbGw9IiNlZjYyNTIiLz4KICA8cGF0aCBkPSJNMzEwIDkyaDI5MHYyNjhIMzEweiIgZmlsbD0iIzUzYjdhNSIvPjxwYXRoIGQ9Ik0zMTAgOTJsNDItNTdoMjA1bDQzIDU3eiIgZmlsbD0iIzZiZDBiYyIvPjxwYXRoIGQ9Ik0zNTQgMzVoMjA1djIySDM1NHoiIGZpbGw9IiNmM2M4NTQiLz4KICA8cGF0aCBkPSJNNjI0IDE0NWgzMDB2MjE1SDYyNHoiIGZpbGw9IiM3ODY3YzgiLz48cGF0aCBkPSJNNjI0IDE0NWw0MC03OGgyMjBsNDAgNzh6IiBmaWxsPSIjYTM4ZGU4Ii8+PHBhdGggZD0iTTY2NCA2N2gyMjB2MjRINjY0eiIgZmlsbD0iI2YzNWU2OSIvPgogIDxwYXRoIGQ9Ik05NDggMTA0aDI5MnYyNTZIOTQ4eiIgZmlsbD0iI2UwYTY0ZCIvPjxwYXRoIGQ9Ik05NDggMTA0bDQ2LTY3aDIwNWw0MSA2N3oiIGZpbGw9IiNmNGNmNjciLz48cGF0aCBkPSJNOTk0IDM3aDIwNXYyM0g5OTR6IiBmaWxsPSIjMzZhN2M4Ii8+CiAgPHBhdGggZD0iTTEyNjQgMTI4aDMzNnYyMzJoLTMzNnoiIGZpbGw9IiM0Zjg3YzYiLz48cGF0aCBkPSJNMTI2NCAxMjhsNTEtNzJoMjMzbDUyIDcyeiIgZmlsbD0iIzZhYTlkZCIvPjxwYXRoIGQ9Ik0xMzE1IDU2aDIzM3YyNGgtMjMzeiIgZmlsbD0iI2YzN2I1OCIvPgo8L2c+CjwhLS0gcGl4ZWwgd2luZG93cyAtLT4KPGcgc3Ryb2tlPSIjMTkzMjRmIiBzdHJva2Utd2lkdGg9IjYiPgogPHJlY3QgeD0iMjYiIHk9IjE1NSIgd2lkdGg9IjU3IiBoZWlnaHQ9IjU0IiBmaWxsPSIjOWVlNGU4Ii8+PHJlY3QgeD0iMTExIiB5PSIxNTUiIHdpZHRoPSI1NyIgaGVpZ2h0PSI1NCIgZmlsbD0iIzllZTRlOCIvPjxyZWN0IHg9IjE5NiIgeT0iMTU1IiB3aWR0aD0iNTciIGhlaWdodD0iNTQiIGZpbGw9IiM5ZWU0ZTgiLz4KIDxyZWN0IHg9IjM0MCIgeT0iMTE5IiB3aWR0aD0iNjYiIGhlaWdodD0iNTgiIGZpbGw9IiNhNGU4ZGYiLz48cmVjdCB4PSI0NDMiIHk9IjExOSIgd2lkdGg9IjY2IiBoZWlnaHQ9IjU4IiBmaWxsPSIjYTRlOGRmIi8+PHJlY3QgeD0iNTMxIiB5PSIxMTkiIHdpZHRoPSI0OCIgaGVpZ2h0PSI1OCIgZmlsbD0iI2E0ZThkZiIvPgogPHJlY3QgeD0iNjUwIiB5PSIxNzEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI1NyIgZmlsbD0iIzllZTRlOCIvPjxyZWN0IHg9Ijc0NCIgeT0iMTcxIiB3aWR0aD0iNjIiIGhlaWdodD0iNTciIGZpbGw9IiM5ZWU0ZTgiLz48cmVjdCB4PSI4MzgiIHk9IjE3MSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjU3IiBmaWxsPSIjOWVlNGU4Ii8+CiA8cmVjdCB4PSI5NzgiIHk9IjEzMiIgd2lkdGg9IjY1IiBoZWlnaHQ9IjU1IiBmaWxsPSIjYThlNGU3Ii8+PHJlY3QgeD0iMTA4MCIgeT0iMTMyIiB3aWR0aD0iNjUiIGhlaWdodD0iNTUiIGZpbGw9IiNhOGU0ZTciLz48cmVjdCB4PSIxMTgwIiB5PSIxMzIiIHdpZHRoPSIzOCIgaGVpZ2h0PSI1NSIgZmlsbD0iI2E4ZTRlNyIvPgogPHJlY3QgeD0iMTI5NiIgeT0iMTU3IiB3aWR0aD0iNjciIGhlaWdodD0iNTYiIGZpbGw9IiNhOGU0ZTciLz48cmVjdCB4PSIxMzk5IiB5PSIxNTciIHdpZHRoPSI2NyIgaGVpZ2h0PSI1NiIgZmlsbD0iI2E4ZTRlNyIvPjxyZWN0IHg9IjE1MDIiIHk9IjE1NyIgd2lkdGg9IjY3IiBoZWlnaHQ9IjU2IiBmaWxsPSIjYThlNGU3Ii8+CjwvZz4KPCEtLSBzaG9wIGRvb3JzIGFuZCBsaXQgd2luZG93cyAtLT4KPGcgc3Ryb2tlPSIjMTkzMjRmIiBzdHJva2Utd2lkdGg9IjciPgogPHJlY3QgeD0iOTMiIHk9IjIzOSIgd2lkdGg9IjkyIiBoZWlnaHQ9IjEyMSIgZmlsbD0iIzM1NWE3YiIvPjxyZWN0IHg9IjEwNSIgeT0iMjUxIiB3aWR0aD0iNjgiIGhlaWdodD0iOTYiIGZpbGw9IiNmNGM4NWYiLz4KIDxyZWN0IHg9IjM3MCIgeT0iMjE0IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjE0NiIgZmlsbD0iIzJmNjA3OCIvPjxyZWN0IHg9IjM4MyIgeT0iMjI2IiB3aWR0aD0iNzgiIGhlaWdodD0iMTIwIiBmaWxsPSIjZjJkMDZkIi8+CiA8cmVjdCB4PSI3MjciIHk9IjI1NyIgd2lkdGg9IjkzIiBoZWlnaHQ9IjEwMyIgZmlsbD0iIzQyM2Y3MCIvPjxyZWN0IHg9IjczOSIgeT0iMjY5IiB3aWR0aD0iNjkiIGhlaWdodD0iNzciIGZpbGw9IiNmM2JiNTgiLz4KIDxyZWN0IHg9IjEwMjEiIHk9IjIyNiIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxMzQiIGZpbGw9IiM4NzUxMzAiLz48cmVjdCB4PSIxMDM1IiB5PSIyNDAiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMDYiIGZpbGw9IiNmMGM1NjEiLz4KIDxyZWN0IHg9IjEzNzciIHk9IjI0NCIgd2lkdGg9IjExMCIgaGVpZ2h0PSIxMTYiIGZpbGw9IiMyNjRiNzAiLz48cmVjdCB4PSIxMzkxIiB5PSIyNTciIHdpZHRoPSI4MiIgaGVpZ2h0PSI4OSIgZmlsbD0iI2Y0ZDE3MCIvPgo8L2c+CjwhLS0gc3RyaXBlZCBhd25pbmdzIGFuZCBDQkkgc2lnbnMgLS0+CjxnIHN0cm9rZT0iIzE5MzI0ZiIgc3Ryb2tlLXdpZHRoPSI1Ij4KIDxyZWN0IHg9IjE5IiB5PSIyMTMiIHdpZHRoPSIyNDkiIGhlaWdodD0iMjEiIGZpbGw9IiNmNWYxZDIiLz48cGF0aCBkPSJNMTkgMjEzaDM2djIxSDE5bTcyLTIxaDM2djIxSDkxbTcyLTIxaDM2djIxaC0zNm03Mi0yMWgzM3YyMWgtMzMiIGZpbGw9IiNlOTRkNTgiLz4KIDxyZWN0IHg9IjMyMyIgeT0iMTg0IiB3aWR0aD0iMjUzIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjVmMWQyIi8+PHBhdGggZD0iTTMyMyAxODRoMzl2MjJoLTM5bTc4LTIyaDM5djIyaC0zOW03OC0yMmgzOXYyMmgtMzltNzgtMjJoMzh2MjJoLTM4IiBmaWxsPSIjM2E5ZmMwIi8+CiA8cmVjdCB4PSI2MzgiIHk9IjIzMiIgd2lkdGg9IjI3MCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2Y1ZjFkMiIvPjxwYXRoIGQ9Ik02MzggMjMyaDM4djIwaC0zOG03Ni0yMGgzOHYyMGgtMzhtNzYtMjBoMzh2MjBoLTM4bTc2LTIwaDM4djIwaC0zOG03Ni0yMGgzOHYyMGgtMzgiIGZpbGw9IiNmMDU2NjMiLz4KIDxyZWN0IHg9Ijk2OCIgeT0iMTkyIiB3aWR0aD0iMjUxIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZjVmMWQyIi8+PHBhdGggZD0iTTk2OCAxOTJoNDJ2MjBoLTQybTg0LTIwaDQydjIwaC00Mm04NC0yMGg0MnYyMGgtNDJtODQtMjBoNDF2MjBoLTQxIiBmaWxsPSIjNTBiOGE0Ii8+CiA8cmVjdCB4PSIxMjgyIiB5PSIyMjAiIHdpZHRoPSIyODgiIGhlaWdodD0iMjEiIGZpbGw9IiNmNWYxZDIiLz48cGF0aCBkPSJNMTI4MiAyMjBoNDF2MjFoLTQxbTgyLTIxaDQxdjIxaC00MW04Mi0yMWg0MXYyMWgtNDFtODItMjFoNDF2MjFoLTQxIiBmaWxsPSIjZWRiNjQwIi8+CjwvZz4KPGcgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZjdkYiIgc3Ryb2tlPSIjMTkzMjRmIiBzdHJva2Utd2lkdGg9IjIiIHBhaW50LW9yZGVyPSJzdHJva2UiPgogPHRleHQgeD0iMTQ0IiB5PSIyODUiPtmF2YLZh9mJIENCSTwvdGV4dD48dGV4dCB4PSI0NDQiIHk9IjI1NiI+2LPZiNmCIENCSTwvdGV4dD48dGV4dCB4PSI3NzMiIHk9IjMwMyI+2YXZhNin2KjYszwvdGV4dD48dGV4dCB4PSIxMDkwIiB5PSIyNjkiPtmF2K7YqNiyPC90ZXh0Pjx0ZXh0IHg9IjE0MzQiIHk9IjI4NyI+2KPZhNi52KfYqDwvdGV4dD4KPC9nPgo8IS0tIHNpZ24gYnJhY2tldHMgYW5kIGZhY2FkZSBzaGFkb3dzIC0tPgo8cGF0aCBkPSJNMCAzNTFoMTYwMHY5SDB6IiBmaWxsPSIjMTUyODQ0Ii8+PHBhdGggZD0iTTI5NSAxMzB2MjMwTTYxMCA5MnYyNjhNOTM0IDE0NXYyMTVNMTI1MCAxMDR2MjU2IiBzdHJva2U9IiNmNGQxNzgiIHN0cm9rZS13aWR0aD0iOCIgb3BhY2l0eT0iLjc1Ii8+Cjwvc3ZnPgo=";
 
+  // src/facades.ts
+  var FACADE_ART = {
+    palace: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="palace">     <div class="wing l"></div><div class="wing r"></div>     <div class="tower l"></div><div class="tower r"></div>     <div class="dome l"></div><div class="dome r"></div>     <div class="flag l"></div><div class="flag r"></div>     <div class="front"></div>     <div class="plinth"></div>     <div class="centre"></div>     <div class="win f1"><i></i></div><div class="win f2"><i></i></div>     <div class="win f3"><i></i></div><div class="win f4"><i></i></div>     <div class="win t1"><i></i></div><div class="win t2"><i></i></div>     <div class="sign"><b>\u0627\u0644\u0642\u0635\u0631</b><small>\u0642\u0635\u0631 \u0627\u0644\u062D\u0643\u0627\u0645</small></div>     <div class="gate"></div>     <div class="step s1"></div><div class="step s2"></div>   </div> </div>',
+    police: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="hall">     <div class="body"></div>     <div class="band"></div>     <div class="rail"></div>     <div class="roof"></div>     <div class="lamp"></div>     <div class="plinth"></div>     <div class="win u1"></div><div class="win u2"></div><div class="win u3"></div><div class="win u4"></div>     <div class="win g1"></div><div class="win g2"></div>     <div class="sign"><b>\u0627\u0644\u0642\u0633\u0645</b><small>\u0634\u0631\u0637\u0629 CBI</small></div>     <div class="door"></div>     <div class="canopy"></div>     <div class="step s1"></div><div class="step s2"></div>   </div> </div>',
+    market: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="shop">     <div class="body"></div>     <div class="plinth"></div>     <div class="rail"></div>     <div class="parapet"></div>     <div class="ac"></div>     <div class="sign"><b>\u0627\u0644\u0633\u0648\u0628\u0631 \u0645\u0627\u0631\u0643\u062A</b><small>CBI MARKET</small></div>     <div class="awn"></div>     <div class="glass l"><div class="goods g1"></div><div class="goods g2"></div><div class="goods g3"></div>       <div class="shelf a"></div><div class="shelf b"></div><div class="shelf c"></div></div>     <div class="glass r"><div class="goods g1"></div><div class="goods g2"></div><div class="goods g3"></div>       <div class="shelf a"></div><div class="shelf b"></div><div class="shelf c"></div></div>     <div class="doorway"><div class="pane pl"></div><div class="pane pr"></div></div>     <div class="step s1"></div><div class="step s2"></div>     <div class="crate c1"></div><div class="crate c2"></div>     <div class="crate c3"></div><div class="crate c4"></div>   </div> </div>',
+    factory: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="plant">     <div class="hall"></div>     <div class="plinth"></div>     <div class="saw"><i></i><i></i><i></i><i></i><i></i><i></i></div>     <div class="band"></div>     <div class="chimney"></div>     <div class="pipe"></div>     <div class="silo"></div>     <div class="sign"><b>\u0627\u0644\u0645\u0635\u0646\u0639</b><small>\u0625\u0646\u062F\u0648\u0645\u064A \xB7 \u0628\u064A\u0628\u0633\u064A</small></div>     <div class="shutter"></div>     <div class="step s1"></div><div class="step s2"></div>     <div class="win w1"></div><div class="win w2"></div>     <div class="win w3"></div><div class="win w4"></div>     <div class="box b1"></div><div class="box b2"></div><div class="box b3"></div>   </div> </div>',
+    shawarma: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="shop">     <div class="body"></div>     <div class="plinth"></div>     <div class="parapet"></div>     <div class="sign"><b>\u0634\u0627\u0648\u0631\u0645\u0627 \u0627\u0644\u0628\u0644\u062F</b><small>CBI SHAWARMA</small></div>     <div class="awn"></div>     <div class="door"></div>     <div class="step"></div>     <div class="counter"><div class="spit"></div><div class="case"></div><div class="lip"></div></div>     <div class="stool s1"></div><div class="stool s2"></div>   </div> </div>',
+    jail: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="block">     <div class="wall"></div>     <div class="pier p1"></div><div class="pier p2"></div>     <div class="cap"></div>     <div class="cell c1"></div><div class="cell c2"></div><div class="cell c3"></div><div class="cell c4"></div>     <div class="sign"><b>\u0627\u0644\u0633\u062C\u0646</b><small>CBI PRISON</small></div>     <div class="arch"></div>     <div class="gate"></div>     <div class="step s1"></div><div class="step s2"></div>   </div> </div>',
+    petshop: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="shop">     <div class="body"></div>     <div class="plinth"></div>     <div class="rail"></div>     <div class="parapet"></div>     <div class="sign"><b>\u0628\u062A\u0627\u0639 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A</b><small>PET SHOP</small></div>     <div class="awn"></div>     <div class="win">       <div class="shelf a"></div><div class="shelf b"></div>       <div class="cage k1"></div><div class="cage k2"></div><div class="cage k3"></div>       <div class="cat"><div class="tail"></div><div class="body"></div><div class="head"></div></div>       <div class="dog"><div class="body"></div><div class="legs"></div><div class="head"></div></div>     </div>     <div class="door"></div>     <div class="step"></div>   </div> </div>',
+    mall: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="mall">     <div class="body"></div>     <div class="plinth"></div>     <div class="cap"></div>     <div class="atrium"></div>     <div class="sign"><b>\u0627\u0644\u0645\u0648\u0644</b><small>CBI MALL</small></div>     <div class="upper"></div>     <div class="shopwin w1"></div><div class="shopwin w2"></div>     <div class="entrance"></div>     <div class="step s1"></div><div class="step s2"></div>     <div class="planter p1"></div><div class="planter p2"></div>   </div> </div>',
+    houses: '<div class="frame">   <div class="sky"></div>   <div class="curb"></div>   <div class="ground"></div>   <div class="sign"><b>\u0627\u0644\u0628\u064A\u0648\u062A</b><small>CBI HOMES</small></div>   <div class="lot">     <div class="yard"></div>     <div class="path"></div>     <div class="tree"><i></i></div>     <div class="bush"></div>     <div class="house">       <div class="roof"></div>       <div class="wall"><i class="win l"></i><i class="win r"></i><i class="door"></i></div>     </div>   </div> </div>'
+  };
+
   // src/cbi-fight-scene.ts
   var CBI_FIGHT_SCENE = {
     id: "cbi-market-street",
@@ -13652,6 +13665,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ];
   var HOUSE_SHAPES = ["house-shape-a", "house-shape-b", "house-shape-c"];
   var HOUSE_ROOFS = ["#c9797d", "#8cb8c8", "#d7a96c", "#85a793"];
+  var STREET_FACADE_STEP = 250;
+  var STREET_FACADES = [
+    { id: "palace", name: "\u0642\u0635\u0631 \u0627\u0644\u062D\u0643\u0627\u0645", art: "palace", place: "palace" },
+    { id: "police", name: "\u0642\u0633\u0645 \u0627\u0644\u0634\u0631\u0637\u0629", art: "police", place: "police" },
+    { id: "market", name: "\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A", art: "market", place: "supermarket" },
+    { id: "factory", name: "\u0645\u0635\u0627\u0646\u0639 \u0625\u0646\u062F\u0648\u0645\u064A \u0648\u0628\u064A\u0628\u0633\u064A", art: "factory", place: "factory" },
+    { id: "shawarma", name: "\u0645\u0637\u0639\u0645 \u0627\u0644\u0634\u0627\u0648\u0631\u0645\u0627", art: "shawarma", place: "restaurant" },
+    { id: "jail", name: "\u0627\u0644\u0633\u062C\u0646", art: "jail", place: "jail" },
+    { id: "petshop", name: "\u0628\u064A\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A", art: "petshop", place: "petShop" },
+    { id: "mall", name: "\u0627\u0644\u0645\u0648\u0644", art: "mall", project: "mall" }
+  ];
   var STREET_HOUSE_STEP = 190;
   var STREET_HOUSE_START = 130;
   var CITY_HOME_SPOTS = [
@@ -16667,9 +16691,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0634\u0648\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI" }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: cityStreetView === "main" ? "\u0627\u0644\u0634\u0627\u0631\u0639 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u060C \u0627\u0633\u062A\u062E\u062F\u0645 \u0633\u0647\u0645 \u0627\u0644\u062D\u0627\u0631\u0629 \u0639\u0646\u062F \u0627\u0644\u062A\u0642\u0627\u0637\u0639" : cityStreetView === "left" ? "\u0627\u0644\u062D\u0627\u0631\u0629 \u0627\u0644\u064A\u0633\u0631\u0649\u060C \u0627\u0645\u0634\u0650 \u062D\u062A\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0634\u0627\u0631\u0639 \u0622\u062E\u0631" : "\u0627\u0644\u062D\u0627\u0631\u0629 \u0627\u0644\u064A\u0645\u0646\u0649\u060C \u0627\u0645\u0634\u0650 \u062D\u062A\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0634\u0627\u0631\u0639 \u0622\u062E\u0631" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-map cbi-town-map cbi-dollhouse-map cbi-isometric-map cbi-side-on-map", ref: cityMapRef, role: "region", "aria-label": `\u0634\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI ${cityStreetView === "main" ? "\u0627\u0644\u0631\u0626\u064A\u0633\u064A" : cityStreetView === "left" ? "\u0627\u0644\u0641\u0631\u0639\u064A \u0627\u0644\u0623\u064A\u0633\u0631" : "\u0627\u0644\u0641\u0631\u0639\u064A \u0627\u0644\u0623\u064A\u0645\u0646"}\u060C \u0627\u0645\u0634\u064A \u0625\u0644\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u062D\u0627\u0631\u0629`, onWheel: onCityWheel, onPointerDown: onCityPointerDown, onPointerMove: onCityPointerMove, onPointerUp: onCityPointerUp, onPointerCancel: onCityPointerUp, onClickCapture: onCityClickCapture, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-map-world cbi-side-on-world", ref: cityWorldRef, style: { transform: `translate3d(${cityView.panX}px, ${cityView.panY}px, 0) scale(${cityView.scale})`, "--cbi-street-len": `${STREET_HOUSE_START + Math.max(1, streetResidents.length) * STREET_HOUSE_STEP + 200}px`, "--cbi-housing-w": `${streetResidents.length === 0 ? 0 : STREET_HOUSE_START + streetResidents.length * STREET_HOUSE_STEP}px` }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-map cbi-town-map cbi-dollhouse-map cbi-isometric-map cbi-side-on-map", ref: cityMapRef, role: "region", "aria-label": `\u0634\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI ${cityStreetView === "main" ? "\u0627\u0644\u0631\u0626\u064A\u0633\u064A" : cityStreetView === "left" ? "\u0627\u0644\u0641\u0631\u0639\u064A \u0627\u0644\u0623\u064A\u0633\u0631" : "\u0627\u0644\u0641\u0631\u0639\u064A \u0627\u0644\u0623\u064A\u0645\u0646"}\u060C \u0627\u0645\u0634\u064A \u0625\u0644\u0649 \u0627\u0644\u062A\u0642\u0627\u0637\u0639 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u062D\u0627\u0631\u0629`, onWheel: onCityWheel, onPointerDown: onCityPointerDown, onPointerMove: onCityPointerMove, onPointerUp: onCityPointerUp, onPointerCancel: onCityPointerUp, onClickCapture: onCityClickCapture, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-map-world cbi-side-on-world", ref: cityWorldRef, style: { transform: `translate3d(${cityView.panX}px, ${cityView.panY}px, 0) scale(${cityView.scale})`, "--cbi-street-len": `${STREET_HOUSE_START + Math.max(1, streetResidents.length) * STREET_HOUSE_STEP + STREET_FACADES.length * STREET_FACADE_STEP + 240}px`, "--cbi-housing-w": `${streetResidents.length === 0 ? 0 : STREET_HOUSE_START + streetResidents.length * STREET_HOUSE_STEP}px` }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-far", "aria-hidden": "true" }, cityStreetView),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-buildings", style: { backgroundImage: `url(${cbi_fight_mid_default})` }, "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-curb", "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-road", "aria-hidden": "true" }),
           (Math.abs(cityWalkerPosition.y - 55) < 9 || Math.abs(cityWalkerPosition.y - 80) < 9) && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-junction-turns route-${cityStreetView}`, "aria-label": "\u0627\u062E\u062A\u0627\u0631 \u0634\u0627\u0631\u0639\u064B\u0627 \u062C\u0627\u0646\u0628\u064A\u064B\u0627", children: [
@@ -16703,12 +16726,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }),
           streetResidents.map((owner, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", "data-house-id": owner.id, className: `cbi-street-house ${HOUSE_SHAPES[index * 2 % 3]} ${owner.id === account.id ? "is-owned" : ""} ${pets[owner.id] ? "has-pet" : ""}`, style: { left: `${STREET_HOUSE_START + index * STREET_HOUSE_STEP}px`, "--cbi-house-roof": HOUSE_ROOFS[index % 4] }, onClick: action(() => openHouse(owner.id, owner.name)), "aria-label": `\u0628\u064A\u062A ${owner.name}`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-town-sign", children: owner.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-town-house-art", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-town-house-roof", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-town-house-wall", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "window-left" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-town-house-door" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "window-right" })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-town-house-art cbi-street-house-v4", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-yard" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-path" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-tree", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-bush" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-body", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-house-roof-v4" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-house-wall-v4", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-win win-l" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-win win-r" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-house-door-v4" })
+                ] })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-home-resident", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(MiniPerson, { profile: streetCharacterProfile(cityAvatarProfile(owner.id, owner.name, profiles, pets), index), className: "cbi-town-resident-avatar" }) }),
@@ -16716,20 +16745,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }, owner.id)),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-housing-backdrop", "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-street-shops", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-palace", style: { left: "50%", top: "52%" }, onClick: action(() => openCityPlace("palace")), "aria-label": "\u0642\u0635\u0631 \u0627\u0644\u062D\u0643\u0627\u0645 \u0648\u0645\u0631\u0622\u0628 \u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0642\u0635\u0631 \u0627\u0644\u062D\u0643\u0627\u0645" }) }),
-            CITY_FACILITIES.map((place, index) => {
-              const points = [{ left: 14, top: 64 }, { left: 32, top: 64 }, { left: 50, top: 64 }, { left: 68, top: 64 }, { left: 86, top: 64 }];
-              const point = points[index];
-              return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: `cbi-map-hotspot cbi-map-facility city-${place.id}`, style: { left: `${point.left}%`, top: `${point.top}%` }, onClick: action(() => openCityPlace(place.id)), "aria-label": place.name, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: place.name }) }, place.id);
-            }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-mario", style: { left: "42%", top: "64%" }, onClick: action(() => openCityPlace("mario")), "aria-label": "\u0645\u0627\u0631\u064A\u0648\u060C \u062E\u0645\u0633\u0629 OMS \u0644\u0643\u0644 \u0639\u0645\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0627\u0631\u064A\u0648 \xB7 \u0665 OMS" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-service", style: { left: "23%", top: "64%" }, onClick: action(() => openCityPlace("petShop")), "aria-label": "\u0628\u064A\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0628\u064A\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-service", style: { left: "77%", top: "64%" }, onClick: action(() => openCityPlace("shelter")), "aria-label": "\u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A" }) }),
-            NEW_PROJECTS.map((project, index) => {
-              const points = [{ left: 20, top: 52 }, { left: 34, top: 52 }, { left: 48, top: 52 }, { left: 62, top: 52 }, { left: 76, top: 52 }, { left: 90, top: 52 }];
-              const point = points[index];
-              return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: `cbi-map-hotspot cbi-map-project project-${project.status}`, style: { left: `${point.left}%`, top: `${point.top}%` }, onClick: action(() => openProject(project.id)), "aria-label": `${project.name}\u060C ${project.note}`, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: project.name }) }, project.id);
-            }),
+            STREET_FACADES.map((shop, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: `cbi-street-facade cbi-fa-${shop.art}`, style: { left: `${index * STREET_FACADE_STEP}px` }, onClick: action(() => shop.project ? openProject(shop.project) : openCityPlace(shop.place)), "aria-label": shop.name, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-tag", children: shop.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: FACADE_ART[shop.art] } })
+            ] }, shop.id)),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-mario", style: { left: `${STREET_FACADES.length * STREET_FACADE_STEP}px`, top: "64%" }, onClick: action(() => openCityPlace("mario")), "aria-label": "\u0645\u0627\u0631\u064A\u0648\u060C \u062E\u0645\u0633\u0629 OMS \u0644\u0643\u0644 \u0639\u0645\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0627\u0631\u064A\u0648 \xB7 \u0665 OMS" }) }),
             streetChallengers.map((citizen, index) => {
               const stops = [{ left: 26, top: 78 }, { left: 54, top: 78 }, { left: 77, top: 78 }];
               const point = stops[index];
@@ -17936,21 +17956,48 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/main.tsx
   var import_jsx_runtime33 = __toESM(require_jsx_runtime());
+  var DESIGN_W = 1024;
+  var BASE_H = 576;
   function fit() {
     const root = document.documentElement;
     const page = document.querySelector(".cbi-page");
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const portrait = vh > vw;
     let stageW = 1024;
     let stageH = 576;
     let offsetX = 0;
     if (page && page.classList.contains("cbi-page-city")) {
-      root.classList.remove("cbi-turn");
-      root.style.setProperty("--cbi-scale", "1");
-      void page.offsetHeight;
-      const pr2 = page.getBoundingClientRect();
-      stageW = Math.max(320, Math.ceil(pr2.width));
-      stageH = Math.max(180, Math.ceil(pr2.height));
       offsetX = 0;
+      if (portrait) {
+        const pin = (prop, value) => page.style.setProperty(prop, value, "important");
+        pin("position", "fixed");
+        pin("left", "50%");
+        pin("top", "50%");
+        pin("right", "auto");
+        pin("bottom", "auto");
+        pin("margin", "0");
+        pin("box-sizing", "border-box");
+        pin("width", `${DESIGN_W}px`);
+        pin("height", `${BASE_H}px`);
+        pin("max-width", "none");
+        pin("min-height", "0");
+        pin("max-height", "none");
+        root.classList.remove("cbi-turn");
+        root.style.setProperty("--cbi-scale", "1");
+        void page.offsetHeight;
+      } else {
+        root.classList.remove("cbi-turn");
+        root.style.setProperty("--cbi-scale", "1");
+        void page.offsetHeight;
+        const pr2 = page.getBoundingClientRect();
+        stageW = Math.max(320, Math.ceil(pr2.width));
+        stageH = Math.max(180, Math.ceil(pr2.height));
+      }
     } else if (page) {
+      for (const prop of ["position", "left", "top", "right", "bottom", "margin", "box-sizing", "width", "height", "max-width", "min-height", "max-height"]) {
+        page.style.removeProperty(prop);
+      }
       root.classList.remove("cbi-turn");
       root.style.setProperty("--cbi-scale", "1");
       root.style.setProperty("--cbi-page-h", "576px");
@@ -17977,11 +18024,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     root.style.setProperty("--cbi-w", `${stageW}px`);
     root.style.setProperty("--cbi-page-h", `${stageH}px`);
     root.style.setProperty("--cbi-offset-x", `${offsetX}px`);
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const portrait = vh > vw;
     const cityCover = !!page && page.classList.contains("cbi-page-city");
-    const raw = portrait ? cityCover ? Math.max(vw / stageH, vh / stageW) : Math.min(vw / stageH, vh / stageW) : cityCover ? Math.max(vw / stageW, vh / stageH) : Math.min(vw / stageW, vh / stageH);
+    const raw = portrait ? Math.min(vw / stageH, vh / stageW) : cityCover ? Math.max(vw / stageW, vh / stageH) : Math.min(vw / stageW, vh / stageH);
     const scale = raw * 0.94;
     root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(scale * 1e3) / 1e3)));
     root.classList.toggle("cbi-turn", portrait);
