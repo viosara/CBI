@@ -13741,7 +13741,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ];
   var HOUSE_SHAPES = ["house-shape-a", "house-shape-b", "house-shape-c"];
   var HOUSE_ROOFS = ["#c9797d", "#8cb8c8", "#d7a96c", "#85a793"];
-  var STREET_FACADE_STEP = 330;
+  var STREET_FACADE_STEP = 470;
   var STREET_FACADES = [
     { id: "palace", name: "\u0642\u0635\u0631 \u0627\u0644\u062D\u0643\u0627\u0645", art: "palace", place: "palace" },
     { id: "police", name: "\u0642\u0633\u0645 \u0627\u0644\u0634\u0631\u0637\u0629", art: "police", place: "police" },
@@ -13752,7 +13752,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "petshop", name: "\u0628\u064A\u062A \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A", art: "petshop", place: "petShop" },
     { id: "mall", name: "\u0627\u0644\u0645\u0648\u0644", art: "mall", project: "mall" }
   ];
-  var STREET_HOUSE_STEP = 240;
+  var STREET_HOUSE_STEP = 360;
   var STREET_HOUSE_START = 130;
   var CITY_HOME_SPOTS = [
     { left: 5, top: 64 },
@@ -15356,7 +15356,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!viewport || !world) return;
       const worldX = position.x / 100 * world.offsetWidth;
       const worldY = position.y / 100 * world.offsetHeight;
-      setCityView(clampCityView(scale, viewport.width * 0.5 - worldX * scale, viewport.height * 0.78 - worldY * scale));
+      setCityView(clampCityView(scale, viewport.width * 0.5 - worldX * scale, viewport.height * 0.86 - worldY * scale));
     };
     (0, import_react33.useEffect)(() => {
       if (screen !== "city") return;
@@ -15401,7 +15401,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       pendingHomeEntryRef.current = false;
       const ownerIndex = mapResidents.findIndex((owner) => owner.id === account.id);
       const home = account.kind === "ruler" ? { left: 37, top: 21 } : account.kind === "demo" ? CITY_HOME_SPOTS[CITY_HOME_SPOTS.length - 1] : CITY_HOME_SPOTS[Math.max(0, ownerIndex) % CITY_HOME_SPOTS.length];
-      const streetY = 78;
+      const streetY = 86;
       const inside = { x: home.left, y: Math.max(4, home.top - 4) };
       const outside = { x: home.left, y: streetY };
       setCityWalkerPosition(inside);
@@ -15428,8 +15428,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const bounds = world.getBoundingClientRect();
       const viewport = map.getBoundingClientRect();
       if (!bounds.width || !bounds.height || !viewport.width || !viewport.height) return;
-      const step = rideMode === "walk" ? 22 : rideMode === "bicycle" ? 40 : rideMode === "motorcycle" ? 58 : 72;
-      const paths = [{ a: { x: 0, y: 78 }, b: { x: 100, y: 78 } }];
+      const step = rideMode === "walk" ? 13 : rideMode === "bicycle" ? 26 : rideMode === "motorcycle" ? 40 : 52;
+      const paths = [{ a: { x: 0, y: 86 }, b: { x: 100, y: 86 } }];
       const currentX = bounds.left + cityWalkerPosition.x / 100 * bounds.width;
       const currentY = bounds.top + cityWalkerPosition.y / 100 * bounds.height;
       const distanceToPath = (candidate) => {
@@ -15510,7 +15510,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const startCityWalk = (dx, dy) => {
       if (cityWalkRepeatRef.current !== null) window.clearInterval(cityWalkRepeatRef.current);
       moveCityWalkerRef.current(dx, dy);
-      cityWalkRepeatRef.current = window.setInterval(() => moveCityWalkerRef.current(dx, dy), 135);
+      cityWalkRepeatRef.current = window.setInterval(() => moveCityWalkerRef.current(dx, dy), 150);
     };
     const stopCityWalk = () => {
       if (cityWalkRepeatRef.current !== null) window.clearInterval(cityWalkRepeatRef.current);
@@ -16862,7 +16862,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-far", "aria-hidden": "true" }, cityStreetView),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-curb", "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-side-on-road", "aria-hidden": "true" }),
-          (Math.abs(cityWalkerPosition.y - 55) < 9 || Math.abs(cityWalkerPosition.y - 80) < 9) && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-junction-turns route-${cityStreetView}`, "aria-label": "\u0627\u062E\u062A\u0627\u0631 \u0634\u0627\u0631\u0639\u064B\u0627 \u062C\u0627\u0646\u0628\u064A\u064B\u0627", children: [
+          Math.abs(cityWalkerPosition.y - 86) < 9 && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-junction-turns route-${cityStreetView}`, "aria-label": "\u0627\u062E\u062A\u0627\u0631 \u0634\u0627\u0631\u0639\u064B\u0627 \u062C\u0627\u0646\u0628\u064A\u064B\u0627", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "turn-left", "aria-label": "\u0627\u0646\u0639\u0637\u0641 \u064A\u0633\u0627\u0631\u064B\u0627 \u0625\u0644\u0649 \u0634\u0627\u0631\u0639 \u062C\u0627\u0646\u0628\u064A", onClick: (event) => {
               event.stopPropagation();
               turnToStreet(cityStreetView === "main" ? "left" : cityStreetView === "left" ? "main" : "left");
@@ -16915,7 +16915,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             STREET_FACADES.map((shop, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: `cbi-street-facade cbi-fa-${shop.art}`, style: { left: `${index * STREET_FACADE_STEP}px` }, onClick: action(() => shop.project ? openProject(shop.project) : openCityPlace(shop.place)), "aria-label": shop.name, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: FACADE_ART[shop.art] } }) }, shop.id)),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-mario", style: { left: `${STREET_FACADES.length * STREET_FACADE_STEP}px`, top: "64%" }, onClick: action(() => openCityPlace("mario")), "aria-label": "\u0645\u0627\u0631\u064A\u0648\u060C \u062E\u0645\u0633\u0629 OMS \u0644\u0643\u0644 \u0639\u0645\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0627\u0631\u064A\u0648 \xB7 \u0665 OMS" }) }),
             streetChallengers.map((citizen, index) => {
-              const stops = [{ left: 26, top: 78 }, { left: 54, top: 78 }, { left: 77, top: 78 }];
+              const stops = [{ left: 26, top: 86 }, { left: 54, top: 86 }, { left: 77, top: 86 }];
               const point = stops[index];
               return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", "data-citizen-id": citizen.id, className: `cbi-map-hotspot cbi-map-challenger ${nearbyDoor?.dataset.citizenId === citizen.id ? "is-ready" : ""}`, style: { left: `${point.left}%`, top: `${point.top}%` }, onClick: action(() => {
                 if (nearbyDoor?.dataset.citizenId !== citizen.id) {
@@ -18134,92 +18134,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var BASE_H = 576;
   function fit() {
     const root = document.documentElement;
-    const page = document.querySelector(".cbi-page");
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const portrait = vh > vw;
-    let stageW = 1024;
-    let stageH = 576;
-    let offsetX = 0;
-    if (page && page.classList.contains("cbi-page-city")) {
-      offsetX = 0;
-      if (portrait) {
-        const pin = (prop, value) => page.style.setProperty(prop, value, "important");
-        pin("position", "fixed");
-        pin("left", "50%");
-        pin("top", "50%");
-        pin("right", "auto");
-        pin("bottom", "auto");
-        pin("margin", "0");
-        pin("box-sizing", "border-box");
-        pin("width", `${DESIGN_W}px`);
-        pin("height", `${BASE_H}px`);
-        pin("max-width", "none");
-        pin("min-height", "0");
-        pin("max-height", "none");
-        root.classList.remove("cbi-turn");
-        root.style.setProperty("--cbi-scale", "1");
-        void page.offsetHeight;
-      } else {
-        root.classList.remove("cbi-turn");
-        root.style.setProperty("--cbi-scale", "1");
-        void page.offsetHeight;
-        const pr2 = page.getBoundingClientRect();
-        stageW = Math.max(320, Math.ceil(pr2.width));
-        stageH = Math.max(180, Math.ceil(pr2.height));
-      }
-    } else if (page) {
-      for (const prop of ["position", "left", "top", "right", "bottom", "margin", "box-sizing", "width", "height", "max-width", "min-height", "max-height"]) {
-        page.style.removeProperty(prop);
-      }
-      root.classList.remove("cbi-turn");
-      root.style.setProperty("--cbi-scale", "1");
-      root.style.setProperty("--cbi-page-h", "576px");
-      page.style.setProperty("overflow", "visible", "important");
-      void page.offsetHeight;
-      if (page.classList.contains("cbi-page-fight")) {
-        stageW = 1024;
-        stageH = 576;
-        offsetX = 0;
-        root.style.setProperty("--cbi-w", `${stageW}px`);
-        root.style.setProperty("--cbi-page-h", `${stageH}px`);
-        root.style.setProperty("--cbi-offset-x", "0px");
-        const tall = vh > vw;
-        root.dataset.cbiBox = tall ? "tall" : "wide";
-        const scale2 = Math.max(0.1, Math.floor(Math.min(vw / stageW, vh / stageH) * 1e3) / 1e3);
-        const designH = tall ? Math.max(stageH, Math.ceil(vh / Math.max(0.1, Math.floor(vw / stageW * 1e3) / 1e3))) : stageH;
-        root.style.setProperty("--cbi-w", `${stageW}px`);
-        root.style.setProperty("--cbi-page-h", `${designH}px`);
-        root.style.setProperty("--cbi-h", `${designH}px`);
-        root.style.setProperty("--cbi-offset-x", "0px");
-        root.style.setProperty("--cbi-scale", String(tall ? Math.max(0.1, Math.floor(vw / stageW * 1e3) / 1e3) : scale2));
-        return;
-      }
-      const pr2 = page.getBoundingClientRect();
-      let minX = 0;
-      let maxX = pr2.width;
-      let maxY = pr2.height;
-      for (const el2 of Array.from(page.querySelectorAll("*"))) {
-        const cs2 = getComputedStyle(el2);
-        if (cs2.position === "absolute" || cs2.position === "fixed") continue;
-        const r = el2.getBoundingClientRect();
-        if (r.width < 1 || r.height < 1) continue;
-        minX = Math.min(minX, r.left - pr2.left);
-        maxX = Math.max(maxX, r.right - pr2.left);
-        maxY = Math.max(maxY, r.bottom - pr2.top);
-      }
-      offsetX = Math.floor(minX);
-      stageW = Math.max(1024, Math.ceil(maxX - offsetX));
-      stageH = Math.max(576, Math.min(900, Math.ceil(maxY) + 16));
-      page.style.setProperty("overflow", "hidden", "important");
-    }
-    root.style.setProperty("--cbi-w", `${stageW}px`);
-    root.style.setProperty("--cbi-page-h", `${stageH}px`);
-    root.style.setProperty("--cbi-offset-x", `${offsetX}px`);
-    const cityScreen = !!page && page.classList.contains("cbi-page-city");
-    const raw = portrait ? Math.min(vh / stageW, vw / stageH) : cityScreen ? Math.max(vw / stageW, vh / stageH) : Math.min(vw / stageW, vh / stageH);
-    const scale = raw;
-    root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(scale * 1e3) / 1e3)));
+    root.style.setProperty("--cbi-w", `${DESIGN_W}px`);
+    root.style.setProperty("--cbi-page-h", `${BASE_H}px`);
+    root.style.setProperty("--cbi-h", `${BASE_H}px`);
+    root.style.setProperty("--cbi-offset-x", "0px");
+    const raw = portrait ? Math.min(vh / DESIGN_W, vw / BASE_H) : Math.min(vw / DESIGN_W, vh / BASE_H);
+    root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(raw * 1e3) / 1e3)));
     root.classList.toggle("cbi-turn", portrait);
   }
   function liftFrame() {
