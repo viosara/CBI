@@ -27735,6 +27735,9 @@ body,
 :root[data-cbi-box=tall] .cbi-fight-shop-action {
   min-height: 30px;
 }
+:root[data-cbi-box=tall] .cbi-fight-shop-heading {
+  display: none;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
