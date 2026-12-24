@@ -14006,15 +14006,45 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function VehicleArt({ kind, color, className = "" }) {
-    const style = color ? { "--cbi-vehicle-color": color } : void 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: `cbi-vehicle cbi-vehicle-${kind} ${className}`, style, "aria-hidden": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-vehicle-wheel wheel-back" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-vehicle-wheel wheel-front" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-vehicle-frame" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-vehicle-seat" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-vehicle-window" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-vehicle-light" })
+    const tint = color || "#7d9992";
+    const wheel = (cx, cy, r) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("g", { className: "cbi-wheel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("circle", { cx, cy, r, fill: "#3b474e" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("circle", { cx, cy, r: r - 3, fill: "#e9eef0" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("circle", { cx, cy, r: 2, fill: "#7d8b92" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("line", { x1: cx - (r - 4), y1: cy, x2: cx + (r - 4), y2: cy, stroke: "#b9c4c8", strokeWidth: "1.6" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("line", { x1: cx, y1: cy - (r - 4), x2: cx, y2: cy + (r - 4), stroke: "#b9c4c8", strokeWidth: "1.6" })
     ] });
+    if (kind === "car") {
+      return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-vehicle cbi-vehicle-car ${className}`, style: { "--cbi-vehicle-color": tint }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("svg", { viewBox: "0 0 132 66", preserveAspectRatio: "xMidYMax meet", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M6 46 q2-12 16-13 l18-2 14-13 q3-3 8-3 l26 0 q6 0 9 4 l9 12 16 2 q6 1 6 7 l0 9 q0 4-4 4 l-8 0", fill: tint, stroke: "#3b474e", strokeWidth: "3", strokeLinejoin: "round" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M44 31 l12-11 q2-2 5-2 l22 0 q4 0 6 3 l7 10 z", fill: "#cfe3ea", stroke: "#3b474e", strokeWidth: "2.4", strokeLinejoin: "round" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("circle", { cx: "118", cy: "45", r: "4", fill: "#ffe9a8", stroke: "#3b474e", strokeWidth: "2" }),
+        wheel(34, 50, 14),
+        wheel(100, 50, 14)
+      ] }) });
+    }
+    if (kind === "motorcycle") {
+      return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-vehicle cbi-vehicle-motorcycle ${className}`, style: { "--cbi-vehicle-color": tint }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("svg", { viewBox: "0 0 110 62", preserveAspectRatio: "xMidYMax meet", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M14 48 l14-14 q4-4 10-4 l20 0 q7 0 10 5 l8 13", fill: "none", stroke: "#3b474e", strokeWidth: "5", strokeLinecap: "round" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M38 30 q10-10 24-10 l10 0 q8 0 9 7 l1 7 -30 0 z", fill: tint, stroke: "#3b474e", strokeWidth: "2.6", strokeLinejoin: "round" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M76 24 l12-8", stroke: "#3b474e", strokeWidth: "3.4", strokeLinecap: "round" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M84 14 l10 2", stroke: "#3b474e", strokeWidth: "3.4", strokeLinecap: "round" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M26 34 l-6 10", stroke: "#4c5b63", strokeWidth: "4", strokeLinecap: "round" }),
+        wheel(22, 48, 12),
+        wheel(84, 48, 12)
+      ] }) });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `cbi-vehicle cbi-vehicle-bicycle ${className}`, style: { "--cbi-vehicle-color": tint }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("svg", { viewBox: "0 0 104 62", preserveAspectRatio: "xMidYMax meet", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M20 47 L44 24 L70 24", fill: "none", stroke: tint, strokeWidth: "4", strokeLinecap: "round", strokeLinejoin: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M44 24 L52 47 L82 47", fill: "none", stroke: tint, strokeWidth: "4", strokeLinecap: "round", strokeLinejoin: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M52 47 L70 24", fill: "none", stroke: tint, strokeWidth: "3.4", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M70 24 l6-8", stroke: "#3b474e", strokeWidth: "3.2", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M74 14 l10 2", stroke: "#3b474e", strokeWidth: "3.2", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M36 22 l10 0", stroke: "#4c5b63", strokeWidth: "4.4", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("circle", { cx: "52", cy: "47", r: "4", fill: "none", stroke: "#4c5b63", strokeWidth: "2.4" }),
+      wheel(20, 47, 13),
+      wheel(82, 47, 13)
+    ] }) });
   }
   function TownBuildingArt({ kind, underConstruction = false }) {
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: `cbi-town-art cbi-town-art-${kind}${underConstruction ? " is-building" : ""}`, "aria-hidden": "true", children: [
@@ -17008,9 +17038,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   ] })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-home-resident", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: streetCharacterProfile(cityAvatarProfile(owner.id, owner.name, profiles, pets), index), view: "three-quarter", className: "cbi-town-resident-avatar" }) }),
               pets[owner.id] && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-home-pet", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ChibiCat, { variant: "mishmish" }) })
             ] }, owner.id)),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-street-people", "aria-hidden": "true", children: streetResidents.map((owner, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-person", style: { left: `${STREET_HOUSE_START + index * STREET_HOUSE_STEP + 40}px` }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: streetCharacterProfile(cityAvatarProfile(owner.id, owner.name, profiles, pets), index), view: "three-quarter", className: "cbi-town-resident-avatar" }) }, `person-${owner.id}`)) }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-housing-backdrop", "aria-hidden": "true" }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-street-shops", children: [
               STREET_FACADES.map((shop, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: `cbi-street-facade cbi-fa-${shop.art}`, style: { left: `${index * STREET_FACADE_STEP}px` }, onClick: action(() => shop.project ? openProject(shop.project) : openCityPlace(shop.place)), "aria-label": shop.name, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: FACADE_ART[shop.art] } }) }, shop.id)),
@@ -17041,7 +17071,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-park-label", children: "\u062D\u062F\u064A\u0642\u0629 \u0627\u0644\u062D\u064A" }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-map-ruler-cars", "aria-label": "\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u062D\u0643\u0627\u0645 \u0641\u064A \u0645\u0631\u0622\u0628 \u0627\u0644\u0642\u0635\u0631" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-walker mode-${rideMode} facing-${cityWalkerDirection}${cityEntryAnimation ? " is-entering-home" : ""}`, style: { left: `${cityWalkerPosition.x}%`, top: `${cityWalkerPosition.y}%` }, "aria-hidden": "true", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-walker mode-${rideMode} facing-${cityWalkerDirection}${cityEntryAnimation ? " is-entering-home" : ""}${cityWalkerWalking ? " is-moving" : ""}`, style: { left: `${cityWalkerPosition.x}%`, top: `${cityWalkerPosition.y}%` }, "aria-hidden": "true", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag cbi-walker-name", children: account.name }),
               rideMode === "walk" ? account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WalkerArt, { walking: cityWalkerWalking, direction: cityWalkerDirection }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, facing: cityWalkerDirection, walking: cityWalkerWalking, className: "cbi-walker-avatar" }) : rideMode === "car" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-rider-car", children: [
                 account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WalkerArt, { walking: false, direction: cityWalkerDirection }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, view: "three-quarter", facing: cityWalkerDirection, className: "cbi-car-rider-avatar" }),
