@@ -28382,6 +28382,9 @@ body,
     height: 72px !important;
   }
 }
+.cbi-page.cbi-page-city {
+  transform: translate(-50%, calc(-50% - var(--cbi-shift-y, 0px))) scale(var(--cbi-scale)) !important;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
