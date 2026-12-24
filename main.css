@@ -28316,6 +28316,72 @@ body,
   transform: translateX(-50%) translateY(3px);
   box-shadow: 0 3px 0 #8f4342;
 }
+.cbi-page,
+.cbi-page * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cbi-page input,
+.cbi-page textarea,
+.cbi-page [contenteditable=true] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.cbi-page button,
+.cbi-page a,
+.cbi-page [role=button],
+.cbi-city-navigation,
+.cbi-city-navigation button,
+.cbi-city-map,
+.cbi-city-map * {
+  touch-action: manipulation;
+}
+.cbi-stories-city .cbi-city-topline {
+  top: calc(var(--cbi-crop-top, 0px) + 6px) !important;
+}
+.cbi-stories-city .cbi-city-navigation.cbi-side-on-controls,
+.cbi-stories-city .cbi-city-navigation.is-open {
+  bottom: calc(var(--cbi-crop-bottom, 0px) + 10px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.cbi-stories-city .cbi-map-town-name {
+  top: calc(var(--cbi-crop-top, 0px) + 8px) !important;
+}
+.cbi-stories-city .cbi-map-challenger-avatar .cbi-walk-legs,
+.cbi-stories-city .cbi-map-home-resident .cbi-walk-legs,
+.cbi-stories-city .cbi-town-resident-avatar .cbi-walk-legs {
+  animation-duration: .52s;
+}
+.cbi-stories-city .cbi-map-challenger-avatar.is-walking,
+.cbi-stories-city .cbi-map-home-resident .cbi-sprite-person.is-walking {
+  animation-duration: .52s;
+}
+.cbi-stray {
+  animation-duration: 2.6s !important;
+}
+.cbi-stray-2 {
+  animation-duration: 3.2s !important;
+}
+.cbi-stray-3 {
+  animation-duration: 3.9s !important;
+}
+.cbi-bot {
+  animation-duration: 2.4s !important;
+}
+.cbi-stories-city .cbi-map-ruler-car {
+  animation-duration: 2.6s !important;
+}
+@media (min-width: 641px) {
+  .cbi-stories-city .cbi-map-challenger-avatar.cbi-sprite-person {
+    width: auto !important;
+    height: 74px !important;
+  }
+  .cbi-stories-city .cbi-map-home-resident .cbi-sprite-person {
+    width: auto !important;
+    height: 72px !important;
+  }
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
