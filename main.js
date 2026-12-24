@@ -18191,8 +18191,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     root.style.setProperty("--cbi-scale", String(scale));
     const visibleStage = Math.max(1, (portrait ? vw : vh) / scale);
     const crop = Math.max(0, Math.round((BASE_H - visibleStage) / 2));
-    root.style.setProperty("--cbi-crop-top", `${crop}px`);
-    root.style.setProperty("--cbi-crop-bottom", `${crop}px`);
+    const shiftY = portrait ? 0 : Math.round(crop * scale);
+    root.style.setProperty("--cbi-shift-y", `${shiftY}px`);
+    root.style.setProperty("--cbi-crop-top", `${portrait ? crop : crop * 2}px`);
+    root.style.setProperty("--cbi-crop-bottom", "0px");
     root.classList.toggle("cbi-turn", portrait);
   }
   function liftFrame() {
