@@ -28942,6 +28942,129 @@ body,
 .cbi-rider-car .cbi-sprite-person {
   height: 50px !important;
 }
+.cbi-vehicle {
+  width: auto !important;
+  height: 100% !important;
+  aspect-ratio: 104 / 62;
+}
+.cbi-vehicle-car {
+  aspect-ratio: 132 / 66;
+}
+.cbi-vehicle-motorcycle {
+  aspect-ratio: 110 / 62;
+}
+.cbi-vehicle > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cbi-rider-bike.is-moving .cbi-wheel,
+.cbi-rider-car.is-moving .cbi-wheel,
+.cbi-city-walker.is-walking .cbi-wheel {
+  animation: cbi-wheel-spin .7s linear infinite;
+}
+.cbi-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes cbi-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbi-wheel {
+    animation: none !important;
+  }
+}
+.cbi-rider-bike,
+.cbi-rider-car {
+  width: 104px !important;
+  height: 66px !important;
+}
+.cbi-rider-bike .cbi-vehicle,
+.cbi-rider-car .cbi-vehicle {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 100px !important;
+  height: 56px !important;
+  z-index: 0 !important;
+}
+.cbi-rider-car .cbi-vehicle {
+  width: 112px !important;
+  height: 58px !important;
+}
+.cbi-rider-bike .cbi-sprite-person,
+.cbi-rider-car .cbi-sprite-person,
+.cbi-rider-bike .cbi-walker-art,
+.cbi-rider-car .cbi-walker-art {
+  position: relative !important;
+  z-index: 2 !important;
+  height: 50px !important;
+  margin-bottom: 16px !important;
+}
+.cbi-rider-bike .cbi-vehicle {
+  width: 108px !important;
+  height: 60px !important;
+  bottom: 0 !important;
+  left: 58% !important;
+}
+.cbi-rider-bike .cbi-sprite-person,
+.cbi-rider-bike .cbi-walker-art {
+  height: 46px !important;
+  margin-bottom: 20px !important;
+}
+.cbi-rider-car .cbi-vehicle {
+  width: 118px !important;
+  height: 62px !important;
+  bottom: 0 !important;
+  left: 55% !important;
+}
+.cbi-rider-car .cbi-sprite-person,
+.cbi-rider-car .cbi-walker-art {
+  height: 44px !important;
+  margin-bottom: 18px !important;
+}
+.cbi-stories-city .cbi-city-walker .cbi-walker-art,
+.cbi-stories-city .cbi-city-walker .cbi-walker-art img {
+  height: 52px !important;
+  width: auto !important;
+}
+.cbi-stories-city .cbi-city-walker.mode-walk .cbi-walker-art,
+.cbi-stories-city .cbi-city-walker.mode-walk .cbi-walker-art img {
+  height: 52px !important;
+}
+.cbi-stories-city .cbi-city-walker.mode-walk {
+  width: 60px !important;
+  height: 82px !important;
+}
+.cbi-street-people {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  pointer-events: none;
+}
+.cbi-street-person {
+  position: absolute;
+  bottom: 21%;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.cbi-street-person .cbi-town-resident-avatar.cbi-sprite-person {
+  height: 64px !important;
+  width: auto !important;
+}
+.cbi-side-on-map .cbi-map-challenger {
+  z-index: 27 !important;
+}
+.cbi-side-on-map .cbi-city-walker {
+  z-index: 30 !important;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
