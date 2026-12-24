@@ -28565,6 +28565,11 @@ body,
   min-height: 26px !important;
   font-size: 9px !important;
 }
+.cbi-page-home .cbi-game-promo .cbi-enter-state {
+  width: 100% !important;
+  margin-top: auto !important;
+  min-height: 30px !important;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
