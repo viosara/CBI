@@ -18187,11 +18187,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     root.style.setProperty("--cbi-scale", String(scale));
     const visibleStage = Math.max(1, (portrait ? vw : vh) / scale);
     const crop = Math.max(0, Math.round((BASE_H - visibleStage) / 2));
+    const visibleStageW = Math.max(1, (portrait ? vh : vw) / scale);
+    const cropX = Math.max(0, Math.round((DESIGN_W - visibleStageW) / 2));
     const shiftY = portrait ? 0 : Math.round(crop * scale);
     root.style.setProperty("--cbi-shift-y", `${shiftY}px`);
     root.style.setProperty("--cbi-crop-top", `${portrait ? crop : crop * 2}px`);
     root.style.setProperty("--cbi-crop-bottom", "0px");
     root.style.setProperty("--cbi-visible-h", `${Math.round(visibleStage)}px`);
+    root.style.setProperty("--cbi-crop-x", `${portrait ? 0 : cropX}px`);
     root.classList.toggle("cbi-turn", portrait);
   }
   function liftFrame() {
@@ -18209,10 +18212,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(fit);
       };
-      window.addEventListener("resize", queue);
-      window.addEventListener("orientationchange", queue);
-      document.addEventListener("fullscreenchange", queue);
-      if (window.visualViewport) window.visualViewport.addEventListener("resize", queue);
+      const burst = () => {
+        queue();
+        [80, 260, 600, 1200].forEach((ms2) => window.setTimeout(queue, ms2));
+      };
+      window.addEventListener("resize", burst);
+      window.addEventListener("orientationchange", burst);
+      document.addEventListener("fullscreenchange", burst);
+      window.addEventListener("pageshow", burst);
+      document.addEventListener("visibilitychange", burst);
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", burst);
+      try {
+        window.matchMedia("(orientation: portrait)").addEventListener("change", burst);
+      } catch {
+      }
+      try {
+        if (window.screen && window.screen.orientation) window.screen.orientation.addEventListener("change", burst);
+      } catch {
+      }
       const timers = [60, 250, 700, 1500, 3e3].map((ms2) => window.setTimeout(() => {
         fit();
         liftFrame();
@@ -18225,10 +18242,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (page) mo2.observe(page, { attributes: true, attributeFilter: ["class", "data-screen"] });
       const id2 = window.setInterval(fit, 1e3);
       return () => {
-        window.removeEventListener("resize", queue);
-        window.removeEventListener("orientationchange", queue);
-        document.removeEventListener("fullscreenchange", queue);
-        if (window.visualViewport) window.visualViewport.removeEventListener("resize", queue);
+        window.removeEventListener("resize", burst);
+        window.removeEventListener("orientationchange", burst);
+        document.removeEventListener("fullscreenchange", burst);
+        window.removeEventListener("pageshow", burst);
+        document.removeEventListener("visibilitychange", burst);
+        if (window.visualViewport) window.visualViewport.removeEventListener("resize", burst);
+        try {
+          window.matchMedia("(orientation: portrait)").removeEventListener("change", burst);
+        } catch {
+        }
+        try {
+          if (window.screen && window.screen.orientation) window.screen.orientation.removeEventListener("change", burst);
+        } catch {
+        }
         timers.forEach(window.clearTimeout);
         mo2.disconnect();
         window.clearInterval(id2);
