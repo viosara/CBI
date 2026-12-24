@@ -28868,6 +28868,51 @@ body,
 .cbi-register-screen .cbi-field select {
   appearance: none !important;
 }
+.cbi-car-rider-avatar.cbi-sprite-person,
+.cbi-bike-rider-avatar.cbi-sprite-person {
+  width: auto !important;
+  height: 54px !important;
+  filter: drop-shadow(0 2px 2px rgb(24 30 26 / .28));
+}
+.cbi-roster-person-avatar.cbi-sprite-person {
+  width: auto !important;
+  height: 42px !important;
+}
+.cbi-town-resident-avatar.cbi-sprite-person {
+  width: auto !important;
+  height: 64px !important;
+}
+.cbi-stories-city .cbi-map-home-resident .cbi-town-resident-avatar.cbi-sprite-person {
+  height: 72px !important;
+}
+.cbi-page,
+.cbi-page *,
+.cbi-page *::before,
+.cbi-page *::after {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.cbi-page button,
+.cbi-page button *,
+.cbi-page a,
+.cbi-page a *,
+.cbi-page [role=button],
+.cbi-page [role=button] *,
+.cbi-city-navigation,
+.cbi-city-navigation *,
+.cbi-city-map,
+.cbi-city-map * {
+  touch-action: manipulation !important;
+  -webkit-user-drag: none !important;
+}
+.cbi-page input,
+.cbi-page textarea,
+.cbi-page [contenteditable=true] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
