@@ -12,6 +12,13 @@
 <meta name="twitter:description" content="مدينة كاملة أونلاين: بيوت وشوارع ومحلات ومصنع وقصر."/>
 <meta name="twitter:image" content="https://viosara.github.io/CBI/og.png"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f7fb5'/%3E%3Ctext x='32' y='44' font-size='28' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23fff'%3ECBI%3C/text%3E%3C/svg%3E"/>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#19324f">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مدينة CBI">
 </head><body><div id="root"></div><script>
 // Standalone host shim: the File viewer normally answers these requests from its own storage.
 // Here the same keys live in this browser's localStorage, so the game saves on the device.
@@ -426,4 +433,5 @@
  void loadStyles().then(loadScript).catch(() => send('load-failed', null));
  send('handshake', null);
  if (!nativeHost) send('modal-viewport', null);
-})();</script></body></html>
+})();</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
+</body></html>
