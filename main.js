@@ -18195,6 +18195,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     root.style.setProperty("--cbi-shift-y", `${shiftY}px`);
     root.style.setProperty("--cbi-crop-top", `${portrait ? crop : crop * 2}px`);
     root.style.setProperty("--cbi-crop-bottom", "0px");
+    root.style.setProperty("--cbi-visible-h", `${Math.round(visibleStage)}px`);
     root.classList.toggle("cbi-turn", portrait);
   }
   function liftFrame() {
