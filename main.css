@@ -28913,6 +28913,35 @@ body,
   -webkit-user-select: text !important;
   user-select: text !important;
 }
+.cbi-rider-bike,
+.cbi-rider-car {
+  width: 96px !important;
+  height: 62px !important;
+  align-items: end !important;
+}
+.cbi-rider-bike .cbi-vehicle {
+  width: 92px !important;
+  height: 46px !important;
+  bottom: -5px !important;
+  z-index: 0 !important;
+}
+.cbi-rider-car .cbi-vehicle {
+  width: 100px !important;
+  height: 52px !important;
+  bottom: -4px !important;
+  z-index: 0 !important;
+}
+.cbi-rider-bike .cbi-sprite-person,
+.cbi-rider-bike .cbi-walker-art,
+.cbi-rider-car .cbi-sprite-person,
+.cbi-rider-car .cbi-walker-art {
+  position: relative !important;
+  z-index: 2 !important;
+}
+.cbi-rider-bike .cbi-sprite-person,
+.cbi-rider-car .cbi-sprite-person {
+  height: 50px !important;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
