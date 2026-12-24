@@ -18178,15 +18178,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var BASE_H = 576;
   function fit() {
     const root = document.documentElement;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const vv = window.visualViewport;
+    const vw = Math.round(vv?.width || window.innerWidth);
+    const vh = Math.round(vv?.height || window.innerHeight);
     const portrait = vh > vw;
     root.style.setProperty("--cbi-w", `${DESIGN_W}px`);
     root.style.setProperty("--cbi-page-h", `${BASE_H}px`);
     root.style.setProperty("--cbi-h", `${BASE_H}px`);
     root.style.setProperty("--cbi-offset-x", "0px");
     const raw = portrait ? Math.max(vh / DESIGN_W, vw / BASE_H) : Math.max(vw / DESIGN_W, vh / BASE_H);
-    root.style.setProperty("--cbi-scale", String(Math.max(0.1, Math.floor(raw * 1e3) / 1e3)));
+    const scale = Math.max(0.1, Math.floor(raw * 1e3) / 1e3);
+    root.style.setProperty("--cbi-scale", String(scale));
+    const visibleStage = Math.max(1, (portrait ? vw : vh) / scale);
+    const crop = Math.max(0, Math.round((BASE_H - visibleStage) / 2));
+    root.style.setProperty("--cbi-crop-top", `${crop}px`);
+    root.style.setProperty("--cbi-crop-bottom", `${crop}px`);
     root.classList.toggle("cbi-turn", portrait);
   }
   function liftFrame() {
