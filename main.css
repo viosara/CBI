@@ -28190,6 +28190,132 @@ body,
 .cbi-stories-city .cbi-city-map.cbi-side-on-map {
   background: #c6d2d3 !important;
 }
+.cbi-home-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1024px;
+  height: 576px;
+  z-index: 200;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #9ecde4 0%,
+      #bfdfea 46%,
+      #d8e9ee 100%);
+}
+.cbi-hc-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #a6d1e5 0%,
+      #c6e2ec 52%,
+      #dcebf0 100%);
+}
+.cbi-hc-hill {
+  position: absolute;
+  top: 372px;
+  left: -10%;
+  width: 120%;
+  height: 170px;
+  border-radius: 50% 50% 0 0;
+  background: #a9c2a6;
+}
+.cbi-hc-house {
+  position: absolute;
+  left: 78%;
+  top: 414px;
+  width: 150px;
+  height: 104px;
+}
+.cbi-hc-house i {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #d9c9a8;
+  border-radius: 3px;
+  background: #f7ecd6;
+}
+.cbi-hc-house b {
+  position: absolute;
+  top: -46%;
+  right: -8%;
+  left: -8%;
+  height: 56%;
+  background: #a9bfd4;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cbi-hc-road {
+  position: absolute;
+  top: 460px;
+  right: 0;
+  left: 0;
+  height: 120px;
+  border-top: 4px solid #e3ddcd;
+  background: #c6d2d3;
+}
+.cbi-hc-road::after {
+  position: absolute;
+  top: 40%;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f0e4c6 0 34px,
+      transparent 34px 74px);
+  content: "";
+}
+.cbi-hc-panel {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  width: 660px;
+  height: 300px;
+  transform: translateX(-50%);
+  border: 2px solid #e4d8bf;
+  border-radius: 22px;
+  background: #fbf5e6;
+  box-shadow: 0 10px 26px rgb(60 80 90 / .14);
+}
+.cbi-hc-panel h1 {
+  margin: 44px 0 0;
+  color: #2f4858;
+  font-size: 48px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -1px;
+}
+.cbi-hc-panel p {
+  margin: 8px 0 0;
+  color: #5b7681;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+.cbi-hc-start {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  width: 280px;
+  height: 62px;
+  transform: translateX(-50%);
+  border: 3px solid #2f4858;
+  border-radius: 16px;
+  color: #fff8e7;
+  background: #c9615f;
+  box-shadow: 0 6px 0 #8f4342;
+  font-size: 26px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.cbi-hc-start:active {
+  transform: translateX(-50%) translateY(3px);
+  box-shadow: 0 3px 0 #8f4342;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
