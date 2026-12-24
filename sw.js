@@ -2,10 +2,12 @@
    The seven game files are cached so the app opens without a network, but the page, the stylesheet
    and the script are network-first: a new push lands on her next open instead of being served from
    an old cache. The cache name carries the build hashes, so a new build throws the old cache away. */
-const VERSION = 'a1413ea0f442-21138046cc70';
+const VERSION = '69ad54492ce1-7fffed36752b';
 const CACHE = 'cbi-' + VERSION;
 const BASE = new URL('./', self.location).pathname;
-const CORE = ['', 'index.html', 'main.css', 'main.js', 'og.png', 'PJMWECFL.webp', 'V4RD5VXR.webp', 'X3BW4C46.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'].map((f) => BASE + f);
+// Only the game itself is precached. The link-preview image and the home-screen icons are fetched by
+// the browser when it needs them, not on her data on every install.
+const CORE = ['', 'index.html', 'main.css', 'main.js'].map((f) => BASE + f);
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
