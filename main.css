@@ -28570,6 +28570,122 @@ body,
   margin-top: auto !important;
   min-height: 30px !important;
 }
+@media (orientation: landscape) {
+  html.cbi-turn .cbi-turn-hint {
+    display: none !important;
+  }
+}
+.cbi-stories-city .cbi-city-topline {
+  right: calc(var(--cbi-crop-x, 0px) + 12px) !important;
+  left: calc(var(--cbi-crop-x, 0px) + 12px) !important;
+  width: calc(100% - var(--cbi-crop-x, 0px) * 2 - 24px) !important;
+}
+.cbi-stories-city .cbi-city-navigation.cbi-side-on-controls,
+.cbi-stories-city .cbi-city-navigation.is-open {
+  right: calc(var(--cbi-crop-x, 0px) + 10px) !important;
+  left: auto !important;
+  bottom: calc(var(--cbi-crop-bottom, 0px) + 10px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.cbi-stories-city .cbi-map-town-name {
+  left: calc(var(--cbi-crop-x, 0px) + 10px) !important;
+}
+.cbi-stories-city .cbi-city-topline small {
+  font-size: 10px !important;
+}
+.cbi-stories-city .cbi-city-topline strong {
+  font-size: 14px !important;
+}
+.cbi-stories-city .cbi-city-topline span {
+  font-size: 10px !important;
+}
+.cbi-stories-city .cbi-city-topline .cbi-city-oms small {
+  font-size: 9px !important;
+}
+.cbi-stories-city .cbi-city-topline .cbi-city-oms bdi {
+  font-size: 13px !important;
+}
+.cbi-stories-city .cbi-city-topline button {
+  font-size: 11px !important;
+}
+.cbi-city-needs small,
+.cbi-city-needs span {
+  font-size: 10px !important;
+}
+.cbi-section-title h2 {
+  font-size: 15px !important;
+}
+.cbi-panel p {
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+.cbi-panel strong {
+  font-size: 13px !important;
+}
+.cbi-button {
+  font-size: 12px !important;
+}
+.cbi-map-tag,
+.cbi-name-tag,
+.cbi-town-sign {
+  font-size: 10px !important;
+}
+.cbi-map-town-name span {
+  font-size: 13px !important;
+}
+.cbi-map-town-name small {
+  font-size: 9px !important;
+}
+.cbi-shawarma-sign,
+.police-wall-sign,
+.cbi-shop-sign {
+  font-size: 14px !important;
+}
+.cbi-message-item,
+.cbi-message-list,
+.cbi-message-inbox {
+  font-size: 11px !important;
+}
+.cbi-empty-state p {
+  font-size: 10px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-panel {
+  padding: 3px 5px !important;
+  gap: 0 !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-section-title {
+  margin-bottom: 1px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-section-title h2 {
+  font-size: 13px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-panel p {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-panel strong {
+  font-size: 12px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-button {
+  font-size: 11px !important;
+}
+.cbi-page-home .cbi-home-rulers .cbi-ruler-card strong {
+  font-size: 11px !important;
+}
+.cbi-page-home .cbi-home-rulers .cbi-ruler-card span {
+  font-size: 9px !important;
+}
+.cbi-page-home .cbi-titlebar h1 {
+  font-size: 24px !important;
+}
+.cbi-page-home .cbi-titlebar p {
+  font-size: 10px !important;
+}
+.cbi-page-home .cbi-demo-notice {
+  font-size: 9px !important;
+}
+.cbi-page-home .cbi-save-status {
+  font-size: 8px !important;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
