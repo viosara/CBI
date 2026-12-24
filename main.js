@@ -16586,7 +16586,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-town-yard-path" }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "cbi-town-front-wall", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: cityAvatarProfile(owner.id, owner.name, profiles, pets), className: "cbi-town-resident-avatar" })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: cityAvatarProfile(owner.id, owner.name, profiles, pets), view: "three-quarter", className: "cbi-town-resident-avatar" })
     ] }, owner.id);
     const gameCameraOffset = game ? Math.max(0, Math.min(GAME_WORLD_WIDTH - gameViewportWidth, game.playerX - Math.min(120, gameViewportWidth * 0.28))) : 0;
     const [homeCovered, setHomeCovered] = (0, import_react33.useState)(true);
@@ -17039,10 +17039,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-city-walker mode-${rideMode} facing-${cityWalkerDirection}${cityEntryAnimation ? " is-entering-home" : ""}`, style: { left: `${cityWalkerPosition.x}%`, top: `${cityWalkerPosition.y}%` }, "aria-hidden": "true", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag cbi-walker-name", children: account.name }),
               rideMode === "walk" ? account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WalkerArt, { walking: cityWalkerWalking, direction: cityWalkerDirection }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, facing: cityWalkerDirection, walking: cityWalkerWalking, className: "cbi-walker-avatar" }) : rideMode === "car" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-rider-car", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: visibleProfile, className: "cbi-car-rider-avatar", walking: cityWalkerWalking }),
+                account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WalkerArt, { walking: false, direction: cityWalkerDirection }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, view: "three-quarter", facing: cityWalkerDirection, className: "cbi-car-rider-avatar" }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: "car", color: currentRulerCar?.color })
               ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-rider-bike", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: visibleProfile, className: "cbi-bike-rider-avatar", walking: cityWalkerWalking }),
+                account?.id === "ruler-sara" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WalkerArt, { walking: false, direction: cityWalkerDirection }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, view: "three-quarter", facing: cityWalkerDirection, className: "cbi-bike-rider-avatar" }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VehicleArt, { kind: rideMode, color: "#7d9992" })
               ] })
             ] })
@@ -17871,7 +17871,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 ] }, `cloud-${request.id}`)) }),
                 cloudNote && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: cloudNote }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646", badge: cityCitizens.length, children: cityCitizens.map((person) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-roster-row", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-roster-avatar", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: cityAvatarProfile(person.id, person.name, profiles, pets), className: "cbi-roster-person-avatar" }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-roster-avatar", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: cityAvatarProfile(person.id, person.name, profiles, pets), view: "three-quarter", className: "cbi-roster-person-avatar" }) }),
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-roster-copy", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: person.name }),
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: person.number ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
