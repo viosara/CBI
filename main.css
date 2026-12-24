@@ -28385,6 +28385,186 @@ body,
 .cbi-page.cbi-page-city {
   transform: translate(-50%, calc(-50% - var(--cbi-shift-y, 0px))) scale(var(--cbi-scale)) !important;
 }
+.cbi-page.cbi-page-home {
+  height: var(--cbi-visible-h, 576px) !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto !important;
+  grid-template-areas: "save save" "top title" "notice notice" "layout layout" "foot foot" !important;
+  align-items: center !important;
+  gap: 3px 10px !important;
+  padding: 5px 9px 6px !important;
+  overflow: hidden !important;
+}
+.cbi-page-home .cbi-save-status {
+  grid-area: save;
+  min-height: 0 !important;
+  padding: 0 !important;
+  font-size: 8px !important;
+  line-height: 1.15 !important;
+}
+.cbi-page-home .cbi-topbar {
+  grid-area: top;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.cbi-page-home .cbi-brand {
+  font-size: 13px !important;
+}
+.cbi-page-home .cbi-owner-name {
+  font-size: 8px !important;
+  margin: 0 !important;
+}
+.cbi-page-home .cbi-mute {
+  min-height: 24px !important;
+  padding: 2px 6px !important;
+  font-size: 9px !important;
+}
+.cbi-page-home .cbi-titlebar {
+  grid-area: title;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+.cbi-page-home .cbi-titlebar h1 {
+  font-size: 26px !important;
+  line-height: 1.05 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+.cbi-page-home .cbi-titlebar p {
+  margin: 0 !important;
+  font-size: 9px !important;
+}
+.cbi-page-home .cbi-laws-button {
+  margin: 0 !important;
+  min-height: 28px !important;
+  padding: 3px 8px !important;
+  font-size: 10px !important;
+}
+.cbi-page-home .cbi-demo-notice {
+  grid-area: notice;
+  margin: 0 !important;
+  padding: 2px 6px !important;
+  font-size: 8px !important;
+  line-height: 1.2 !important;
+}
+.cbi-page-home .cbi-home-layout {
+  grid-area: layout;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-areas: "entry rulers" "summary game" !important;
+  align-items: stretch !important;
+  gap: 6px 10px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-panel {
+  min-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 5px 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+.cbi-page-home .cbi-entry-panel {
+  align-self: stretch !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-entry-buttons {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-entry-panel .cbi-button {
+  min-height: 0 !important;
+  padding: 2px !important;
+  font-size: 10px !important;
+}
+.cbi-page-home .cbi-home-rulers .cbi-ruler-image {
+  width: 66px !important;
+  height: 66px !important;
+}
+.cbi-page-home .cbi-footer {
+  grid-area: foot;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 8px !important;
+  line-height: 1.15 !important;
+}
+.cbi-page-home .cbi-home-cover {
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+.cbi-page.cbi-page-home {
+  grid-template-areas: "save save" "title top" "notice notice" "layout layout" "foot foot" !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+}
+.cbi-page-home > .cbi-home-layout {
+  align-self: stretch !important;
+  height: 100% !important;
+}
+.cbi-page-home .cbi-titlebar {
+  justify-content: flex-start !important;
+}
+.cbi-page-home .cbi-titlebar h1 {
+  font-size: 22px !important;
+}
+.cbi-page-home .cbi-titlebar p {
+  font-size: 8px !important;
+}
+.cbi-page-home .cbi-badge {
+  padding: 1px 6px !important;
+  font-size: 8px !important;
+}
+.cbi-page-home .cbi-laws-button {
+  min-height: 26px !important;
+  font-size: 9px !important;
+}
+.cbi-page-home .cbi-save-status {
+  font-size: 7px !important;
+  line-height: 1.05 !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-panel {
+  padding: 4px 6px !important;
+  gap: 1px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-section-title {
+  margin-bottom: 2px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-section-title h2 {
+  font-size: 11px !important;
+}
+.cbi-page-home .cbi-home-rulers .cbi-ruler-image {
+  width: 54px !important;
+  height: 54px !important;
+}
+.cbi-page-home .cbi-home-rulers .cbi-ruler-card small {
+  font-size: 7px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-panel p {
+  font-size: 8px !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-entry-panel .cbi-button {
+  min-height: 26px !important;
+  font-size: 9px !important;
+}
+.cbi-page-home .cbi-home-layout .cbi-button {
+  min-height: 26px !important;
+  font-size: 9px !important;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
