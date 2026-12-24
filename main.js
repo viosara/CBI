@@ -13706,6 +13706,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var STARTING_CITIZEN_OMS = 200;
   var STARTING_RULER_OMS = 3e5;
   var OMS_PER_COIN = 5;
+  var EDUCATION_STAGES = ["\u0627\u0628\u062A\u062F\u0627\u0626\u064A", "\u0625\u0639\u062F\u0627\u062F\u064A", "\u062B\u0627\u0646\u0648\u064A", "\u062C\u0627\u0645\u0639\u0629", "\u062F\u0631\u0627\u0633\u0627\u062A \u0639\u0644\u064A\u0627", "\u062E\u0644\u0635\u062A \u062A\u0639\u0644\u064A\u0645\u064A"];
   var LEVEL_CLEAR_BONUS = 50;
   var SHIFT_DURATION_MS = 30 * 1e3;
   var SHIFT_REWARD_OMS = 60;
@@ -13907,6 +13908,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     }
     throw new Error("No registration codes remain.");
+  }
+  var DEVICE_KEY = "cbi-device-id";
+  function readDeviceId() {
+    try {
+      let id2 = window.localStorage.getItem(DEVICE_KEY) || "";
+      if (!id2) {
+        id2 = "dev-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        window.localStorage.setItem(DEVICE_KEY, id2);
+      }
+      try {
+        document.cookie = `${DEVICE_KEY}=${id2}; max-age=315360000; path=/; SameSite=Lax`;
+      } catch {
+      }
+      return id2;
+    } catch {
+      return "dev-unavailable";
+    }
   }
   function accountForId(id2, registrations) {
     const ruler = RULERS.find((item) => item.id === id2);
@@ -14754,6 +14772,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [citizenName, setCitizenName] = (0, import_react33.useState)("");
     const [citizenPhone, setCitizenPhone] = (0, import_react33.useState)("");
     const [issuedRegistration, setIssuedRegistration] = (0, import_react33.useState)(null);
+    const [regFullName, setRegFullName] = (0, import_react33.useState)("");
+    const [regAge, setRegAge] = (0, import_react33.useState)("");
+    const [regStage, setRegStage] = (0, import_react33.useState)("");
+    const [regPledge, setRegPledge] = (0, import_react33.useState)(false);
+    const [regOffer, setRegOffer] = (0, import_react33.useState)("");
     const [citizenNumber, setCitizenNumber] = (0, import_react33.useState)("");
     const [citizenCode, setCitizenCode] = (0, import_react33.useState)("");
     const [rulerCode, setRulerCode] = (0, import_react33.useState)("");
@@ -14834,6 +14857,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const filledPlots = acceptedRegistrations.slice(0, PLOT_COUNT);
     const emptyPlotCount = Math.max(0, PLOT_COUNT - filledPlots.length);
     const pendingRegistrations = registrations.filter((registration) => registration.status === "pending");
+    const offerWordCount = regOffer.trim() ? regOffer.trim().split(/\s+/).filter(Boolean).length : 0;
     const cityMapArt = cityStreetView === "left" ? { portrait: cbi_isometric_left_portrait_default, landscape: cbi_isometric_left_landscape_default } : cityStreetView === "right" ? { portrait: cbi_isometric_right_portrait_default, landscape: cbi_isometric_right_landscape_default } : { portrait: cbi_isometric_main_portrait_default, landscape: cbi_isometric_main_landscape_default };
     const currentProfile = account ? profileForCharacter(account.id, profiles[account.id] || defaultCitizenProfile) : defaultCitizenProfile;
     const currentUnlocked = account ? unlockedOutfits[account.id] || [] : [];
@@ -16245,26 +16269,60 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setStatusMessage("");
     };
     const submitRegistration = async () => {
-      const name = citizenName.trim();
-      const phone = normalizePhone(citizenPhone);
-      if (name.length < 2) {
-        setStatusMessage("\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0632\u064A \u0645\u0627 \u062A\u062D\u0628 \u064A\u0638\u0647\u0631 \u0641\u064A \u0627\u0644\u0645\u062F\u064A\u0646\u0629.");
+      const parts = regFullName.trim().split(/\s+/).filter(Boolean);
+      const displayName = parts[0] || "";
+      const age = Number(regAge);
+      const words = regOffer.trim().split(/\s+/).filter(Boolean);
+      const rawPhone = citizenPhone.trim();
+      if (parts.length < 3) {
+        setStatusMessage("\u0627\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u0645 \u062B\u0644\u0627\u062B\u064A: \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0633\u0645 \u0627\u0644\u0623\u0628 \u0648\u0627\u0633\u0645 \u0627\u0644\u062C\u062F.");
         return;
       }
+      if (!age || age < 5 || age > 120) {
+        setStatusMessage("\u0627\u0643\u062A\u0628 \u0633\u0646\u0643 \u0628\u0627\u0644\u0623\u0631\u0642\u0627\u0645.");
+        return;
+      }
+      if (!regStage) {
+        setStatusMessage("\u0627\u062E\u062A\u0627\u0631 \u0645\u0631\u062D\u0644\u062A\u0643 \u0627\u0644\u062A\u0639\u0644\u064A\u0645\u064A\u0629.");
+        return;
+      }
+      if (rawPhone.startsWith("+") || rawPhone.startsWith("00")) {
+        setStatusMessage("\u0627\u0644\u0631\u0642\u0645 \u0628\u064A\u062A\u0628\u062F\u0623 \u0628\u064001 \u0645\u0646 \u063A\u064A\u0631 +20. \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0644\u064A \u0628\u062A\u0628\u062F\u0623 \u0628\u0640+20 \u0645\u0631\u0641\u0648\u0636\u0629\u060C \u0627\u0643\u062A\u0628\u0647 \u0645\u062D\u0644\u064A: 01xxxxxxxxx.");
+        return;
+      }
+      const phone = normalizePhone(rawPhone);
       if (!/^01\d{9}$/.test(phone)) {
         setStatusMessage("\u0627\u0643\u062A\u0628 \u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644 \u0635\u062D\u064A\u062D: 11 \u0631\u0642\u0645 \u064A\u0628\u062F\u0623 \u0628\u064001.");
+        return;
+      }
+      if (!regPledge) {
+        setStatusMessage("\u0644\u0627\u0632\u0645 \u062A\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u062A\u0639\u0647\u062F \u0642\u0628\u0644 \u0645\u0627 \u062A\u0633\u062C\u0644.");
+        return;
+      }
+      if (words.length < 10) {
+        setStatusMessage(`\u0627\u0643\u062A\u0628 10 \u0643\u0644\u0645\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 \u0641\u064A \xAB\u0647\u062A\u0642\u062F\u0645 \u0627\u064A\u0647 \u0644\u0644\u062F\u0648\u0644\u0647\u061F\xBB. \u0646\u0627\u0642\u0635\u0643 ${10 - words.length} \u0643\u0644\u0645\u0629.`);
         return;
       }
       if ([...CITIZEN_ACCOUNTS.map((citizen) => citizen.number), ...registrations.map((entry) => entry.number)].includes(phone)) {
         setStatusMessage("\u0627\u0644\u0631\u0642\u0645 \u062F\u0647 \u0645\u0633\u062C\u0644 \u0628\u0627\u0644\u0641\u0639\u0644. \u0644\u0648 \u0627\u0644\u0643\u0648\u062F \u0645\u0639\u0627\u0643\u060C \u0627\u062F\u062E\u0644 \u0645\u0646 \u0635\u0641\u062D\u0629 \u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646.");
         return;
       }
-      const cloud = await cloudRegister(phone, name);
+      const device = readDeviceId();
+      if (registrations.some((entry) => entry.deviceId && entry.deviceId === device)) {
+        setStatusMessage("\u062D\u0633\u0627\u0628 \u0648\u0627\u062D\u062F \u0644\u0643\u0644 \u0645\u0648\u0628\u0627\u064A\u0644. \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644 \u062F\u0647 \u0639\u0645\u0644 \u062D\u0633\u0627\u0628 \u0642\u0628\u0644 \u0643\u062F\u0647\u060C \u0627\u062F\u062E\u0644 \u0628\u064A\u0647 \u0645\u0646 \u0635\u0641\u062D\u0629 \u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646.");
+        return;
+      }
+      const details = { fullName: regFullName.trim(), age: String(age), stage: regStage, offer: regOffer.trim(), deviceId: device };
+      const cloud = await cloudRegister(phone, displayName);
       if (cloud.state === "ok") {
-        const registration2 = { id: Date.now(), name, number: phone, code: cloud.value.code, status: "pending", at: Date.now() };
+        const registration2 = { id: Date.now(), name: displayName, number: phone, code: cloud.value.code, status: "pending", at: Date.now(), ...details };
         setRegistrations((current) => [...current, registration2]);
         setIssuedRegistration(registration2);
-        setCitizenName("");
+        setRegFullName("");
+        setRegAge("");
+        setRegStage("");
+        setRegPledge(false);
+        setRegOffer("");
         setCitizenPhone("");
         setStatusMessage("");
         setCloudNote("\u0627\u0644\u0643\u0648\u062F \u062F\u0647 \u0645\u062A\u0633\u062C\u0644 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.");
@@ -16275,10 +16333,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         return;
       }
       const takenCodes = /* @__PURE__ */ new Set([...CITIZEN_ACCOUNTS.map((citizen) => citizen.code), ...registrations.map((entry) => entry.code)]);
-      const registration = { id: Date.now(), name, number: phone, code: makeCode(takenCodes), status: "pending", at: Date.now() };
+      const registration = { id: Date.now(), name: displayName, number: phone, code: makeCode(takenCodes), status: "pending", at: Date.now(), ...details };
       setRegistrations((current) => [...current, registration]);
       setIssuedRegistration(registration);
-      setCitizenName("");
+      setRegFullName("");
+      setRegAge("");
+      setRegStage("");
+      setRegPledge(false);
+      setRegOffer("");
       setCitizenPhone("");
       setStatusMessage("");
       setCloudNote(cloud.state === "offline" ? "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0645\u0634 \u0645\u062A\u0627\u062D\u060C \u0627\u0644\u0643\u0648\u062F \u0627\u062A\u0639\u0645\u0644 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632." : "");
@@ -16675,27 +16737,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             mapResidents.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-town-homes", children: mapResidents.map((owner, index) => renderTownHome(owner, index)) }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-houses-note", children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u0628\u064A\u0648\u062A. \u0623\u0648\u0644 \u0645\u0627 \u064A\u0648\u0627\u0641\u0642 \u0627\u0644\u062D\u0643\u0627\u0645 \u0639\u0644\u0649 \u0645\u0648\u0627\u0637\u0646\u060C \u0628\u064A\u062A\u0647 \u0647\u064A\u0638\u0647\u0631 \u0647\u0646\u0627." })
           ] })
         ] }) }),
-        screen === "register" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
+        screen === "register" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen cbi-register-screen", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(backHome) }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-section-title", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pixel-square red" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u062A\u0633\u062C\u064A\u0644 \u0645\u0648\u0627\u0637\u0646 \u062C\u062F\u064A\u062F" })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0645\u0648\u0627\u0637\u0646 \u062C\u062F\u064A\u062F" })
           ] }),
           issuedRegistration ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-card", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-code-label", children: "\u0643\u0648\u062F\u0643 \u0627\u0644\u062E\u0627\u0635" }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { className: "cbi-code-value", dir: "ltr", children: issuedRegistration.code }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-code-line", children: "\u062E\u062F \u0633\u0643\u0631\u064A\u0646 \u0634\u0648\u062A \u0644\u0644\u0643\u0648\u062F\u060C \u062F\u0647 \u0627\u0644\u0644\u064A \u0647\u062A\u062F\u062E\u0644 \u0628\u064A\u0647 \u0628\u0639\u062F \u0643\u062F\u0627" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-small-note", children: [
-              "\u0627\u0644\u0643\u0648\u062F \u0628\u064A\u0638\u0647\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0628\u0633 \u0648\u0645\u0634 \u0647\u064A\u062A\u0639\u0631\u0636 \u062A\u0627\u0646\u064A. \u0637\u0644\u0628\u0643 (",
-              issuedRegistration.name,
-              ") \u0627\u062A\u0646\u0632\u0644 \u0641\u064A \u0644\u0648\u062D\u0629 \u0627\u0644\u062D\u0643\u0627\u0645\u060C \u0648\u0628\u0639\u062F \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F."
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-code-line", children: "\u0627\u062D\u0641\u0638\u0647 \u0639\u0634\u0627\u0646 \u062A\u0633\u062C\u0644 \u0628\u064A\u0647" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-pending", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u064A\u062A\u0645 \u0628\u062F\u0621 \u0627\u0644\u0644\u0639\u0628 \u0628\u0639\u062F \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0627\u0643\u0645" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                "\u0637\u0644\u0628\u0643 \u0628\u0627\u0633\u0645 ",
+                issuedRegistration.name,
+                " \u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645. \u0644\u0645\u0627 \u064A\u0648\u0627\u0641\u0642\u0648\u0627\u060C \u0627\u062F\u062E\u0644 \u0628\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0648\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u0644\u064A \u0641\u0648\u0642."
+              ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-actions", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => {
                 setScreen("citizenLogin");
-                setStatusMessage("\u0637\u0644\u0628\u0643 \u0645\u0633\u062A\u0646\u064A \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0643\u0627\u0645. \u0644\u0648 \u0648\u0627\u0641\u0642\u0648\u0627\u060C \u0627\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F.");
+                setStatusMessage("\u0637\u0644\u0628\u0643 \u0645\u0633\u062A\u0646\u064A \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0627\u0643\u0645.");
               }), children: [
-                "\u062A\u0645\u0627\u0645\u060C \u0643\u0645\u0644 \u0644\u0644\u062F\u062E\u0648\u0644 ",
+                "\u062A\u0645\u0627\u0645 ",
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-deep", onClick: action(backHome), children: [
@@ -16704,15 +16769,31 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               ] })
             ] })
           ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-copy", children: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644\u0643\u060C \u0648\u0627\u0644\u0635\u0641\u062D\u0629 \u0647\u062A\u0639\u0645\u0644 \u0644\u0643 \u0643\u0648\u062F \u062E\u0627\u0635 \u0638\u0627\u0647\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0627\u0644\u0627\u0633\u0645", value: citizenName, onChange: setCitizenName, placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643", maxLength: 30 }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644", value: citizenPhone, onChange: (value) => setCitizenPhone(value.replace(/[^0-9]/g, "")), placeholder: "01xxxxxxxxx", inputMode: "numeric", maxLength: 15 }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-register-grid", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-register-wide", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0627\u0644\u0627\u0633\u0645 \u062B\u0644\u0627\u062B\u064A", value: regFullName, onChange: setRegFullName, placeholder: "\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0633\u0645 \u0627\u0644\u0623\u0628 \u0648\u0627\u0633\u0645 \u0627\u0644\u062C\u062F", maxLength: 60 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0627\u0644\u0633\u0646", value: regAge, onChange: (value) => setRegAge(value.replace(/[^0-9]/g, "").slice(0, 3)), placeholder: "\u0645\u062B\u0627\u0644: 21", inputMode: "numeric", maxLength: 3 }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", htmlFor: "reg-stage", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0627\u0644\u062A\u0639\u0644\u064A\u0645\u064A\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("select", { id: "reg-stage", value: regStage, onChange: (event) => setRegStage(event.target.value), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: "", children: "\u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0645\u0631\u062D\u0644\u0629" }),
+                  EDUCATION_STAGES.map((stage) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: stage, children: stage }, stage))
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-register-wide", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644", value: citizenPhone, onChange: (value) => setCitizenPhone(value.replace(/[^0-9+]/g, "")), placeholder: "01xxxxxxxxx", inputMode: "numeric", maxLength: 15 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-pledge cbi-register-wide", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("input", { type: "checkbox", checked: regPledge, onChange: (event) => setRegPledge(event.target.checked) }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u062A\u0639\u0647\u062F \u0627\u0646\u0646\u064A \u0644\u0646 \u0627\u062E\u0648\u0646 \u0627\u0644\u062F\u0648\u0644\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { "aria-hidden": "true", children: "\u2713" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-register-wide", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Field, { label: "\u0647\u062A\u0642\u062F\u0645 \u0627\u064A\u0647 \u0644\u0644\u062F\u0648\u0644\u0647\u061F", value: regOffer, onChange: setRegOffer, placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0644\u0644\u064A \u0647\u062A\u0639\u0645\u0644\u0647 \u0644\u0644\u062F\u0648\u0644\u0629", multiline: true, maxLength: 400 }) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: `cbi-word-count ${offerWordCount >= 10 ? "is-ok" : ""}`, children: offerWordCount >= 10 ? "\u062A\u0645\u0627\u0645\u060C 10 \u0643\u0644\u0645\u0627\u062A \u0623\u0648 \u0623\u0643\u062A\u0631." : `\u0627\u0643\u062A\u0628 10 \u0643\u0644\u0645\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644. \u0646\u0627\u0642\u0635\u0643 ${10 - offerWordCount} \u0643\u0644\u0645\u0629.` }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(submitRegistration), children: [
-              "\u0633\u062C\u0644 \u0648\u0627\u0639\u0645\u0644 \u0627\u0644\u0643\u0648\u062F ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\uFF0B" })
+              "\u062A\u0645 ",
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2713" })
             ] }),
             statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: "\u0627\u0644\u0643\u0648\u062F = \u062D\u0631\u0641 + 3 \u0623\u0631\u0642\u0627\u0645\u060C \u0648\u0645\u062E\u062A\u0644\u0641 \u0639\u0646 \u0643\u0644 \u0627\u0644\u0623\u0643\u0648\u0627\u062F \u0627\u0644\u0645\u0648\u062C\u0648\u062F\u0629. \u0628\u0639\u062F \u0627\u0644\u062A\u0633\u062C\u064A\u0644\u060C \u0637\u0644\u0628\u0643 \u064A\u0638\u0647\u0631 \u0644\u0644\u062D\u0643\u0627\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629." })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: "\u062D\u0633\u0627\u0628 \u0648\u0627\u062D\u062F \u0644\u0643\u0644 \u0645\u0648\u0628\u0627\u064A\u0644. \u0628\u0639\u062F \u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0637\u0644\u0628\u0643 \u064A\u0638\u0647\u0631 \u0644\u0644\u062D\u0627\u0643\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u062A\u062F\u062E\u0644 \u0628\u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F." })
           ] })
         ] }),
         screen === "citizenLogin" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
@@ -17733,8 +17814,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PanelSection, { title: "\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645", badge: pendingRegistrations.length, children: pendingRegistrations.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0637\u0644\u0628\u0627\u062A \u0627\u0646\u0636\u0645\u0627\u0645 \u062D\u0627\u0644\u064A\u064B\u0627." }) : pendingRegistrations.map((request) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "cbi-request-card", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: request.name }),
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+                    "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u062B\u0644\u0627\u062B\u064A: ",
+                    request.fullName || "\u2014"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+                    "\u0627\u0644\u0633\u0646: ",
+                    request.age || "\u2014",
+                    " \xB7 \u0627\u0644\u0645\u0631\u062D\u0644\u0629: ",
+                    request.stage || "\u2014"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
                     "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: ",
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { dir: "ltr", children: request.number })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+                    "\u0647\u064A\u0642\u062F\u0645 \u0644\u0644\u062F\u0648\u0644\u0629: ",
+                    request.offer || "\u2014"
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
                     "\u0627\u0644\u0623\u0631\u0636 \u0627\u0644\u0641\u0627\u0636\u064A\u0629 \u0627\u0644\u0644\u064A \u0647\u062A\u062A\u062E\u0635\u0635 \u0644\u0647: ",
