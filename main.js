@@ -16618,7 +16618,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-rulers-grid", children: RULERS.map((ruler, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `cbi-ruler-card cbi-ruler-card-${index}`, children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-name-tag", children: ruler.label }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-ruler-image", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { style: { width: "auto", maxWidth: "100%", height: "100%", objectFit: "contain" }, src: ruler.portrait, alt: ruler.id === "ruler-sara" ? "\u0633\u0627\u0631\u0647 \u0628\u064A\u0647 \u0645\u0639 \u0642\u0637\u0647\u0627 \u0645\u0634\u0645\u0634 \u0639\u0644\u0649 \u0643\u062A\u0641\u0647\u0627" : ruler.id === "ruler-mo" ? "\u0645\u0648 \u0627\u0644\u0643\u0631\u062A\u0648\u0646\u064A \u0628\u0633\u064A\u062C\u0627\u0631\u0629 \u0641\u064A \u0641\u0645\u0647" : `\u0634\u062E\u0635\u064A\u0629 ${ruler.name} \u0627\u0644\u0643\u0631\u062A\u0648\u0646\u064A\u0629` }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: ruler.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: ruler.id === "ruler-sara" ? "\u0633\u0627\u0631\u0647" : ruler.name }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: ruler.role })
             ] }, ruler.id)) })
           ] }),
@@ -16648,13 +16648,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: "\u0634\u0627\u0631\u0639 \u0645\u062F\u064A\u0646\u0629 CBI" })
             ] }),
             FIGHTS_ENABLED ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0645\u0634\u0650 \u0641\u064A \u0627\u0644\u0634\u0627\u0631\u0639\u060C \u0627\u062F\u062E\u0644 \u0627\u0644\u0645\u0628\u0627\u0646\u064A \u0645\u0646 \u0623\u0628\u0648\u0627\u0628\u0647\u0627\u060C \u0648\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0645\u0648\u0627\u0637\u0646 \u0648\u0627\u0636\u063A\u0637 \u062A\u062D\u062F\u064A \u0644\u0628\u062F\u0621 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0645\u0634\u0650 \u0641\u064A \u0627\u0644\u0634\u0627\u0631\u0639 \u0648\u0627\u062F\u062E\u0644 \u0627\u0644\u0645\u0628\u0627\u0646\u064A \u0645\u0646 \u0623\u0628\u0648\u0627\u0628\u0647\u0627\u060C \u0648\u0627\u0642\u062A\u0631\u0628 \u0645\u0646 \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0648\u0627\u0644\u0628\u064A\u0648\u062A." }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red", onClick: action(quickPlayFight), children: [
-              "\u0627\u062F\u062E\u0644 \u0627\u0644\u0634\u0627\u0631\u0639 ",
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-red cbi-enter-state", onClick: action(quickPlayFight), children: [
+              "\u0627\u062F\u062E\u0644 \u0627\u0644\u062F\u0648\u0644\u0629 ",
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2197" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => setScreen("citizenLogin")), children: [
-              "\u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646 ",
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
             ] })
           ] })
         ] }) }),
