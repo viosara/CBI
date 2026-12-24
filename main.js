@@ -12915,6 +12915,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!body || body.error || !body.code) return { state: "error", message: body?.error || "no_code" };
     return { state: "ok", value: { code: body.code, approved: !!body.approved } };
   }
+  async function cloudClaimDevice(number, code, device) {
+    return rpc("cbi_claim_device", { p_number: number, p_code: code, p_device: device });
+  }
   async function cloudLogin(number, code) {
     const result = await rpc("cbi_login", { p_number: number, p_code: code });
     if (result.state !== "ok") return result;
@@ -16168,6 +16171,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const number = normalizePhone(rulerNumber);
       if (/^01\d{9}$/.test(number) && typedCode) {
         const cloud = await cloudLogin(number, typedCode);
+        if (cloud.state === "ok") void cloudClaimDevice(number, typedCode, readDeviceId());
         if (cloud.state === "ok" && cloud.value.role === "ruler") {
           const player = cloud.value;
           const known = RULERS.find((ruler) => ruler.name === player.name || ruler.name.includes(player.name) || player.name.includes(ruler.name)) || RULERS[0];
@@ -16221,6 +16225,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const number = normalizePhone(citizenNumber);
       const code = citizenCode.trim().toUpperCase();
       const cloud = await cloudLogin(number, code);
+      if (cloud.state === "ok") void cloudClaimDevice(number, code, readDeviceId());
       if (cloud.state === "ok") {
         const player = cloud.value;
         const nextAccount2 = { id: `cloud-${player.id}`, name: player.name || "\u0645\u0648\u0627\u0637\u0646", kind: player.role === "ruler" ? "ruler" : "citizen" };
