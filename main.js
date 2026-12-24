@@ -16509,6 +16509,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AvatarLayers, { profile: cityAvatarProfile(owner.id, owner.name, profiles, pets), className: "cbi-town-resident-avatar" })
     ] }, owner.id);
     const gameCameraOffset = game ? Math.max(0, Math.min(GAME_WORLD_WIDTH - gameViewportWidth, game.playerX - Math.min(120, gameViewportWidth * 0.28))) : 0;
+    const [homeCovered, setHomeCovered] = (0, import_react33.useState)(true);
     const pageRef = (0, import_react33.useRef)(null);
     const anyRoomOpen = cityInteriorOpen || factoryInteriorOpen || palaceInteriorOpen || houseInteriorOpen || restaurantInteriorOpen || policeInteriorOpen || jailInteriorOpen;
     if (!hydrated) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("main", { className: "cbi-page", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "status", children: "\u062C\u0627\u0631 \u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u2026" }) }) });
@@ -16516,6 +16517,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("main", { ref: pageRef, className: (screen === "home" ? "cbi-page cbi-page-home" : screen === "game" ? "cbi-page cbi-page-fight" : screen === "city" ? "cbi-page cbi-page-city" : "cbi-page") + (anyRoomOpen ? " cbi-room-open" : ""), children: [
         localStateLimitMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "alert", className: "cbi-demo-notice", children: localStateLimitMessage }),
         localSaveMessages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "status", className: "cbi-save-status", children: message }, message)),
+        screen === "home" && homeCovered && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-home-cover", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-hc-sky", "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-hc-hill", "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-hc-house", "aria-hidden": "true", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", {})
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-hc-road", "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-hc-panel", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h1", { children: [
+              "\u0645\u062F\u064A\u0646\u0629 ",
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("bdi", { children: "CBI" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u062F\u0648\u0644\u0629 CBI \xB7 \u0623\u0648\u0644 \u062F\u0648\u0644\u0629 \u0623\u0648\u0646\u0644\u0627\u064A\u0646" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-hc-start", onClick: action(() => setHomeCovered(false)), children: "\u0627\u0628\u062F\u0623" })
+          ] })
+        ] }),
         screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-home-city-background cbi-fight-home-background", "aria-hidden": "true", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-home-fight-far", style: { backgroundImage: `url(${cbi_fight_far_default})` } }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-home-fight-mid", style: { backgroundImage: `url(${cbi_fight_mid_default})` } }),
