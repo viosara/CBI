@@ -12905,8 +12905,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       window.clearTimeout(timer);
     }
   }
-  async function cloudRegister(number, name) {
-    const result = await rpc("cbi_register", { p_number: number, p_name: name });
+  async function cloudRegister(number, name, device = "", fingerprint = "") {
+    let result = await rpc("cbi_register_v2", { p_number: number, p_name: name, p_device: device, p_fingerprint: fingerprint });
+    if (result.state === "error" && /PGRST202|404|does not exist|not find/i.test(result.message)) {
+      result = await rpc("cbi_register", { p_number: number, p_name: name });
+    }
     if (result.state !== "ok") return result;
     const body = result.value;
     if (!body || body.error || !body.code) return { state: "error", message: body?.error || "no_code" };
@@ -16313,7 +16316,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         return;
       }
       const details = { fullName: regFullName.trim(), age: String(age), stage: regStage, offer: regOffer.trim(), deviceId: device };
-      const cloud = await cloudRegister(phone, displayName);
+      const fingerprint = [
+        window.screen.width,
+        window.screen.height,
+        window.devicePixelRatio,
+        Intl.DateTimeFormat().resolvedOptions().timeZone,
+        navigator.userAgent.length
+      ].join("|");
+      const cloud = await cloudRegister(phone, displayName, device, fingerprint);
       if (cloud.state === "ok") {
         const registration2 = { id: Date.now(), name: displayName, number: phone, code: cloud.value.code, status: "pending", at: Date.now(), ...details };
         setRegistrations((current) => [...current, registration2]);
@@ -16330,6 +16340,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       if (cloud.state === "error" && cloud.message.includes("number_taken")) {
         setStatusMessage("\u0627\u0644\u0631\u0642\u0645 \u062F\u0647 \u0645\u0633\u062C\u0644 \u0628\u0627\u0644\u0641\u0639\u0644 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631. \u0644\u0648 \u0627\u0644\u0643\u0648\u062F \u0645\u0639\u0627\u0643\u060C \u0627\u062F\u062E\u0644 \u0645\u0646 \u0635\u0641\u062D\u0629 \u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646.");
+        return;
+      }
+      if (cloud.state === "error" && cloud.message.includes("device_taken")) {
+        setStatusMessage("\u062D\u0633\u0627\u0628 \u0648\u0627\u062D\u062F \u0644\u0643\u0644 \u0645\u0648\u0628\u0627\u064A\u0644. \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644 \u062F\u0647 \u0639\u0645\u0644 \u062D\u0633\u0627\u0628 \u0642\u0628\u0644 \u0643\u062F\u0647\u060C \u0627\u062F\u062E\u0644 \u0628\u064A\u0647 \u0645\u0646 \u0635\u0641\u062D\u0629 \u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0648\u0627\u0637\u0646.");
+        return;
+      }
+      if (cloud.state === "error" && cloud.message.includes("rate_limited")) {
+        setStatusMessage("\u0645\u062D\u0627\u0648\u0644\u0627\u062A \u062A\u0633\u062C\u064A\u0644 \u0643\u062A\u064A\u0631 \u0641\u064A \u0648\u0642\u062A \u0642\u0635\u064A\u0631. \u0627\u0633\u062A\u0646\u0649 \u0634\u0648\u064A\u0629 \u0648\u062C\u0631\u0628 \u062A\u0627\u0646\u064A.");
         return;
       }
       const takenCodes = /* @__PURE__ */ new Set([...CITIZEN_ACCOUNTS.map((citizen) => citizen.code), ...registrations.map((entry) => entry.code)]);
