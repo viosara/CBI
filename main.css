@@ -28686,6 +28686,143 @@ body,
 .cbi-page-home .cbi-save-status {
   font-size: 8px !important;
 }
+.cbi-register-screen {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  width: min(760px, calc(100% - 20px)) !important;
+  max-height: calc(var(--cbi-visible-h, 576px) - 10px) !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  transform: translate(-50%, -50%) !important;
+  overflow: auto !important;
+  text-align: start !important;
+}
+.cbi-register-screen .cbi-section-title {
+  margin-bottom: 2px !important;
+}
+.cbi-register-screen .cbi-section-title h2 {
+  font-size: 17px !important;
+}
+.cbi-register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+}
+.cbi-register-wide {
+  grid-column: 1 / -1;
+}
+.cbi-register-screen .cbi-field {
+  gap: 2px !important;
+}
+.cbi-register-screen .cbi-field > span {
+  font-size: 11px !important;
+}
+.cbi-register-screen .cbi-field input,
+.cbi-register-screen .cbi-field select,
+.cbi-register-screen .cbi-field textarea {
+  min-height: 30px !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+}
+.cbi-register-screen .cbi-field textarea {
+  min-height: 46px !important;
+}
+.cbi-pledge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 2px solid #19324f;
+  border-radius: 9px;
+  color: #19324f;
+  background: #fff6d6;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cbi-pledge input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.cbi-pledge b {
+  margin-inline-start: auto;
+  font-size: 15px;
+}
+.cbi-word-count {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  color: #8d5156;
+}
+.cbi-word-count.is-ok {
+  color: #3f7a5a;
+}
+.cbi-register-screen .cbi-button {
+  min-height: 34px !important;
+  font-size: 13px !important;
+}
+.cbi-code-pending {
+  display: grid;
+  gap: 3px;
+  margin: 6px 0;
+  padding: 7px 10px;
+  border: 2px solid #19324f;
+  border-radius: 10px;
+  background: #fff6d6;
+  text-align: start;
+}
+.cbi-code-pending strong {
+  font-size: 14px;
+  color: #19324f;
+}
+.cbi-code-pending span {
+  font-size: 11px;
+  color: #526879;
+}
+.cbi-pledge input {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  accent-color: #2f7d4f !important;
+}
+.cbi-pledge input:checked + span {
+  text-decoration: none;
+}
+.cbi-pledge {
+  position: relative;
+}
+.cbi-pledge input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+}
+.cbi-pledge:has(input:checked) {
+  border-color: #2f7d4f;
+  background: #eaf6ea;
+}
+.cbi-pledge b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #2f7d4f;
+  border-radius: 6px;
+  color: #2f7d4f;
+  font-size: 15px;
+  line-height: 1;
+  opacity: .2;
+}
+.cbi-pledge:has(input:checked) b {
+  opacity: 1;
+  background: #d9f0d9;
+}
 
 /* src/facades.css */
 .cbi-fa-palace {
