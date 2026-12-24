@@ -16752,7 +16752,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
                 "\u0637\u0644\u0628\u0643 \u0628\u0627\u0633\u0645 ",
                 issuedRegistration.name,
-                " \u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645. \u0644\u0645\u0627 \u064A\u0648\u0627\u0641\u0642\u0648\u0627\u060C \u0627\u062F\u062E\u0644 \u0628\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0648\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u0644\u064A \u0641\u0648\u0642."
+                " \u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645\u060C \u0648\u0644\u0645\u0627 \u064A\u0648\u0627\u0641\u0642 \u062A\u0642\u062F\u0631 \u062A\u0644\u0639\u0628."
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-actions", children: [
