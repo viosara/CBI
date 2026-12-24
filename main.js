@@ -14177,8 +14177,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const wrap = ref.current;
       if (!wrap) return;
       const fit2 = () => {
-        const s = Math.min(wrap.clientWidth / STAGE_W, wrap.clientHeight / STAGE_H);
+        const s = Math.max(wrap.clientWidth / STAGE_W, wrap.clientHeight / STAGE_H);
         wrap.style.setProperty("--stage-scale", String(s > 0 ? s : 1));
+        const stage = wrap.firstElementChild;
+        if (stage) stage.style.transformOrigin = "50% 100%";
       };
       fit2();
       const ro2 = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit2) : null;
@@ -16649,6 +16651,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-hc-start", onClick: action(() => setHomeCovered(false)), children: "\u0627\u0628\u062F\u0623" })
           ] })
         ] }),
+        screen === "home" && cloudWaiting && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-demo-notice cbi-waiting-notice", role: "status", children: "\u0637\u0644\u0628\u0643 \u0645\u0633\u062A\u0646\u064A \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0627\u0643\u0645. \u0644\u0645\u0627 \u064A\u0648\u0627\u0641\u0642 \u062A\u0642\u062F\u0631 \u062A\u0644\u0639\u0628 \u0628\u0631\u0642\u0645\u0643 \u0648\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u0644\u064A \u0638\u0647\u0631 \u0644\u0643." }),
         screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-home-city-background cbi-fight-home-background", "aria-hidden": "true", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-home-fight-far", style: { backgroundImage: `url(${cbi_fight_far_default})` } }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-home-fight-mid", style: { backgroundImage: `url(${cbi_fight_mid_default})` } }),
