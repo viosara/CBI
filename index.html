@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مدينة CBI">
-</head><body><div id="root"></div><script>const configuration={"documents": [], "hasStyles": true, "host": new URL('.', window.location.href).href, "lease": "", "origin": "https://files.instinct.com", "styleAssets": []};
+</head><body><div id="root"></div><script>const configuration={"documents": [], "hasStyles": true, "host": new URL('.', window.location.href).href.replace(/\/$/, ''), "lease": "", "origin": "https://files.instinct.com", "styleAssets": []};
 (() => {
  let lease = configuration.lease;
  const started = performance.now();
