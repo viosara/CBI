@@ -12492,6 +12492,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/App.tsx
   var import_react33 = __toESM(require_react());
+  var import_react_dom = __toESM(require_react_dom());
 
   // src/police-station.tsx
   var import_react30 = __toESM(require_react());
@@ -18153,7 +18154,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               ] })
             ] }, request.id)) })
           ] }) }),
-          messagesOpen && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop cbi-message-backdrop", role: "presentation", onMouseDown: (event) => {
+          messagesOpen && (0, import_react_dom.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop cbi-message-backdrop", role: "presentation", onMouseDown: (event) => {
             if (event.target === event.currentTarget) setMessagesOpen(false);
           }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal cbi-message-inbox", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-message-title", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
@@ -18227,7 +18228,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               messageFeedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: messageFeedback }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button cbi-message-send", disabled: !selectedMessageRecipient || messageKind === "text" && !messageDraft.trim(), onClick: () => sendLocalMessage(messageKind), children: sessionAuth ? messageKind === "fight_invite" ? "\u0627\u0628\u0639\u062A \u0627\u0644\u062F\u0639\u0648\u0629" : "\u0627\u0628\u0639\u062A \u0627\u0644\u0631\u0633\u0627\u0644\u0629" : messageKind === "fight_invite" ? "\u0627\u062D\u0641\u0638 \u062F\u0639\u0648\u0629 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" : "\u0627\u062D\u0641\u0638 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" })
             ] })
-          ] }) })
+          ] }) }), document.body)
         ] }),
         screen === "rulerLogin" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-panel cbi-form-screen", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BackButton, { onClick: action(backHome) }),
