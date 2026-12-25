@@ -12498,8 +12498,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var CELLS = 4;
   var W3 = 1240;
-  var CELL_X = 40;
-  var CELL_STEP = 270;
+  var CELL_X = 10;
+  var CELL_STEP = 300;
   var FLOOR = 238;
   function WallBase() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
@@ -12610,8 +12610,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M1000 58V47m0 11h8", stroke: "#2f6f9f", strokeWidth: "3", strokeLinecap: "round" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Door, { open: doorOpen, onClick: onDoor, label: "\u0627\u0631\u062C\u0639 \u0644\u0645\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644", plate: "\u0627\u0644\u0645\u0643\u062A\u0628" }),
       Array.from({ length: CELLS }, (_2, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Cell, { index: i, x: CELL_X + i * CELL_STEP, inmate: inmates[i], open: openCell === i || jailed && i === 0, onToggle: () => onCell(i) }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "120", y: "292", width: "210", height: "10", rx: "4", fill: "#8fb0c9" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M132 302v18m186-18v18", stroke: "#8fb0c9", strokeWidth: "5" })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "120", y: "318", width: "210", height: "10", rx: "4", fill: "#8fb0c9" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M132 328v10m186-10v10", stroke: "#8fb0c9", strokeWidth: "5" })
     ] });
   }
   function StationStage({ children }) {
@@ -15152,7 +15152,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             cloudBalanceRef.current = result.oms;
             setBalances((current) => ({ ...current, [id2]: result.oms }));
             setStatusMessage("\u0631\u0635\u064A\u062F\u0643 \u0627\u062A\u063A\u064A\u0631 \u0645\u0646 \u062C\u0647\u0627\u0632 \u062A\u0627\u0646\u064A\u060C \u062D\u062F\u062B\u0646\u0627\u0647 \u0639\u0644\u0649 \u0622\u062E\u0631 \u0631\u0642\u0645 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.");
+            return;
           }
+          setStatusMessage("\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0645\u0634 \u0645\u062A\u0627\u062D \u062F\u0644\u0648\u0642\u062A\u064A. \u0627\u0644\u0631\u0635\u064A\u062F \u0627\u062A\u063A\u064A\u0631 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0628\u0633 \u0648\u0645\u0634 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.");
         });
       }
     };
@@ -15423,6 +15425,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const target = cityCitizens.find((citizen) => citizen.id === rulerTargetId);
       if (!target || account?.kind !== "ruler") return;
       const serverTarget = rulerServer ? roster.find((entry) => entry.name === target.name && typeof entry.id === "number") : void 0;
+      if (!rulerServer) setStatusMessage("\u062D\u0627\u0643\u0645 \u062A\u062C\u0631\u064A\u0628\u064A: \u0627\u0644\u0625\u062C\u0631\u0627\u0621 \u062F\u0647 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0628\u0633\u060C \u0648\u0645\u0634 \u0647\u064A\u0648\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646.");
       if (rulerServer && serverTarget) {
         void cloudRulerAction(rulerServer.number, rulerServer.code, serverTarget.id, power).then((result) => {
           if (result.state !== "ok") {
@@ -16500,7 +16503,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         return;
       }
       const takenCodes = /* @__PURE__ */ new Set([...CITIZEN_ACCOUNTS.map((citizen) => citizen.code), ...registrations.map((entry) => entry.code)]);
-      const registration = { id: Date.now(), name: displayName, number: phone, code: makeCode(takenCodes), status: "pending", at: Date.now(), ...details };
+      const registration = { id: Date.now(), name: displayName, number: phone, code: makeCode(takenCodes), status: "pending", at: Date.now(), localOnly: true, ...details };
       setRegistrations((current) => [...current, registration]);
       setIssuedRegistration(registration);
       setRegFullName("");
@@ -16915,14 +16918,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-code-label", children: "\u0643\u0648\u062F\u0643 \u0627\u0644\u062E\u0627\u0635" }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { className: "cbi-code-value", dir: "ltr", children: issuedRegistration.code }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-code-line", children: "\u0627\u062D\u0641\u0638\u0647 \u0639\u0634\u0627\u0646 \u062A\u0633\u062C\u0644 \u0628\u064A\u0647" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-pending", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-code-pending", children: issuedRegistration.localOnly ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0637\u0644\u0628 \u0645\u0627 \u0648\u0635\u0644\u0634 \u0644\u0644\u062D\u0643\u0627\u0645" }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0645\u0634 \u0645\u062A\u0627\u062D \u062F\u0644\u0648\u0642\u062A\u064A\u060C \u0641\u0627\u0644\u0643\u0648\u062F \u062F\u0647 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0628\u0633. \u0627\u0644\u0637\u0644\u0628 \u0645\u0634 \u0647\u064A\u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645 \u0648\u0644\u0627 \u0647\u062A\u0642\u062F\u0631 \u062A\u0644\u0639\u0628 \u0644\u062D\u062F \u0645\u0627 \u062A\u0633\u062C\u0651\u0644 \u062A\u0627\u0646\u064A \u0648\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0634\u063A\u0627\u0644." })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u064A\u062A\u0645 \u0628\u062F\u0621 \u0627\u0644\u0644\u0639\u0628 \u0628\u0639\u062F \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0627\u0643\u0645" }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
                 "\u0637\u0644\u0628\u0643 \u0628\u0627\u0633\u0645 ",
                 issuedRegistration.name,
                 " \u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645\u060C \u0648\u0644\u0645\u0627 \u064A\u0648\u0627\u0641\u0642 \u062A\u0642\u062F\u0631 \u062A\u0644\u0639\u0628."
               ] })
-            ] }),
+            ] }) }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-actions", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => {
                 setScreen("citizenLogin");
