@@ -1,0 +1,117 @@
+{
+ "format": "cbi-art/1",
+ "room": "supermarket",
+ "cell": {
+  "w": 240,
+  "h": 260,
+  "baseline": 220,
+  "player_h": 180
+ },
+ "canvas": {
+  "w": 2100,
+  "h": 600,
+  "floor": 470
+ },
+ "layers": {
+  "far": {
+   "file": "../../assets/supermarket_far.png",
+   "w": 2100,
+   "h": 600
+  },
+  "mid": {
+   "file": "../../assets/supermarket_mid.png",
+   "w": 2100,
+   "h": 600
+  },
+  "near": {
+   "file": "../../assets/supermarket_near.png",
+   "w": 2100,
+   "h": 600
+  }
+ },
+ "anims": {
+  "eat": {
+   "file": "../../assets/sara_eat.png",
+   "frames": [
+    {
+     "index": 0,
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 260,
+     "art_h": 186,
+     "art_bottom": 220
+    }
+   ]
+  },
+  "idle": {
+   "file": "../../assets/sara_idle.png",
+   "frames": [
+    {
+     "index": 0,
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 260,
+     "art_h": 186,
+     "art_bottom": 220
+    }
+   ]
+  },
+  "sit": {
+   "file": "../../assets/sara_sit.png",
+   "frames": [
+    {
+     "index": 0,
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 260,
+     "art_h": 157,
+     "art_bottom": 221
+    }
+   ]
+  },
+  "walk": {
+   "file": "../../assets/sara_walk.png",
+   "frames": [
+    {
+     "index": 0,
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 260,
+     "art_h": 186,
+     "art_bottom": 220
+    },
+    {
+     "index": 1,
+     "x": 240,
+     "y": 0,
+     "w": 240,
+     "h": 260,
+     "art_h": 186,
+     "art_bottom": 220
+    },
+    {
+     "index": 2,
+     "x": 480,
+     "y": 0,
+     "w": 240,
+     "h": 260,
+     "art_h": 186,
+     "art_bottom": 220
+    },
+    {
+     "index": 3,
+     "x": 720,
+     "y": 0,
+     "w": 240,
+     "h": 260,
+     "art_h": 186,
+     "art_bottom": 220
+    }
+   ]
+  }
+ }
+}
