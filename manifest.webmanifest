@@ -4,10 +4,19 @@
   "description": "شارع مدينة CBI: امشِ، ادخل المباني، قابل المواطنين.",
   "lang": "ar",
   "dir": "rtl",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
   "orientation": "landscape",
+  "categories": [
+    "games",
+    "social"
+  ],
   "background_color": "#9ecde4",
   "theme_color": "#19324f",
   "icons": [
