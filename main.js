@@ -12940,7 +12940,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (result.state !== "ok") return result;
     const body = result.value;
     if (!body || body.error || typeof body.id !== "number") return { state: "no_match" };
-    return { state: "ok", value: { id: body.id, name: body.name || "", role: body.role || "citizen", approved: !!body.approved, oms: body.oms || 0 } };
+    return { state: "ok", value: { id: body.id, name: body.name || "", role: body.role || "citizen", approved: !!body.approved, oms: body.oms || 0, jailUntil: body.jail_until ?? null } };
   }
   async function cloudPending(rulerNumber, rulerCode) {
     const result = await rpc("cbi_pending", { p_number: rulerNumber, p_code: rulerCode });
@@ -12966,6 +12966,28 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const line = result.value;
     if (!line || line.error || typeof line.id !== "number") return { state: "error", message: line?.error || "not_sent" };
     return { state: "ok", value: line };
+  }
+  async function cloudRulerAction(number, code, id2, action) {
+    const result = await rpc("cbi_ruler_action", { p_number: number, p_code: code, p_id: id2, p_action: action });
+    if (result.state !== "ok") return result;
+    const body = result.value;
+    if (!body || body.error) return { state: "error", message: body?.error || "refused" };
+    return { state: "ok", value: { oms: body.oms, jail_until: body.jail_until ?? null } };
+  }
+  async function cloudMe(number, code) {
+    const result = await rpc("cbi_me", { p_number: number, p_code: code });
+    if (result.state !== "ok") return result;
+    const body = result.value;
+    if (!body || body.error) return { state: "error", message: body?.error || "no_match" };
+    return { state: "ok", value: { oms: body.oms || 0, jailUntil: body.jail_until ?? null } };
+  }
+  async function cloudSetBalance(number, code, expected, next) {
+    const result = await rpc("cbi_set_balance", { p_number: number, p_code: code, p_expected: expected, p_new: next });
+    if (result.state !== "ok") return result;
+    const body = result.value;
+    if (body?.error === "stale") return { state: "stale", oms: body.oms ?? 0 };
+    if (!body || body.error) return { state: "error", message: body?.error || "refused" };
+    return { state: "ok", value: { oms: body.oms ?? next } };
   }
 
   // src/photos/cbi-ruler-omar.webp
@@ -14853,6 +14875,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [sessionAuth, setSessionAuth] = (0, import_react33.useState)(null);
     const [announcementText, setAnnouncementText] = (0, import_react33.useState)("");
     const [statusMessage, setStatusMessage] = (0, import_react33.useState)("");
+    const cloudBalanceRef = (0, import_react33.useRef)(null);
+    const lastJailCheckRef = (0, import_react33.useRef)(0);
     const actionPulseRef = (0, import_react33.useRef)(0);
     (0, import_react33.useEffect)(() => {
       if (!statusMessage) return;
@@ -15092,15 +15116,41 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         musicTimerRef.current = null;
       }
     };
+    const checkServerJail = async () => {
+      if (!sessionAuth || !account || !account.id.startsWith("cloud-")) return;
+      if (Date.now() - lastJailCheckRef.current < 8e3) return;
+      lastJailCheckRef.current = Date.now();
+      const result = await cloudMe(sessionAuth.number, sessionAuth.code);
+      if (result.state !== "ok") return;
+      const until = result.value.jailUntil ? new Date(result.value.jailUntil).getTime() : 0;
+      if (until > Date.now()) setJailUntil((current) => ({ ...current, [account.id]: until }));
+    };
     const action = (handler) => () => {
       playSfx("click");
+      void checkServerJail();
       handler();
     };
     const defaultBalance = (id2) => id2.startsWith("ruler-") ? STARTING_RULER_OMS : STARTING_CITIZEN_OMS;
     const balanceFor = (id2) => id2.startsWith("ruler-") ? Number.POSITIVE_INFINITY : balances[id2] ?? defaultBalance(id2);
     const changeBalance = (id2, delta) => {
       if (id2.startsWith("ruler-")) return;
-      setBalances((current) => ({ ...current, [id2]: Math.max(0, (current[id2] ?? defaultBalance(id2)) + delta) }));
+      const next = Math.max(0, balanceFor(id2) + delta);
+      setBalances((current) => ({ ...current, [id2]: next }));
+      if (id2 === account?.id && id2.startsWith("cloud-") && sessionAuth) {
+        const expected = cloudBalanceRef.current;
+        if (expected === null) return;
+        void cloudSetBalance(sessionAuth.number, sessionAuth.code, expected, next).then((result) => {
+          if (result.state === "ok") {
+            cloudBalanceRef.current = result.value.oms;
+            return;
+          }
+          if (result.state === "stale") {
+            cloudBalanceRef.current = result.oms;
+            setBalances((current) => ({ ...current, [id2]: result.oms }));
+            setStatusMessage("\u0631\u0635\u064A\u062F\u0643 \u0627\u062A\u063A\u064A\u0631 \u0645\u0646 \u062C\u0647\u0627\u0632 \u062A\u0627\u0646\u064A\u060C \u062D\u062F\u062B\u0646\u0627\u0647 \u0639\u0644\u0649 \u0622\u062E\u0631 \u0631\u0642\u0645 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.");
+          }
+        });
+      }
     };
     const spendOMS = (id2, amount) => {
       if (id2.startsWith("ruler-")) return true;
@@ -15368,6 +15418,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const applyRulerPower = (power) => {
       const target = cityCitizens.find((citizen) => citizen.id === rulerTargetId);
       if (!target || account?.kind !== "ruler") return;
+      const serverTarget = rulerServer ? roster.find((entry) => entry.name === target.name && typeof entry.id === "number") : void 0;
+      if (rulerServer && serverTarget) {
+        void cloudRulerAction(rulerServer.number, rulerServer.code, serverTarget.id, power).then((result) => {
+          if (result.state !== "ok") {
+            setStatusMessage(result.state === "error" && /already_jailed/.test(result.message) ? "\u0627\u0644\u0645\u0648\u0627\u0637\u0646 \u062F\u0647 \u0641\u064A \u0627\u0644\u0632\u0646\u0632\u0627\u0646\u0629 \u0628\u0627\u0644\u0641\u0639\u0644." : "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0645\u0634 \u0645\u062A\u0627\u062D \u062F\u0644\u0648\u0642\u062A\u064A. \u0627\u0644\u0625\u062C\u0631\u0627\u0621 \u0645\u0627 \u0627\u062A\u0646\u0641\u0630\u0634.");
+            return;
+          }
+          if (typeof result.value.oms === "number") {
+            setBalances((current) => ({ ...current, [rulerTargetId]: result.value.oms }));
+          }
+          if (power === "jail") {
+            const until = result.value.jail_until ? new Date(result.value.jail_until).getTime() : Date.now() + RULER_JAIL_MINUTES * 6e4;
+            setJailUntil((current) => ({ ...current, [rulerTargetId]: until }));
+            setStatusMessage(`${target.name} \u062F\u0627\u062E\u0644 \u0632\u0646\u0632\u0627\u0646\u0629 \u0644\u0645\u062F\u0629 ${RULER_JAIL_MINUTES} \u062F\u0642\u0627\u064A\u0642.`);
+            setCitizenActionsOpen(false);
+            setJailInteriorOpen(true);
+          } else if (power === "fine") {
+            setStatusMessage(`\u062E\u0635\u0645 ${RULER_FINE_OMS} OMS \u0645\u0646 ${target.name}.`);
+          } else {
+            setStatusMessage(`\u0645\u0643\u0627\u0641\u0623\u0629 ${RULER_REWARD_OMS} OMS \u0648\u0635\u0644\u062A \u0625\u0644\u0649 ${target.name}.`);
+          }
+        });
+        return;
+      }
       if (power === "fine") {
         setBalances((current) => ({ ...current, [rulerTargetId]: Math.max(0, (current[rulerTargetId] ?? STARTING_CITIZEN_OMS) - RULER_FINE_OMS) }));
         setStatusMessage(`\u062E\u0635\u0645 ${RULER_FINE_OMS} OMS \u0645\u0646 ${target.name}.`);
@@ -15378,7 +15452,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           return;
         }
         setJailUntil((current) => ({ ...current, [rulerTargetId]: Date.now() + RULER_JAIL_MINUTES * 60 * 1e3 }));
-        setStatusMessage(`${target.name} \u062F\u0627\u062E\u0644 \u0632\u0646\u0632\u0627\u0646\u0629 \u0644\u0645\u062F\u0629 15 \u062F\u0642\u064A\u0642\u0629.`);
+        setStatusMessage(`${target.name} \u062F\u0627\u062E\u0644 \u0632\u0646\u0632\u0627\u0646\u0629 \u0644\u0645\u062F\u0629 ${RULER_JAIL_MINUTES} \u062F\u0642\u0627\u064A\u0642.`);
         setCitizenActionsOpen(false);
         setJailInteriorOpen(true);
       } else {
@@ -16287,13 +16361,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const number = normalizePhone(citizenNumber);
       const code = citizenCode.trim().toUpperCase();
       const cloud = await cloudLogin(number, code);
+      const cloudDown = cloud.state === "offline" || cloud.state === "error";
       if (cloud.state === "ok") void cloudClaimDevice(number, code, readDeviceId());
       if (cloud.state === "ok") {
         const player = cloud.value;
         const nextAccount2 = { id: `cloud-${player.id}`, name: player.name || "\u0645\u0648\u0627\u0637\u0646", kind: player.role === "ruler" ? "ruler" : "citizen" };
         setAccount(nextAccount2);
         setSessionAuth({ number, code });
-        setBalances((current) => ({ ...current, [nextAccount2.id]: current[nextAccount2.id] ?? (player.oms || STARTING_CITIZEN_OMS) }));
+        cloudBalanceRef.current = player.oms || 0;
+        setBalances((current) => ({ ...current, [nextAccount2.id]: player.oms || 0 }));
+        const jailedUntil = player.jailUntil ? new Date(player.jailUntil).getTime() : 0;
+        if (jailedUntil > Date.now()) setJailUntil((current) => ({ ...current, [nextAccount2.id]: jailedUntil }));
         setCloudWaiting(!player.approved);
         setRideMode("bicycle");
         setStatusMessage(player.approved ? "" : "\u0628\u0646\u062A\u0638\u0627\u0631 \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0627\u0643\u0645");
@@ -16319,7 +16397,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setRideMode("bicycle");
       if (savedAvatars.includes(nextAccount.id)) startAtHome(nextAccount);
       else setScreen("creator");
-      setStatusMessage("");
+      setStatusMessage(cloudDown ? "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0645\u0634 \u0645\u062A\u0627\u062D \u062F\u0644\u0648\u0642\u062A\u064A. \u062F\u062E\u0648\u0644\u0643 \u0645\u062D\u0644\u064A \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u0627\u0644\u062A\u0642\u062F\u0645 \u0645\u0634 \u0647\u064A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631." : "");
     };
     const quickPlayFight = () => {
       if (approvalBlocked()) return;
