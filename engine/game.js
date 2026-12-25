@@ -29,7 +29,7 @@
     sitBtn.textContent = ctl.wantSit ? "اقف" : "اقعد";
   });
 
-  function start(man) {
+  function start(man, base) {
     var W = man.canvas.w, H = man.canvas.h, FLOOR = man.canvas.floor;
     var CELL_W = man.cell.w, CELL_H = man.cell.h, BASE = man.cell.baseline;
     var animNames = Object.keys(man.anims || {});
@@ -40,8 +40,8 @@
 
     function preload() {
       var k;
-      for (k in man.layers) this.load.image("L_" + k, man.layers[k].file);
-      for (k in man.anims) this.load.image("A_" + k, man.anims[k].file);
+      for (k in man.layers) this.load.image("L_" + k, base + man.layers[k].file);
+      for (k in man.anims) this.load.image("A_" + k, base + man.anims[k].file);
     }
 
     function create() {
@@ -145,7 +145,12 @@
     });
   }
 
-  fetch("manifest.json", { cache: "no-store" })
+  var roomName = null;
+  try { roomName = new URLSearchParams(location.search).get("room"); } catch (e) {}
+  var manURL = roomName ? "rooms/" + roomName + "/manifest.json" : "manifest.json";
+  var manBase = manURL.replace(/[^/]*$/, "");
+
+  fetch(manURL, { cache: "no-store" })
     .then(function (r) {
       if (!r.ok) throw new Error("manifest.json " + r.status);
       return r.json();
@@ -155,7 +160,7 @@
         fail("المانيفست مفيهوش طبقات كفاية");
         return;
       }
-      start(man);
+      start(man, manBase);
     })
-    .catch(function (e) { fail("مش لاقي manifest.json جنب الصفحة — " + e.message); });
+    .catch(function (e) { fail("مش لاقي " + manURL + " — " + e.message); });
 })();
