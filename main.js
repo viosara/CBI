@@ -18431,7 +18431,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function RulerCitizenActionsPanel({ citizens, selectedId, onSelect, balances, jailedIds, status, onAction, onClose }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-ruler-action-backdrop", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-ruler-action-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-ruler-actions-title", children: [
+    return (0, import_react_dom.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-ruler-action-backdrop", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-ruler-action-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-ruler-actions-title", children: [
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0644\u0648\u062D\u0629 \u0627\u0644\u062D\u0627\u0643\u0645" }),
@@ -18461,7 +18461,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] })
       ] }),
       status && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-ruler-action-status", role: "status", children: status })
-    ] }) });
+    ] }) }), document.body);
   }
   function NeedMeter({ label, value }) {
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-need-meter", "aria-label": `${label}: ${value}%`, children: [
