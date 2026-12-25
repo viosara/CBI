@@ -14237,8 +14237,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         const wrapH = wrap.clientHeight;
         const aspect = wrapH > 0 ? wrapW / wrapH : STAGE_W / designH;
         const roomAspect = STAGE_W / designH;
-        const whole = aspect >= roomAspect * 1.35;
-        const s = whole ? Math.min(wrapW / STAGE_W, wrapH / designH) : Math.max(wrapW / STAGE_W, wrapH / designH);
+        const whole = true;
+        const s = Math.min(wrapW / STAGE_W, wrapH / designH);
         wrap.style.setProperty("--stage-scale", String(s > 0 ? s : 1));
         wrap.classList.toggle("is-whole", whole);
         const stage = wrap.firstElementChild;
@@ -14389,6 +14389,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "curtain curtain-right" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-palace-throne", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { className: "chair-label throne-label", children: "\u0639\u0645\u0631" }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "throne-back" }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { className: "throne-cushion" }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { className: "throne-front" }),
@@ -16787,6 +16788,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const gameCameraOffset = game ? Math.max(0, Math.min(GAME_WORLD_WIDTH - gameViewportWidth, game.playerX - Math.min(120, gameViewportWidth * 0.28))) : 0;
     const [homeCovered, setHomeCovered] = (0, import_react33.useState)(true);
     const pageRef = (0, import_react33.useRef)(null);
+    (0, import_react33.useEffect)(() => {
+      const blockMenu = (event) => event.preventDefault();
+      const blockSelectStart = (event) => {
+        const target = event.target;
+        if (target && target.closest("input, textarea")) return;
+        event.preventDefault();
+      };
+      document.addEventListener("contextmenu", blockMenu);
+      document.addEventListener("selectstart", blockSelectStart);
+      return () => {
+        document.removeEventListener("contextmenu", blockMenu);
+        document.removeEventListener("selectstart", blockSelectStart);
+      };
+    }, []);
     const anyRoomOpen = cityInteriorOpen || factoryInteriorOpen || palaceInteriorOpen || houseInteriorOpen || restaurantInteriorOpen || policeInteriorOpen || jailInteriorOpen;
     if (!hydrated) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("main", { className: "cbi-page", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { role: "status", children: "\u062C\u0627\u0631 \u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u2026" }) }) });
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
