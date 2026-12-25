@@ -12497,7 +12497,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var import_react30 = __toESM(require_react());
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var CELLS = 4;
-  var W3 = 760;
+  var W3 = 1240;
+  var CELL_X = 40;
+  var CELL_STEP = 270;
   var FLOOR = 238;
   function WallBase() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
@@ -12511,8 +12513,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function Door({ open, onClick, label, plate }) {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "660", y: "52", width: "80", height: "22", rx: "5", fill: "#2f6f9f" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "700", y: "68", textAnchor: "middle", fontSize: "12", fontWeight: "800", fill: "#ffffff", children: plate }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "1130", y: "52", width: "80", height: "22", rx: "5", fill: "#2f6f9f" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "1170", y: "68", textAnchor: "middle", fontSize: "12", fontWeight: "800", fill: "#ffffff", children: plate }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
         "g",
         {
@@ -12528,15 +12530,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             }
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "656", y: "80", width: "88", height: "160", rx: "4", fill: "#dbe9f3", stroke: "#7ba2bf", strokeWidth: "4" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "1126", y: "80", width: "88", height: "160", rx: "4", fill: "#dbe9f3", stroke: "#7ba2bf", strokeWidth: "4" }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { className: "cbi-police-door-leaf", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "664", y: "88", width: "72", height: "144", rx: "3", fill: "#3a6f9c", stroke: "#2a567b", strokeWidth: "2" }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "676", y: "102", width: "48", height: "52", rx: "4", fill: "#d6e8f4", stroke: "#2a567b", strokeWidth: "2" }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M700 102v52", stroke: "#2a567b", strokeWidth: "2" }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "676", y: "172", width: "48", height: "34", rx: "3", fill: "#356590" }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "730", cy: "162", r: "4.6", fill: "#f3d27c", stroke: "#a9843a", strokeWidth: "1.5" })
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "1134", y: "88", width: "72", height: "144", rx: "3", fill: "#3a6f9c", stroke: "#2a567b", strokeWidth: "2" }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "1146", y: "102", width: "48", height: "52", rx: "4", fill: "#d6e8f4", stroke: "#2a567b", strokeWidth: "2" }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M1170 102v52", stroke: "#2a567b", strokeWidth: "2" }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "1146", y: "172", width: "48", height: "34", rx: "3", fill: "#356590" }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "1200", cy: "162", r: "4.6", fill: "#f3d27c", stroke: "#a9843a", strokeWidth: "1.5" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "700", y: "256", textAnchor: "middle", fontSize: "10", fontWeight: "700", fill: "#2f6f9f", children: open ? "\u0627\u0644\u0628\u0627\u0628 \u0645\u0641\u062A\u0648\u062D" : "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0628\u0627\u0628" })
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "1170", y: "256", textAnchor: "middle", fontSize: "10", fontWeight: "700", fill: "#2f6f9f", children: open ? "\u0627\u0644\u0628\u0627\u0628 \u0645\u0641\u062A\u0648\u062D" : "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0628\u0627\u0628" })
           ]
         }
       )
@@ -12599,17 +12601,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       inmate && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: x2 + 73, y: "262", textAnchor: "middle", fontSize: "11", fontWeight: "700", fill: "#2f5f88", children: inmate.name })
     ] });
   }
-  function PrisonRoom({ inmates, openCell, onCell, doorOpen, onDoor }) {
+  function PrisonRoom({ inmates, openCell, onCell, doorOpen, onDoor, jailed = false }) {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("svg", { viewBox: `0 0 ${W3} 340`, preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(WallBase, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "250", y: "34", width: "150", height: "42", rx: "8", fill: "#2f6f9f" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "325", y: "62", textAnchor: "middle", fontSize: "17", fontWeight: "800", fill: "#ffffff", children: "\u0627\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "562", cy: "58", r: "19", fill: "#ffffff", stroke: "#7ba2bf", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M562 58V47m0 11h8", stroke: "#2f6f9f", strokeWidth: "3", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "545", y: "34", width: "150", height: "42", rx: "8", fill: "#2f6f9f" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "620", y: "62", textAnchor: "middle", fontSize: "17", fontWeight: "800", fill: "#ffffff", children: "\u0627\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "1000", cy: "58", r: "19", fill: "#ffffff", stroke: "#7ba2bf", strokeWidth: "3" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M1000 58V47m0 11h8", stroke: "#2f6f9f", strokeWidth: "3", strokeLinecap: "round" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Door, { open: doorOpen, onClick: onDoor, label: "\u0627\u0631\u062C\u0639 \u0644\u0645\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644", plate: "\u0627\u0644\u0645\u0643\u062A\u0628" }),
-      Array.from({ length: CELLS }, (_2, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Cell, { index: i, x: 20 + i * 155, inmate: inmates[i], open: openCell === i, onToggle: () => onCell(i) }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "60", y: "292", width: "150", height: "10", rx: "4", fill: "#8fb0c9" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M72 302v18m126-18v18", stroke: "#8fb0c9", strokeWidth: "5" })
+      Array.from({ length: CELLS }, (_2, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Cell, { index: i, x: CELL_X + i * CELL_STEP, inmate: inmates[i], open: openCell === i || jailed && i === 0, onToggle: () => onCell(i) }, i)),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "120", y: "292", width: "210", height: "10", rx: "4", fill: "#8fb0c9" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M132 302v18m186-18v18", stroke: "#8fb0c9", strokeWidth: "5" })
     ] });
   }
   function StationStage({ children }) {
@@ -12689,11 +12691,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] })
     ] });
   }
-  function PoliceStationInterior({ inmates, canExit, initialRoom, onExit, playerNode }) {
+  function PoliceStationInterior({ inmates, canExit, initialRoom, onExit, playerNode, jailed = false }) {
     const [room, setRoom] = (0, import_react30.useState)(initialRoom);
     const [doorOpen, setDoorOpen] = (0, import_react30.useState)(false);
     const [openCell, setOpenCell] = (0, import_react30.useState)(null);
-    const [pos, setPos] = (0, import_react30.useState)({ x: 26, y: 80 });
+    const JAIL_CELL_POS = { x: 9, y: 78 };
+    const [pos, setPos] = (0, import_react30.useState)(jailed ? JAIL_CELL_POS : { x: 26, y: 80 });
     const [moving, setMoving] = (0, import_react30.useState)(false);
     const walkTimer = (0, import_react30.useRef)(void 0);
     const isOffice = room === "office";
@@ -12703,10 +12706,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       window.setTimeout(() => {
         setRoom(isOffice ? "prison" : "office");
         setDoorOpen(false);
-        setPos({ x: 26, y: 80 });
+        setPos(jailed ? JAIL_CELL_POS : { x: 26, y: 80 });
       }, 620);
     };
     const walk = (dx, dy) => {
+      if (jailed) return;
       const nx = Math.max(6, Math.min(94, pos.x + dx * 6));
       const ny = Math.max(58, Math.min(90, pos.y + dy * 5));
       setPos({ x: nx, y: ny });
@@ -12733,8 +12737,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(StationStage, { children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `cbi-police-room-v2 ${isOffice ? "room-office" : "room-prison"}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "cbi-police-art", children: isOffice ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(OfficeRoomCss, { doorOpen, onDoor: goThroughDoor }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PrisonRoom, { inmates, openCell, onCell: (i) => setOpenCell((current) => current === i ? null : i), doorOpen, onDoor: goThroughDoor }) }),
-        playerNode && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: `cbi-police-player${moving ? " is-walking" : ""}`, style: { left: `${pos.x}%`, top: `${pos.y}%` }, "aria-label": "\u0634\u062E\u0635\u064A\u062A\u0643 \u0641\u064A \u0627\u0644\u0642\u0633\u0645", children: playerNode }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "cbi-police-art", children: isOffice ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(OfficeRoomCss, { doorOpen, onDoor: goThroughDoor }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PrisonRoom, { inmates, openCell, onCell: (i) => setOpenCell((current) => current === i ? null : i), jailed, doorOpen, onDoor: goThroughDoor }) }),
+        playerNode && !jailed && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: `cbi-police-player${moving ? " is-walking" : ""}`, style: { left: `${pos.x}%`, top: `${pos.y}%` }, "aria-label": "\u0634\u062E\u0635\u064A\u062A\u0643 \u0641\u064A \u0627\u0644\u0642\u0633\u0645", children: playerNode }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("nav", { className: "cbi-store-controls cbi-police-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u0641\u064A \u0627\u0644\u0642\u0633\u0645", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0627\u0645\u0634 \u0641\u064A \u0627\u0644\u0642\u0633\u0645" }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
@@ -17705,10 +17709,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             setRestaurantInteriorOpen(false);
             setStatusMessage("");
           }, onWalk: walkInsideRestaurant, onBuy: () => buyStoreGood("meal", 15), onShift: () => startShift(account.id, "restaurant") }),
-          (policeInteriorOpen || jailInteriorOpen) && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PoliceStationInterior, { inmates: activeJailedCitizens.map((citizen) => {
-            const jailedProfile = cityAvatarProfile(citizen.id, citizen.name, profiles, pets);
-            return { id: citizen.id, name: citizen.name, skinTone: jailedProfile.skinTone, hairColor: jailedProfile.hairColor, clothesColor: jailedProfile.clothesColor, until: jailUntil[citizen.id] || Date.now() };
-          }), canExit: jailSeconds === 0, initialRoom: jailInteriorOpen ? "prison" : "office", onExit: () => {
+          (policeInteriorOpen || jailInteriorOpen) && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PoliceStationInterior, { inmates: [
+            ...jailInteriorOpen && jailSeconds > 0 && account ? (() => {
+              const own = cityAvatarProfile(account.id, account.name, profiles, pets);
+              return [{ id: account.id, name: account.name, skinTone: own.skinTone, hairColor: own.hairColor, clothesColor: own.clothesColor, until: currentJailUntil || Date.now() }];
+            })() : [],
+            ...activeJailedCitizens.map((citizen) => {
+              const jailedProfile = cityAvatarProfile(citizen.id, citizen.name, profiles, pets);
+              return { id: citizen.id, name: citizen.name, skinTone: jailedProfile.skinTone, hairColor: jailedProfile.hairColor, clothesColor: jailedProfile.clothesColor, until: jailUntil[citizen.id] || Date.now() };
+            })
+          ], canExit: jailSeconds === 0, jailed: jailInteriorOpen && jailSeconds > 0, initialRoom: jailInteriorOpen ? "prison" : "office", onExit: () => {
             setPoliceInteriorOpen(false);
             setJailInteriorOpen(false);
             setStatusMessage(jailInteriorOpen ? "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0633\u062C\u0646 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639." : "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0642\u0633\u0645 \u0627\u0644\u0634\u0631\u0637\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
