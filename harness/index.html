@@ -240,6 +240,7 @@ async function acceptFiles(files){
 
 /* ---------- status + report ---------- */
 const REQUIRED={far:true,mid:true,near:false,shadow:false};
+const UPRIGHT=["idle","walk","run"];   // only upright poses must be 180 tall
 function layerState(slot){
   const L=state.layers[slot];
   if(!L) return {cls:"none",txt:"مش موجودة",en:"absent",ok:false};
@@ -261,7 +262,7 @@ function animState(a){
   const ar=[], en=[];
   if(h!==CELL_H){ar.push("ارتفاع الشيت مش "+iso(CELL_H)+"، لقيت "+iso(h)); en.push("sheet height "+h+" (need "+CELL_H+")");}
   if(w%CELL_W!==0){ar.push("العرض مش مضاعف "+iso(CELL_W)+"، لقيت "+iso(w)); en.push("width "+w+" not a multiple of "+CELL_W);}
-  if(hMin<PLAYER_H-15||hMax>PLAYER_H+15){ar.push("الطول مش "+iso(PLAYER_H)+"، لقيت "+iso(hMin+"–"+hMax)); en.push("character height "+hMin+"-"+hMax+" (need ~"+PLAYER_H+")");}
+  if(UPRIGHT.indexOf(a)>=0 && (hMin<PLAYER_H-15||hMax>PLAYER_H+15)){ar.push("الطول مش "+iso(PLAYER_H)+"، لقيت "+iso(hMin+"–"+hMax)); en.push("character height "+hMin+"-"+hMax+" (need ~"+PLAYER_H+")");}
   if(bMax-bMin>8){ar.push("الأرضية بتتحرك "+iso(Math.round(bMax-bMin)+"px")+" بين الصور"); en.push("baseline jumps "+(bMax-bMin)+"px");}
   if(ar.length) return {cls:"warn",txt:iso(m.cells)+" صورة · "+ar.join(" · "),
                         en:m.cells+"f: "+en.join("; "),ok:false};
