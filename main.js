@@ -12499,19 +12499,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var CELLS = 4;
   var W3 = 760;
   var FLOOR = 238;
-  function AirCon({ x: x2 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { transform: `translate(${x2} 0)`, className: "cbi-police-ac", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "0", y: "28", width: "146", height: "58", rx: "10", fill: "#ffffff", stroke: "#9dbad0", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "0", y: "28", width: "146", height: "11", rx: "5", fill: "#e3eef7" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "12", y: "72", width: "122", height: "9", rx: "4", fill: "#cfe2f0" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M14 60h118", stroke: "#e6eff6", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "96", y: "41", width: "38", height: "13", rx: "3", fill: "#eef5fa", stroke: "#c2d6e4", strokeWidth: "1.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "115", y: "51", textAnchor: "middle", fontSize: "9", fontWeight: "800", fill: "#3c7fa8", children: "24" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "22", cy: "46", r: "3.6", fill: "#3cb371" }),
-      Array.from({ length: 14 }, (_2, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: `M${16 + i * 8} 62v7`, stroke: "#dbe8f1", strokeWidth: "2.5", strokeLinecap: "round" }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { className: "cbi-police-ac-air", d: "M26 92c-7 9 7 13 0 22m28-22c-7 9 7 13 0 22m28-22c-7 9 7 13 0 22", fill: "none", stroke: "#9fd0ea", strokeWidth: "3.4", strokeLinecap: "round", opacity: ".5" })
-    ] });
-  }
   function WallBase() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { width: W3, height: "340", fill: "#eef4f9" }),
@@ -12553,78 +12540,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         }
       )
-    ] });
-  }
-  function OfficeRoom({ doorOpen, onDoor }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("svg", { viewBox: `0 0 ${W3} 340`, preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(WallBase, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "38", y: "42", width: "164", height: "108", rx: "5", fill: "#eaf4fb", stroke: "#9cb8cd", strokeWidth: "4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "48", y: "52", width: "144", height: "88", fill: "#bfe0f4" }),
-      Array.from({ length: 6 }, (_2, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "48", y: 54 + i * 14, width: "144", height: "7", fill: "#f7fbfe", opacity: ".92" }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M120 52v88", stroke: "#9cb8cd", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "34", y: "150", width: "172", height: "9", rx: "3", fill: "#c9d9e6" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "248", y: "34", width: "150", height: "42", rx: "8", fill: "#2f6f9f" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "323", y: "62", textAnchor: "middle", fontSize: "17", fontWeight: "800", fill: "#ffffff", children: "\u0642\u0633\u0645 \u0634\u0631\u0637\u0629 CBI" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AirCon, { x: 428 }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "436", y: "102", width: "104", height: "58", rx: "4", fill: "#e6eef5", stroke: "#8fb0c9", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "444", y: "110", width: "28", height: "34", rx: "2", fill: "#ffffff", stroke: "#b6cbdb", strokeWidth: "1.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "478", y: "110", width: "28", height: "24", rx: "2", fill: "#ffffff", stroke: "#b6cbdb", strokeWidth: "1.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "510", y: "110", width: "24", height: "34", rx: "2", fill: "#ffffff", stroke: "#b6cbdb", strokeWidth: "1.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M448 120h20m-20 8h20m-20 8h14m8-8h20m-20 8h14m12-8h18m-18 8h12", stroke: "#9cb8cd", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "634", cy: "124", r: "19", fill: "#ffffff", stroke: "#7ba2bf", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M634 124v-11m0 11h8", stroke: "#2f6f9f", strokeWidth: "3", strokeLinecap: "round" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Door, { open: doorOpen, onClick: onDoor, label: "\u0627\u0641\u062A\u062D \u0627\u0644\u0628\u0627\u0628 \u0644\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A", plate: "\u0627\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "24", y: "176", width: "76", height: "92", rx: "4", fill: "#e6eef5", stroke: "#8fb0c9", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "32", y: "186", width: "60", height: "24", rx: "3", fill: "#ffffff", stroke: "#9cb8cd", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "32", y: "216", width: "60", height: "24", rx: "3", fill: "#ffffff", stroke: "#9cb8cd", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "32", y: "246", width: "60", height: "16", rx: "3", fill: "#ffffff", stroke: "#9cb8cd", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M54 198h16M54 228h16M54 254h16", stroke: "#2f6f9f", strokeWidth: "3", strokeLinecap: "round" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M124 268h30l-5-30h-20z", fill: "#c8d9e7", stroke: "#8fb0c9", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M139 238c0-18-16-22-20-38 16 2 24 14 24 26m-4 12c2-20 18-24 22-40 2 18-6 32-18 40", fill: "#5f9e77", stroke: "#4a8360", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "176", y: "194", width: "294", height: "15", rx: "4", fill: "#f7fbfe", stroke: "#8fb0c9", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "184", y: "209", width: "278", height: "78", rx: "3", fill: "#3a6f9c", stroke: "#2a567b", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "194", y: "217", width: "150", height: "62", rx: "4", fill: "#356590" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "200", y: "223", width: "138", height: "17", rx: "3", fill: "#2f5f88", stroke: "#264e70", strokeWidth: "1.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "200", y: "245", width: "138", height: "17", rx: "3", fill: "#2f5f88", stroke: "#264e70", strokeWidth: "1.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M254 231h30M254 253h30", stroke: "#a8c8dd", strokeWidth: "3.5", strokeLinecap: "round" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "194", y: "266", width: "150", height: "13", rx: "3", fill: "#2a567b" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "356", y: "219", width: "94", height: "26", rx: "4", fill: "#2f5f88", stroke: "#264e70", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "356", y: "251", width: "94", height: "26", rx: "4", fill: "#2f5f88", stroke: "#264e70", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M388 232h32M388 264h32", stroke: "#a8c8dd", strokeWidth: "4", strokeLinecap: "round" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "200", y: "146", width: "76", height: "48", rx: "4", fill: "#2b3d4a", stroke: "#1d2b35", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "231", y: "194", width: "14", height: "6", fill: "#2b3d4a" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "218", y: "190", width: "40", height: "6", rx: "2", fill: "#22313b" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "288", y: "182", width: "36", height: "12", rx: "2", fill: "#ffffff", stroke: "#9cb8cd", strokeWidth: "2", transform: "rotate(-4 306 188)" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "430", y: "178", width: "26", height: "16", rx: "3", fill: "#2b3d4a" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M434 182h18", stroke: "#8fb0c9", strokeWidth: "3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "304", y: "186", width: "72", height: "8", rx: "2", fill: "#ffffff", stroke: "#9cb8cd", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("text", { x: "340", y: "193", textAnchor: "middle", fontSize: "7", fontWeight: "700", fill: "#2f6f9f", children: "\u0627\u0633\u062A\u0642\u0628\u0627\u0644" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { transform: "translate(486 0)", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "1", y: "190", width: "34", height: "48", rx: "10", fill: "#3a6f9c", stroke: "#2a567b", strokeWidth: "3" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "7", y: "196", width: "22", height: "34", rx: "6", fill: "#4a7fa8" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "-3", y: "236", width: "42", height: "12", rx: "5", fill: "#2f5f88", stroke: "#264e70", strokeWidth: "2" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M18 248v12", stroke: "#2a567b", strokeWidth: "5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M4 264h28M8 270h20", stroke: "#2a567b", strokeWidth: "4", strokeLinecap: "round" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "4", cy: "252", r: "2.4", fill: "#264e70" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "32", cy: "252", r: "2.4", fill: "#264e70" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { transform: "translate(566 0)", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "0", cy: "156", r: "16", fill: "#e8b892" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M-16 148c2-11 9-15 16-15s14 4 16 15z", fill: "#2f6f9f" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "-8", y: "144", width: "16", height: "4", rx: "2", fill: "#f3d27c" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "-6", cy: "158", r: "1.8", fill: "#3a2b23" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "6", cy: "158", r: "1.8", fill: "#3a2b23" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "-17", y: "172", width: "34", height: "62", rx: "8", fill: "#2f6f9f", stroke: "#2a567b", strokeWidth: "2" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "-17", y: "172", width: "34", height: "11", rx: "4", fill: "#255a85" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "-5", y: "187", width: "10", height: "13", rx: "2", fill: "#f3d27c" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "-26", y: "178", width: "11", height: "26", rx: "4", fill: "#2f6f9f", stroke: "#2a567b", strokeWidth: "2" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "15", y: "178", width: "11", height: "26", rx: "4", fill: "#2f6f9f", stroke: "#2a567b", strokeWidth: "2" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "-20.5", cy: "207", r: "5", fill: "#e8b892" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "20.5", cy: "207", r: "5", fill: "#e8b892" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M-11 234v32m22-32v32", stroke: "#254a68", strokeWidth: "10", strokeLinecap: "round" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M-17 266h13v6h-13zm21 0h13v6h-13z", fill: "#20374a" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "196", y: "292", width: "300", height: "34", rx: "16", fill: "#dbe9f3", stroke: "#b6c9da", strokeWidth: "3" })
     ] });
   }
   function CellFigure({ x: x2, skinTone, hairColor, clothesColor }) {
@@ -12697,10 +12612,90 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M72 302v18m126-18v18", stroke: "#8fb0c9", strokeWidth: "5" })
     ] });
   }
-  function PoliceStationInterior({ inmates, canExit, initialRoom, onExit }) {
+  function StationStage({ children }) {
+    const ref = (0, import_react30.useRef)(null);
+    (0, import_react30.useEffect)(() => {
+      const wrap = ref.current;
+      if (!wrap) return;
+      const fit2 = () => {
+        const s = Math.max(0.1, wrap.clientWidth / 1334);
+        wrap.style.setProperty("--stage-scale", String(s));
+        const stage = wrap.firstElementChild;
+        if (stage) {
+          const designH = Math.min(880, Math.max(200, Math.round(wrap.clientHeight / s)));
+          stage.style.height = `${designH}px`;
+          stage.style.setProperty("--room-h", `${designH}px`);
+          stage.style.transformOrigin = "50% 100%";
+        }
+      };
+      fit2();
+      const ro2 = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit2) : null;
+      ro2?.observe(wrap);
+      window.addEventListener("resize", fit2);
+      return () => {
+        ro2?.disconnect();
+        window.removeEventListener("resize", fit2);
+      };
+    }, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "cbi-stage-wrap", ref, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "cbi-palace-stage cbi-police-stage", children }) });
+  }
+  function OfficeRoomCss({ doorOpen, onDoor }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "po-room po-office", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "po-wall", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "po-window", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {})
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "po-sign", children: "\u0642\u0633\u0645 \u0634\u0631\u0637\u0629 CBI" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "po-ac", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", {})
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "po-board", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {})
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "po-clock", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: `po-door${doorOpen ? " is-open" : ""}`, onClick: onDoor, "aria-label": "\u0627\u0641\u062A\u062D \u0627\u0644\u0628\u0627\u0628 \u0644\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "po-door-leaf", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", {})
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("em", { children: doorOpen ? "\u0627\u0644\u0628\u0627\u0628 \u0645\u0641\u062A\u0648\u062D" : "\u0627\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "po-floor", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "po-cabinet", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {})
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "po-plant", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", {})
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "po-desk", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { className: "po-monitor" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { className: "po-papers" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "po-plate", children: "\u0627\u0633\u062A\u0642\u0628\u0627\u0644" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { className: "po-phone" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "po-officer", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { className: "po-officer-head" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "po-officer-body" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "po-chair" })
+      ] })
+    ] });
+  }
+  function PoliceStationInterior({ inmates, canExit, initialRoom, onExit, playerNode }) {
     const [room, setRoom] = (0, import_react30.useState)(initialRoom);
     const [doorOpen, setDoorOpen] = (0, import_react30.useState)(false);
     const [openCell, setOpenCell] = (0, import_react30.useState)(null);
+    const [pos, setPos] = (0, import_react30.useState)({ x: 26, y: 80 });
+    const [moving, setMoving] = (0, import_react30.useState)(false);
+    const walkTimer = (0, import_react30.useRef)(void 0);
     const isOffice = room === "office";
     const goThroughDoor = () => {
       if (doorOpen) return;
@@ -12708,7 +12703,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       window.setTimeout(() => {
         setRoom(isOffice ? "prison" : "office");
         setDoorOpen(false);
+        setPos({ x: 26, y: 80 });
       }, 620);
+    };
+    const walk = (dx, dy) => {
+      const nx = Math.max(6, Math.min(94, pos.x + dx * 6));
+      const ny = Math.max(58, Math.min(90, pos.y + dy * 5));
+      setPos({ x: nx, y: ny });
+      setMoving(true);
+      window.clearTimeout(walkTimer.current);
+      walkTimer.current = window.setTimeout(() => setMoving(false), 220);
+      if (nx >= 86) goThroughDoor();
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "cbi-police-station", role: "dialog", "aria-modal": "true", "aria-label": isOffice ? "\u0645\u0643\u062A\u0628 \u0627\u0644\u0634\u0631\u0637\u0629" : "\u0632\u0646\u0632\u0627\u0646\u0627\u062A \u0627\u0644\u0633\u062C\u0646", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("header", { className: "cbi-police-header", children: [
@@ -12727,7 +12732,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           CELLS
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: `cbi-police-room ${isOffice ? "room-office" : "room-prison"}`, children: isOffice ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(OfficeRoom, { doorOpen, onDoor: goThroughDoor }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PrisonRoom, { inmates, openCell, onCell: (i) => setOpenCell((current) => current === i ? null : i), doorOpen, onDoor: goThroughDoor }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(StationStage, { children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `cbi-police-room-v2 ${isOffice ? "room-office" : "room-prison"}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "cbi-police-art", children: isOffice ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(OfficeRoomCss, { doorOpen, onDoor: goThroughDoor }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PrisonRoom, { inmates, openCell, onCell: (i) => setOpenCell((current) => current === i ? null : i), doorOpen, onDoor: goThroughDoor }) }),
+        playerNode && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: `cbi-police-player${moving ? " is-walking" : ""}`, style: { left: `${pos.x}%`, top: `${pos.y}%` }, "aria-label": "\u0634\u062E\u0635\u064A\u062A\u0643 \u0641\u064A \u0627\u0644\u0642\u0633\u0645", children: playerNode }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("nav", { className: "cbi-store-controls cbi-police-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u0641\u064A \u0627\u0644\u0642\u0633\u0645", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0627\u0645\u0634 \u0641\u064A \u0627\u0644\u0642\u0633\u0645" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0639\u0644\u0649", onClick: () => walk(0, -1), children: "\u25B2" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0633\u0627\u0631", onClick: () => walk(-1, 0), children: "\u25C0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0644\u064A\u0645\u064A\u0646", onClick: () => walk(1, 0), children: "\u25B6" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", "aria-label": "\u0627\u0645\u0634 \u0644\u0623\u0633\u0641\u0644", onClick: () => walk(0, 1), children: "\u25BC" })
+          ] })
+        ] })
+      ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "cbi-police-hint", role: "status", children: isOffice ? "\u0645\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644: \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0628\u0627\u0628 \u0627\u0644\u064A\u0645\u064A\u0646 \u062A\u0631\u0648\u062D \u0644\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A." : openCell === null ? "\u0643\u0644 \u0632\u0646\u0632\u0627\u0646\u0629 \u0644\u064A\u0647\u0627 \u0628\u0627\u0628 \u2014 \u062F\u0648\u0633 \u0639\u0644\u064A\u0647 \u064A\u062A\u0641\u062A\u062D." : `\u0628\u0627\u0628 \u0632\u0646\u0632\u0627\u0646\u0629 ${openCell + 1} \u0645\u0641\u062A\u0648\u062D. \u062F\u0648\u0633 \u0639\u0644\u064A\u0647 \u062A\u0627\u0646\u064A \u064A\u062A\u0642\u0641\u0644.` })
     ] });
   }
@@ -14171,16 +14188,26 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   var STAGE_W = 1334;
   var STAGE_H = 750;
-  function RoomStage({ children }) {
+  function RoomStage({ children, designH = STAGE_H }) {
     const ref = (0, import_react33.useRef)(null);
     (0, import_react33.useEffect)(() => {
       const wrap = ref.current;
       if (!wrap) return;
       const fit2 = () => {
-        const s = Math.max(wrap.clientWidth / STAGE_W, wrap.clientHeight / STAGE_H);
+        const wrapW = wrap.clientWidth;
+        const wrapH = wrap.clientHeight;
+        const aspect = wrapH > 0 ? wrapW / wrapH : STAGE_W / designH;
+        const roomAspect = STAGE_W / designH;
+        const whole = aspect >= roomAspect * 1.35;
+        const s = whole ? Math.min(wrapW / STAGE_W, wrapH / designH) : Math.max(wrapW / STAGE_W, wrapH / designH);
         wrap.style.setProperty("--stage-scale", String(s > 0 ? s : 1));
+        wrap.classList.toggle("is-whole", whole);
         const stage = wrap.firstElementChild;
-        if (stage) stage.style.transformOrigin = "50% 100%";
+        if (stage) {
+          stage.style.height = `${designH}px`;
+          stage.style.setProperty("--room-h", `${designH}px`);
+          stage.style.transformOrigin = "50% 100%";
+        }
       };
       fit2();
       const ro2 = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit2) : null;
@@ -14258,7 +14285,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "exit-button", onClick: onExit, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-hall-scene", children: [
+      notice && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-palace-notice", role: "status", children: notice }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { designH: 380, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-hall-scene", children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-hall-wall", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-palace-window window-one", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
@@ -14419,8 +14447,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ] }),
             chatNote && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-chat-note", children: chatNote })
           ] })
-        ] }),
-        notice && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-palace-notice", role: "status", children: notice })
+        ] })
       ] }) })
     ] });
   }
@@ -14452,7 +14479,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-palace-header-actions", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", onClick: onBack, children: "\u0627\u0644\u0639\u0648\u062F\u0629 \u0625\u0644\u0649 \u0627\u0644\u0642\u0627\u0639\u0629" }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-corridor-scene", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { designH: 380, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-corridor-scene", children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-corridor-wall", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-palace-corridor-window window-left", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
@@ -14533,7 +14560,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", onClick: onBack, children: "\u0627\u0644\u0639\u0648\u062F\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0645\u0631" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-palace-bedroom-scene palette-${details.palette}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { designH: 380, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `cbi-palace-bedroom-scene palette-${details.palette}`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-bedroom-wall", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-bedroom-wainscot", "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-bedroom-window", children: [
@@ -14831,6 +14858,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!statusMessage) return;
       actionPulseRef.current += 1;
       document.documentElement.dataset.cbiPulse = actionPulseRef.current % 2 ? "a" : "b";
+      const clearNotice = window.setTimeout(() => setStatusMessage(""), 7e3);
+      return () => window.clearTimeout(clearNotice);
     }, [statusMessage]);
     const [resetArmed, setResetArmed] = (0, import_react33.useState)(false);
     const [game, setGame] = (0, import_react33.useState)(null);
@@ -15190,6 +15219,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (place === "palace") {
         if (account.kind !== "ruler" && !visitRequests.some((request) => request.visitorId === account.id && request.ownerId === "palace" && request.status === "approved")) {
           requestVisit("palace", "\u062D\u0643\u0627\u0645 \u0627\u0644\u062F\u0648\u0644\u0629", "\u0627\u0644\u0642\u0635\u0631");
+          setSelectedCityPlace("palace");
           return;
         }
         openPalaceHall();
@@ -16931,6 +16961,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-small-note", children: "\u0634\u062E\u0635\u064A\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0639 \u0628\u0627\u0642\u064A \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062F\u064A\u0646\u0629." })
         ] }),
         screen === "city" && account && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-screen cbi-stories-city", "aria-label": "\u0645\u062F\u064A\u0646\u0629 CBI", children: [
+          account.kind !== "ruler" && visitRequests.some((request) => request.visitorId === account.id && request.ownerId === "palace") && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-demo-notice cbi-waiting-notice cbi-palace-wait-note", role: "status", children: "\u0627\u0644\u0642\u0635\u0631 \u0644\u0644\u062D\u0643\u0627\u0645 \u0641\u0642\u0637. \u0637\u0644\u0628 \u0632\u064A\u0627\u0631\u062A\u0643 \u0627\u062A\u0633\u062C\u0644 \u0648\u0645\u0633\u062A\u0646\u064A \u062D\u0627\u0643\u0645 \u064A\u0648\u0627\u0641\u0642 \u0639\u0644\u064A\u0647 \u0645\u0646 \u062C\u0647\u0627\u0632\u0647\u060C \u0648\u0644\u062D\u062F \u0645\u0627 \u064A\u0648\u0627\u0641\u0642 \u0627\u0644\u0642\u0635\u0631 \u0645\u0642\u0641\u0648\u0644 \u0639\u0644\u064A\u0643." }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-turn-device-screen", role: "status", "aria-live": "polite", "aria-labelledby": "cbi-turn-device-title", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-turn-device-card", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-turn-device-brand", children: "CBI \xB7 \u0634\u0627\u0631\u0639 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-turn-device-art", "aria-hidden": "true", children: [
@@ -17234,7 +17265,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 setStoreBasket({});
               }, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-scene", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { designH: 380, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-scene", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-store-backwall", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0633\u0648\u0642 \u0627\u0644\u0645\u0631\u0643\u0632\u064A" }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0637\u0627\u0632\u062C \u0643\u0644 \u064A\u0648\u0645" }),
@@ -17340,7 +17371,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 setStatusMessage("\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0645\u0635\u0646\u0639 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
               }, children: "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-room", children: [
+            statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-status cbi-room-notice", role: "status", children: statusMessage }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { designH: 380, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-room", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-factory-room-wall", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-window window-a" }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-window window-b" }),
@@ -17396,9 +17428,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-worker worker-indomie", role: "img", "aria-label": "Indomie line worker", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: FACTORY_WORKER_PROFILES[1], className: "cbi-factory-worker-avatar" }) }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-worker worker-pepsi", role: "img", "aria-label": "Pepsi line worker", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: FACTORY_WORKER_PROFILES[0], className: "cbi-factory-worker-avatar" }) }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-floor-mark", "aria-hidden": "true" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: `cbi-factory-room-player${factoryWalkMoving ? " is-walking" : ""}`, style: { left: `${factoryWalkerPosition.x}%`, top: `${factoryWalkerPosition.y}%`, ...walkLegVars(factoryWalkDist, factoryWalkMoving) }, "aria-label": `\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639 \u0642\u0631\u0628 ${nearFactoryLine("indomie") ? "\u062E\u0637 \u0625\u0646\u062F\u0648\u0645\u064A" : nearFactoryLine("pepsi") ? "\u062E\u0637 \u0628\u064A\u0628\u0633\u064A" : "\u0627\u0644\u0645\u062F\u062E\u0644"}`, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-factory-room-avatar-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-factory-room-avatar" }) }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-exit", children: "\u0628\u0627\u0628 \u0627\u0644\u0634\u0627\u0631\u0639" }),
-              statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-status", role: "status", children: statusMessage })
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: `cbi-store-player cbi-factory-player-shared${factoryWalkMoving ? " is-walking" : ""}`, style: { left: `${factoryWalkerPosition.x}%`, top: `${factoryWalkerPosition.y}%`, ...walkLegVars(factoryWalkDist, factoryWalkMoving) }, "aria-label": `\u0634\u062E\u0635\u064A\u062A\u0643 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639 \u0642\u0631\u0628 ${nearFactoryLine("indomie") ? "\u062E\u0637 \u0625\u0646\u062F\u0648\u0645\u064A" : nearFactoryLine("pepsi") ? "\u062E\u0637 \u0628\u064A\u0628\u0633\u064A" : "\u0627\u0644\u0645\u062F\u062E\u0644"}`, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-store-avatar-frame", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-store-avatar-mini" }) }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-exit", children: "\u0628\u0627\u0628 \u0627\u0644\u0634\u0627\u0631\u0639" })
             ] }) }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("nav", { className: "cbi-store-controls cbi-factory-room-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0635\u0646\u0639" }),
@@ -17603,7 +17634,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             setPoliceInteriorOpen(false);
             setJailInteriorOpen(false);
             setStatusMessage(jailInteriorOpen ? "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0633\u062C\u0646 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639." : "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0642\u0633\u0645 \u0627\u0644\u0634\u0631\u0637\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
-          } }),
+          }, playerNode: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-police-avatar-mini" }) }),
           citizenActionsOpen && account.kind === "ruler" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RulerCitizenActionsPanel, { citizens: cityCitizens, selectedId: rulerTargetId, onSelect: (id2) => {
             setRulerTargetId(id2);
             const picked = cityCitizens.find((person) => person.id === id2);
@@ -17933,7 +17964,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => setResetArmed(false), children: "\u0625\u0644\u063A\u0627\u0621" })
                   ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", onClick: () => setResetArmed(true), children: "\u0625\u0639\u0627\u062F\u0629 \u0636\u0628\u0637 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629" })
                 ] })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0632\u064A\u0627\u0631\u062A\u0643 \u0644\u0644\u0642\u0635\u0631. \u062A\u0642\u062F\u0631 \u062A\u062A\u0641\u0631\u062C \u0639\u0644\u0649 \u0627\u0644\u062D\u062F\u064A\u0642\u0629 \u0648\u0627\u0644\u0642\u0637\u0637\u060C \u0648\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062D\u0643\u0645 \u0645\u062A\u0627\u062D\u0629 \u0644\u0644\u062D\u0643\u0627\u0645 \u0641\u0642\u0637." })
+              ] }) : visitRequests.some((request) => request.visitorId === account.id && request.ownerId === "palace" && request.status === "approved") ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0632\u064A\u0627\u0631\u062A\u0643 \u0644\u0644\u0642\u0635\u0631. \u062A\u0642\u062F\u0631 \u062A\u062A\u0641\u0631\u062C \u0639\u0644\u0649 \u0627\u0644\u062D\u062F\u064A\u0642\u0629 \u0648\u0627\u0644\u0642\u0637\u0637\u060C \u0648\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062D\u0643\u0645 \u0645\u062A\u0627\u062D\u0629 \u0644\u0644\u062D\u0643\u0627\u0645 \u0641\u0642\u0637." }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u0644\u0642\u0635\u0631 \u0644\u0644\u062D\u0643\u0627\u0645 \u0641\u0642\u0637. \u0637\u0644\u0628 \u0627\u0644\u0632\u064A\u0627\u0631\u0629 \u0628\u062A\u0627\u0639\u0643 \u0627\u062A\u0633\u062C\u0644 \u0648\u0645\u0633\u062A\u0646\u064A \u0645\u0648\u0627\u0641\u0642\u0629 \u062D\u0627\u0643\u0645\u060C \u0648\u0644\u062D\u062F \u0645\u0627 \u064A\u0648\u0627\u0641\u0642 \u0627\u0644\u0642\u0635\u0631 \u0645\u0642\u0641\u0648\u0644 \u0639\u0644\u064A\u0643." })
             ] })
           ] }) }),
           selectedProject && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-backdrop", role: "presentation", onMouseDown: (event) => {
