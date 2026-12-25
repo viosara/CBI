@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#7a4a3f">
+<title>سي بي آي — المحرك (تجربة)</title>
+<style>
+  *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  html,body{margin:0;padding:0;height:100%;background:#2b2622;overflow:hidden;
+    font-family:system-ui,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+  #app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #game{width:100%;height:100%}
+  #game canvas{display:block;margin:0 auto}
+  .pad{position:fixed;bottom:18px;width:88px;height:88px;border-radius:22px;
+    background:rgba(122,74,63,.82);color:#fdf3e2;border:3px solid rgba(253,243,226,.55);
+    font-size:40px;line-height:1;display:flex;align-items:center;justify-content:center;
+    touch-action:none;cursor:pointer;z-index:10}
+  .pad:active{background:rgba(122,74,63,1);transform:translateY(2px)}
+  #btnL{right:118px}
+  #btnR{right:18px}
+  #btnSit{left:18px;width:auto;padding:0 22px;font-size:22px;font-weight:700}
+  #meta{position:fixed;top:10px;right:14px;color:#fdf3e2;background:rgba(43,38,34,.55);
+    padding:6px 12px;border-radius:10px;font-size:14px;direction:ltr;z-index:10}
+  #hint{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);transition:opacity .6s;color:#fdf3e2;background:rgba(43,38,34,.55);
+    padding:6px 12px;border-radius:10px;font-size:15px;z-index:10}
+  #msg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+    color:#fdf3e2;background:#2b2622;font-size:20px;padding:30px;text-align:center;z-index:20}
+</style>
+</head>
+<body>
+<div id="app"><div id="game"></div></div>
+<div id="meta">-</div>
+<div id="hint">امشي بالسهمين أو بالزرارين</div>
+<script>setTimeout(function(){var h=document.getElementById("hint");if(h)h.style.opacity="0";},7000);</script>
+<div class="pad" id="btnL">‹</div>
+<div class="pad" id="btnR">›</div>
+<div class="pad" id="btnSit">اقعد</div>
+<div id="msg"></div>
+<script src="phaser.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
