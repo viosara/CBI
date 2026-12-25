@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورشة الرسم — CBI Art Harness</title>
+<style>
+  :root{
+    --cream:#fdf6ea; --paper:#fffdf7; --line:#d8c8ab; --ink:#3d3a34; --muted:#6b6355;
+    --sign:#7a4a3f; --ok:#4f7d43; --warn:#a8721c; --bad:#b4463c; --blue:#7fa9c9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);
+    font-family:system-ui,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.5}
+  header{padding:18px 22px 12px;border-bottom:3px solid var(--line);background:var(--paper)}
+  header h1{margin:0;font-size:26px}
+  header p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:900px}
+  main{padding:16px 22px 60px;max-width:1240px;margin:0 auto}
+  section{background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+  section h2{margin:0 0 4px;font-size:21px}
+  section h2 .num{display:inline-block;background:var(--sign);color:var(--cream);border-radius:8px;
+    padding:1px 10px;margin-inline-end:8px;font-size:17px}
+  .hint{color:var(--muted);font-size:14.5px;margin:2px 0 12px}
+  .drop{border:3px dashed var(--line);border-radius:12px;padding:18px;text-align:center;
+    background:#fbf6ec;margin:10px 0}
+  .drop.hot{border-color:var(--sign);background:#f7ecd8}
+  .btn{display:inline-block;border:3px solid var(--sign);background:var(--sign);color:var(--cream);
+    border-radius:10px;padding:10px 18px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn.ghost{background:transparent;color:var(--sign)}
+  .btn:active{transform:translateY(1px)}
+  table.slots{width:100%;border-collapse:collapse;margin-top:8px}
+  table.slots td{padding:7px 6px;border-top:2px solid #efe4cf;vertical-align:middle}
+  table.slots td.name{font-weight:700;white-space:nowrap}
+  table.slots td.code{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--muted);direction:ltr;text-align:left}
+  table.slots td.state{font-size:14.5px}
+  .ok{color:var(--ok);font-weight:700}
+  .warn{color:var(--warn);font-weight:700}
+  .bad{color:var(--bad);font-weight:700}
+  .none{color:#9a9080}
+  #stageWrap{position:relative;margin-top:12px;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#efe4cf}
+  #stage{display:block;width:100%;height:auto}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;font-size:15px}
+  .controls label{display:flex;gap:8px;align-items:center}
+  input[type=range]{width:180px}
+  #report{width:100%;min-height:215px;font-family:ui-monospace,Menlo,monospace;font-size:13px;
+    direction:ltr;text-align:left;border:2px solid var(--line);border-radius:10px;padding:10px;background:#fbf6ec;color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+  .note{background:#f7ecd8;border-inline-start:8px solid var(--sign);border-radius:8px;padding:12px 14px;margin:12px 0}
+  .note b{color:var(--sign)}
+  ul.tight{margin:6px 0;padding-inline-start:22px}
+  ul.tight li{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>ورشة الرسم</h1>
+  <p>مكان الرسمات بتاعتك. اختاري الصور، والورشة بترتبها وتقولك لو حاجة ناقصة أو مقاسها غلط.</p>
+</header>
+<main>
+
+<section id="s-start" style="background:#f7ecd8;border-color:#7a4a3f">
+  <h2 style="font-size:28px;margin:0 0 6px">١ · اختاري صورك</h2>
+  <p style="font-size:19px;margin:0 0 14px">دوسي على الزرار واختاري كل الصور اللي رسمتيها مرة واحدة.
+     الورشة بتعرف كل صورة مكانها من اسمها، وبعدها بتوريكي الأوضة جاهزة.</p>
+  <label class="btn" style="font-size:22px;padding:16px 34px">اختاري صوري
+    <input type="file" id="allInput" accept="image/*" multiple hidden>
+  </label>
+  <p class="hint" style="margin:12px 0 0">مفيش رفع ولا إنترنت — الصور بتفضل على جهازك.</p>
+</section>
+
+<section id="s-room">
+  <h2><span class="num">٢</span>الأوضة — كانفس <span dir="ltr">2100 × 600</span> في تلات طبقات</h2>
+  <p class="hint">كل طبقة صورة لوحدها بنفس المقاس بالظبط: <span dir="ltr">2100</span> عرض × <span dir="ltr">600</span> طول.</p>
+  <div class="drop" id="roomDrop">
+    <div style="font-weight:700;margin-bottom:8px">ارمي صور الأوضة هنا (أو اختاريها)</div>
+    <label class="btn">اختاري صور الأوضة
+      <input type="file" id="roomInput" accept="image/*" multiple hidden>
+    </label>
+  </div>
+  <table class="slots">
+    <tr><td class="name">الخلفية</td><td class="code">room_far.png</td><td class="state none" id="st-far">مش موجودة</td></tr>
+    <tr><td class="name">الوسط (الأرض)</td><td class="code">room_mid.png</td><td class="state none" id="st-mid">مش موجودة</td></tr>
+    <tr><td class="name">قدام اللاعب</td><td class="code">room_near.png</td><td class="state none" id="st-near">مش موجودة</td></tr>
+    <tr><td class="name">الظل (اختياري)</td><td class="code">room_shadow.png</td><td class="state none" id="st-shadow">مش موجودة</td></tr>
+  </table>
+</section>
+
+<section id="s-char">
+  <h2><span class="num">٣</span>الشخصية — <span dir="ltr">180</span> طول في مربعات <span dir="ltr">240 × 260</span></h2>
+  <p class="hint">الشيت شريط أفقي: كل وضع في مربع <span dir="ltr">240</span> عرض × <span dir="ltr">260</span> طول، والشخصية <span dir="ltr">180</span> جوه المربع.</p>
+  <div class="drop" id="charDrop">
+    <div style="font-weight:700;margin-bottom:8px">ارمي شيتات الحركة هنا (أو اختاريها)</div>
+    <label class="btn">اختاري شيتات الحركة
+      <input type="file" id="charInput" accept="image/*" multiple hidden>
+    </label>
+  </div>
+  <table class="slots">
+    <tr><td class="name">واقف</td><td class="code">sara_idle.png</td><td class="state none" id="st-idle">مش موجود</td></tr>
+    <tr><td class="name">مشي (٤ صور)</td><td class="code">sara_walk.png</td><td class="state none" id="st-walk">مش موجود</td></tr>
+    <tr><td class="name">قاعد</td><td class="code">sara_sit.png</td><td class="state none" id="st-sit">مش موجود</td></tr>
+    <tr><td class="name">بياكل / بيشرب</td><td class="code">sara_eat.png</td><td class="state none" id="st-eat">مش موجود</td></tr>
+  </table>
+</section>
+
+<section id="s-preview">
+  <h2><span class="num">٤</span>الشكل النهائي</h2>
+  <p class="hint">ده اللي اللعبة هتشوفه بالظبط. اللاعب بين طبقة الوسط وطبقة اللي قدام.</p>
+  <div id="stageWrap"><canvas id="stage" width="2100" height="600"></canvas></div>
+  <div class="controls">
+    <label>العمق <input type="range" id="depth" min="0" max="1" step="0.01" value="0.5"></label>
+    <label><input type="checkbox" id="play" checked> الحركة شغالة</label>
+    <label><input type="checkbox" id="guides"> خط الأرض ومقاس <span dir="ltr">180</span></label>
+    <label><input type="checkbox" id="pshadow" checked> ظل اللاعب</label>
+    <label>اسم الأوضة <input type="text" id="roomName" value="supermarket" style="width:150px;font-family:inherit;font-size:15px;padding:4px 8px;border:2px solid var(--line);border-radius:8px;direction:ltr"></label>
+  </div>
+</section>
+
+<section id="s-export">
+  <h2><span class="num">٥</span>التصدير</h2>
+  <div class="grid2">
+    <div>
+      <p class="hint">صورة الأوضة كاملة + شيت الحركة مترتب في مربعات + ملف البيانات اللي المحرك بيقرا منه.</p>
+      <p>
+        <button class="btn" id="dlComp">صورة الأوضة</button>
+        <button class="btn" id="dlSheet">شيت الحركة</button>
+        <button class="btn ghost" id="dlManifest">ملف البيانات</button>
+      </p>
+      <p><button class="btn ghost" id="demoBtn">حمّلي مثال جاهز</button></p>
+    </div>
+    <div>
+      <p class="hint">تقرير الفحص — بيتحدث لوحده، وبيتقري زي ما هو:</p>
+      <textarea id="report" readonly></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="s-notes">
+  <h2><span class="num">٦</span>قواعد لازم تتنفذ وانتي بترسمي</h2>
+  <div class="note">
+    <b>أهم حاجة:</b> ارسمي كل طبقة والأوضة كلها ظاهرة تحتها، وبعدين صدّري الطبقة لوحدها (اخفي الباقي).
+    لو رسمتي الخلفية على كانفس فاضي والوسط على كانفس فاضي، الحتت مش هتطلع متراكبة على بعض.
+  </div>
+  <ul class="tight">
+    <li>كل الطبقات نفس المقاس <span dir="ltr">2100 × 600</span> — مفيش تصغير ولا تكبير لأي طبقة.</li>
+    <li>الأرض (اللي بتقف عليها الرجل) عند نفس المكان في كل الأوض: خط الأرض عند <span dir="ltr">470</span> من فوق.</li>
+    <li>الخلفية: الحيطة والشباك والرفوف. الوسط: الأرض والكاشير. قدام: أي حاجة اللاعب بيمشي وراها.</li>
+    <li>الشخصية <span dir="ltr">180</span> طول جوه مربع <span dir="ltr">240 × 260</span> — نفس الطول في كل الأوض وفي كل الأوضاع.</li>
+    <li>المشي ٤ صور: رجل قدام، جسم بينزل، رجل ورا، جسم بينزل. الأرضية ثابتة في الأربعة.</li>
+    <li>الظل لوحده لو عايزاه (اختياري) — الورشة بتحط ظل بسيط تحت اللاعب لو مش موجود.</li>
+  </ul>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+const W=2100,H=600,FLOOR=470,CELL_W=240,CELL_H=260,BASE=220,PLAYER_H=180;
+const SLOTS=["far","mid","near","shadow"];
+const ANIMS=["idle","walk","sit","eat"];
+const state={
+  room:"supermarket",
+  layers:{far:null,mid:null,near:null,shadow:null},
+  anims:{idle:null,walk:null,sit:null,eat:null},
+  depth:0.5, playing:true, guides:false, pshadow:true,
+  px:1050, dir:1, t0:0, frame:0
+};
+const cv=document.getElementById("stage"), ctx=cv.getContext("2d");
+ctx.imageSmoothingQuality="high";
+
+/* ---------- helpers ---------- */
+function el(id){return document.getElementById(id);}
+const iso=s=>"\u2066"+s+"\u2069";  // numbers stay left-to-right inside Arabic
+window.onerror=(m,src,ln)=>{const r=el("report"); if(r) r.value="JS ERROR: "+m+" @line "+ln+"\n"+r.value;};
+function setState(slotId,cls,txt){const e=el("st-"+slotId); e.className="state "+cls; e.textContent=txt;}
+function loadImage(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file); const im=new Image();
+    im.onload=()=>{im._url=url; im._file=file; res(im);};
+    im.onerror=()=>{URL.revokeObjectURL(url); rej(new Error("مش عرفت أقرا "+file.name));};
+    im.src=url;
+  });
+}
+function measureAlpha(img){
+  // returns per-cell alpha bboxes for a sheet image
+  const n=Math.max(1,Math.round(img.naturalWidth/CELL_W));
+  const c=document.createElement("canvas"); c.width=img.naturalWidth; c.height=img.naturalHeight;
+  const g=c.getContext("2d"); g.drawImage(img,0,0);
+  let data;
+  try{ data=g.getImageData(0,0,c.width,c.height).data; }
+  catch(e){ return {cells:n,boxes:null,error:"الصورة مش مقروءة من المتصفح (جرّب تصديرها PNG)"}; }
+  const boxes=[];
+  for(let i=0;i<n;i++){
+    const x0=i*CELL_W, x1=Math.min(c.width,x0+CELL_W);
+    let minX=1e9,minY=1e9,maxX=-1,maxY=-1;
+    for(let y=0;y<c.height;y++){
+      const row=y*c.width;
+      for(let x=x0;x<x1;x++){
+        if(data[(row+x)*4+3]>16){
+          if(x<minX)minX=x; if(x>maxX)maxX=x;
+          if(y<minY)minY=y; if(y>maxY)maxY=y;
+        }
+      }
+    }
+    if(maxY<0) boxes.push(null);
+    else boxes.push({x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1,cx:(minX+maxX)/2});
+  }
+  return {cells:n,boxes:boxes};
+}
+
+/* ---------- classify & accept ---------- */
+const ROOM_MAP={far:"far",bg:"far",back:"far",mid:"mid",middle:"mid",near:"near",front:"near",shadow:"shadow"};
+function classify(name){
+  const base=name.replace(/\.[^.]+$/,"").toLowerCase().replace(/[\s]+/g,"_");
+  const parts=base.split(/[_\-.]+/).filter(Boolean);
+  const last=parts[parts.length-1];
+  if(ROOM_MAP[last]) return {kind:"layer", slot:ROOM_MAP[last], room:parts.slice(0,-1).join("_")||"room"};
+  if(ANIMS.indexOf(last)>=0) return {kind:"anim", anim:last, char:parts.slice(0,-1).join("_")||"char"};
+  return {kind:"unknown"};
+}
+async function acceptFiles(files){
+  const list=Array.from(files||[]);
+  for(const f of list){
+    const c=classify(f.name);
+    if(c.kind==="unknown"){ state.pending=(state.pending||[]).concat([f]); continue; }
+    try{
+      const im=await loadImage(f);
+      if(c.kind==="layer"){
+        state.layers[c.slot]={img:im,file:f};
+        if(!state.roomNameTouched && c.room && c.room!=="room"){ state.room=c.room; el("roomName").value=c.room; }
+      }else{
+        const m=measureAlpha(im);
+        state.anims[c.anim]={img:im,file:f,measure:m};
+        if(!state.charName && c.char) state.charName=c.char;
+      }
+    }catch(e){ state.errors=(state.errors||[]).concat([e.message]); }
+  }
+  refresh();
+}
+
+/* ---------- status + report ---------- */
+const REQUIRED={far:true,mid:true,near:false,shadow:false};
+function layerState(slot){
+  const L=state.layers[slot];
+  if(!L) return {cls:"none",txt:"مش موجودة",en:"absent",ok:false};
+  const w=L.img.naturalWidth,h=L.img.naturalHeight;
+  if(w===W&&h===H) return {cls:"ok",txt:"تمام — "+iso(W+" × "+H),en:"ok "+w+"x"+h,ok:true};
+  return {cls:"bad",txt:"المقاس غلط: "+iso(w+" × "+h)+" — المطلوب "+iso(W+" × "+H),
+          en:"WRONG SIZE "+w+"x"+h+", need "+W+"x"+H,ok:false};
+}
+function animState(a){
+  const A=state.anims[a];
+  if(!A) return {cls:"none",txt:"مش موجود",en:"absent",ok:false};
+  const w=A.img.naturalWidth,h=A.img.naturalHeight,m=A.measure;
+  if(!m.boxes) return {cls:"warn",txt:m.error||"مش مقروء",en:"unreadable",ok:false};
+  const real=m.boxes.filter(Boolean);
+  if(!real.length) return {cls:"bad",txt:"فاضي — مفيش رسم في المربعات",en:"empty cells",ok:false};
+  const hs=real.map(b=>b.h), bots=real.map(b=>b.y+b.h);
+  const hMin=Math.min.apply(null,hs), hMax=Math.max.apply(null,hs);
+  const bMin=Math.min.apply(null,bots), bMax=Math.max.apply(null,bots);
+  const ar=[], en=[];
+  if(h!==CELL_H){ar.push("ارتفاع الشيت مش "+iso(CELL_H)+"، لقيت "+iso(h)); en.push("sheet height "+h+" (need "+CELL_H+")");}
+  if(w%CELL_W!==0){ar.push("العرض مش مضاعف "+iso(CELL_W)+"، لقيت "+iso(w)); en.push("width "+w+" not a multiple of "+CELL_W);}
+  if(hMin<PLAYER_H-15||hMax>PLAYER_H+15){ar.push("الطول مش "+iso(PLAYER_H)+"، لقيت "+iso(hMin+"–"+hMax)); en.push("character height "+hMin+"-"+hMax+" (need ~"+PLAYER_H+")");}
+  if(bMax-bMin>8){ar.push("الأرضية بتتحرك "+iso(Math.round(bMax-bMin)+"px")+" بين الصور"); en.push("baseline jumps "+(bMax-bMin)+"px");}
+  if(ar.length) return {cls:"warn",txt:iso(m.cells)+" صورة · "+ar.join(" · "),
+                        en:m.cells+"f: "+en.join("; "),ok:false};
+  return {cls:"ok",txt:iso(m.cells)+" صورة · الطول "+iso(hMin+"–"+hMax)+" · الأرضية ثابتة",
+          en:m.cells+"f h="+hMin+".."+hMax+" base ok",ok:true};
+}
+function refresh(){
+  SLOTS.forEach(s=>{const st=layerState(s); setState(s,st.cls,st.txt);});
+  ANIMS.forEach(a=>{const st=animState(a); setState(a,st.cls,st.txt);});
+  const r=["room: "+(state.room||"-")];
+  SLOTS.forEach(s=>{const L=state.layers[s],st=layerState(s);
+    const flag=(st.ok||(!L&&!REQUIRED[s]))?"OK  ":"!!  ";
+    r.push(flag+("layer."+s).padEnd(14)+(L?L.file.name:"-").padEnd(20)+st.en);});
+  ANIMS.forEach(a=>{const A=state.anims[a],st=animState(a);
+    r.push((st.ok?"OK  ":"!!  ")+("anim."+a).padEnd(14)+(A?A.file.name:"-").padEnd(20)+st.en);});
+  if(state.pending&&state.pending.length) r.push("??  unknown file names: "+state.pending.map(f=>f.name).join(", "));
+  if(state.errors&&state.errors.length) r.push("!!  "+state.errors.join(" | "));
+  el("report").value=r.join("\n");
+  draw();
+}
+
+/* ---------- drawing ---------- */
+function drawLayer(slot){
+  const L=state.layers[slot]; if(!L) return;
+  ctx.drawImage(L.img,0,0,W,H);
+}
+function feetY(){ return FLOOR+(state.depth-0.5)*70; }
+function pScale(){ return 1+(state.depth-0.5)*0.16; }
+function pickAnim(){
+  if(state.anims.sit&&!state.playing) return "sit";
+  if(state.playing&&state.anims.walk) return "walk";
+  if(state.anims.idle) return "idle";
+  if(state.anims.walk) return "walk";
+  if(state.anims.sit) return "sit";
+  return null;
+}
+function drawPlayer(){
+  const a=pickAnim(); if(!a) return;
+  const A=state.anims[a]; if(!A) return;
+  const m=A.measure, boxes=(m.boxes||[]).filter(Boolean);
+  const n=m.cells||1;
+  let idx=0;
+  if(n>1){
+    if(a==="walk") idx=Math.floor(state.frame)%n;
+    else idx=0;
+  }
+  const box=boxes[idx]||boxes[0];
+  const s=pScale(), fy=feetY(), px=state.px;
+  const cellX=idx*CELL_W;
+  // source rect = the cell; vertical offset so the measured bottom sits on the feet line
+  const bot=(box? box.y+box.h : BASE);
+  const dx=px-(CELL_W/2)*s;
+  const dy=fy-bot*s;
+  if(state.pshadow){
+    ctx.save();
+    ctx.globalAlpha=0.18;
+    ctx.fillStyle="#000";
+    ctx.beginPath();
+    const cx=(box?box.cx:CELL_W/2)*s;
+    ctx.ellipse(px-(CELL_W/2)*s+cx,fy,52*s,11*s,0,0,Math.PI*2);
+    ctx.fill(); ctx.restore();
+  }
+  ctx.drawImage(A.img,cellX,0,CELL_W,CELL_H,dx,dy,CELL_W*s,CELL_H*s);
+}
+function drawGuides(){
+  ctx.save();
+  ctx.strokeStyle="rgba(122,74,63,0.55)"; ctx.lineWidth=3; ctx.setLineDash([14,10]);
+  ctx.beginPath(); ctx.moveTo(0,FLOOR); ctx.lineTo(W,FLOOR); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(40,FLOOR); ctx.lineTo(40,FLOOR-PLAYER_H); ctx.stroke();
+  ctx.fillStyle="rgba(122,74,63,0.75)"; ctx.font="700 26px system-ui";
+  ctx.textAlign="left"; ctx.fillText("180",52,FLOOR-14);
+  ctx.restore();
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#efe4cf"; ctx.fillRect(0,0,W,H);
+  drawLayer("far"); drawLayer("mid");
+  drawPlayer();
+  drawLayer("near"); drawLayer("shadow");
+  if(state.guides) drawGuides();
+}
+let last=0;
+function loop(ts){
+  if(!last) last=ts;
+  const dt=ts-last; last=ts;
+  if(state.playing){
+    state.t0+=dt;
+    if(state.t0>125){ state.t0=0; state.frame++; }
+    state.px+=state.dir*dt*0.22;
+    if(state.px>1600){state.px=1600;state.dir=-1;}
+    if(state.px<520){state.px=520;state.dir=1;}
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- exports ---------- */
+function download(blob,name){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
+}
+function compCanvas(){
+  const c=document.createElement("canvas"); c.width=W; c.height=H;
+  const g=c.getContext("2d"); g.imageSmoothingQuality="high";
+  ["far","mid"].forEach(s=>{const L=state.layers[s]; if(L) g.drawImage(L.img,0,0,W,H);});
+  const a=pickAnim();
+  if(a){
+    const A=state.anims[a], boxes=(A.measure.boxes||[]).filter(Boolean);
+    const box=boxes[0]||{y:0,h:BASE,cx:CELL_W/2};
+    g.drawImage(A.img,0,0,CELL_W,CELL_H,1050-CELL_W/2,FLOOR-(box.y+box.h),CELL_W,CELL_H);
+  }
+  ["near","shadow"].forEach(s=>{const L=state.layers[s]; if(L) g.drawImage(L.img,0,0,W,H);});
+  return c;
+}
+function sheetCanvas(){
+  const rows=ANIMS.filter(a=>state.anims[a]);
+  if(!rows.length) return null;
+  let cols=1;
+  rows.forEach(a=>{cols=Math.max(cols,state.anims[a].measure.cells||1);});
+  const c=document.createElement("canvas"); c.width=cols*CELL_W; c.height=rows.length*CELL_H;
+  const g=c.getContext("2d");
+  rows.forEach((a,ri)=>{
+    const A=state.anims[a], m=A.measure;
+    for(let i=0;i<(m.cells||1);i++){
+      const box=(m.boxes||[])[i]; if(!box) continue;
+      const shift=BASE-(box.y+box.h);
+      g.save();
+      g.beginPath(); g.rect(i*CELL_W,ri*CELL_H,CELL_W,CELL_H); g.clip();
+      g.drawImage(A.img,i*CELL_W,0,CELL_W,CELL_H, i*CELL_W, ri*CELL_H+shift, CELL_W, CELL_H);
+      g.restore();
+    }
+  });
+  return {canvas:c,rows:rows,cols:cols};
+}
+function manifest(){
+  const o={format:"cbi-art/1",room:state.room,cell:{w:CELL_W,h:CELL_H,baseline:BASE,player_h:PLAYER_H},
+    canvas:{w:W,h:H,floor:FLOOR},layers:{},anims:{},exported_at:new Date().toISOString()};
+  SLOTS.forEach(s=>{const L=state.layers[s]; if(L) o.layers[s]={file:L.file.name,w:L.img.naturalWidth,h:L.img.naturalHeight};});
+  ANIMS.forEach(a=>{const A=state.anims[a]; if(!A) return;
+    const m=A.measure;
+    o.anims[a]={file:A.file.name,frames:(m.boxes||[]).map((b,i)=>b?{index:i,x:i*CELL_W,y:0,w:CELL_W,h:CELL_H,art_h:b.h,art_bottom:b.y+b.h}:null)};
+  });
+  if(state.charName) o.character=state.charName;
+  return o;
+}
+
+/* ---------- wiring ---------- */
+function dropZone(zoneId,inputId){
+  const z=el(zoneId), inp=el(inputId);
+  ["dragenter","dragover"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.add("hot");}));
+  ["dragleave","drop"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.remove("hot");}));
+  z.addEventListener("drop",e=>{acceptFiles(e.dataTransfer.files);});
+  inp.addEventListener("change",e=>{acceptFiles(e.target.files); inp.value="";});
+}
+dropZone("roomDrop","roomInput");
+el("allInput").addEventListener("change",e=>{acceptFiles(e.target.files); e.target.value="";});
+dropZone("charDrop","charInput");
+document.addEventListener("dragover",e=>e.preventDefault());
+document.addEventListener("drop",e=>e.preventDefault());
+el("depth").addEventListener("input",e=>{state.depth=parseFloat(e.target.value);});
+el("play").addEventListener("change",e=>{state.playing=e.target.checked;});
+el("guides").addEventListener("change",e=>{state.guides=e.target.checked;});
+el("pshadow").addEventListener("change",e=>{state.pshadow=e.target.checked;});
+el("roomName").addEventListener("input",e=>{state.room=e.target.value; state.roomNameTouched=true; refresh();});
+el("dlComp").addEventListener("click",()=>compCanvas().toBlob(b=>download(b,(state.room||"room")+"_preview.png")));
+el("dlSheet").addEventListener("click",()=>{const s=sheetCanvas();
+  if(!s){alert("مفيش شيت حركة");return;}
+  s.canvas.toBlob(b=>download(b,(state.charName||"char")+"_sheet.png"));});
+el("dlManifest").addEventListener("click",()=>{
+  download(new Blob([JSON.stringify(manifest(),null,2)],{type:"application/json"}),(state.room||"room")+".json");});
+el("demoBtn").addEventListener("click",async()=>{
+  const files=[["room_far.png","layer"],["room_mid.png","layer"],["room_near.png","layer"],
+               ["sara_walk.png","anim"],["sara_idle.png","anim"],["sara_sit.png","anim"],["sara_eat.png","anim"]];
+  for(const [n] of files){
+    try{
+      const r=await fetch("demo/"+n); if(!r.ok) continue;
+      const b=await r.blob(); await acceptFiles([new File([b],n,{type:b.type})]);
+    }catch(e){}
+  }
+});
+
+requestAnimationFrame(loop);
+if(/[?&]demo=1/.test(location.search)) setTimeout(()=>el("demoBtn").click(),60);
+})();
+</script>
+</body>
+</html>
