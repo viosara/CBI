@@ -12993,6 +12993,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!body || body.error) return { state: "error", message: body?.error || "refused" };
     return { state: "ok", value: { oms: body.oms ?? next } };
   }
+  async function cloudDmSend(number, code, to2, body) {
+    const result = await rpc("cbi_dm_send", { p_number: number, p_code: code, p_to: to2, p_body: body });
+    if (result.state !== "ok") return result;
+    const value = result.value;
+    if (!value || value.error || typeof value.id !== "number") return { state: "error", message: value?.error || "not_sent" };
+    return { state: "ok", value: { id: value.id } };
+  }
+  async function cloudDmInbox(number, code) {
+    const result = await rpc("cbi_dm_inbox", { p_number: number, p_code: code });
+    if (result.state !== "ok") return result;
+    return Array.isArray(result.value) ? { state: "ok", value: result.value } : { state: "error", message: result.value?.error || "inbox_error" };
+  }
 
   // src/photos/cbi-ruler-omar.webp
   var cbi_ruler_omar_default = "SXCJ7GO6.webp";
@@ -14877,6 +14889,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [cloudNote, setCloudNote] = (0, import_react33.useState)("");
     const [rulerServer, setRulerServer] = (0, import_react33.useState)(null);
     const [sessionAuth, setSessionAuth] = (0, import_react33.useState)(null);
+    const [cloudInbox, setCloudInbox] = (0, import_react33.useState)([]);
     const [announcementText, setAnnouncementText] = (0, import_react33.useState)("");
     const [statusMessage, setStatusMessage] = (0, import_react33.useState)("");
     const cloudBalanceRef = (0, import_react33.useRef)(null);
@@ -14945,7 +14958,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return [...local, ...remote];
     }, [registrations, roster]);
     const availableMessageRecipients = cityCitizens.filter((citizen) => citizen.id !== account?.id);
-    const selectedMessageRecipient = availableMessageRecipients.find((citizen) => citizen.id === messageRecipientId) || availableMessageRecipients[0];
+    const myCloudId = account && account.id.startsWith("cloud-") ? Number(account.id.slice(6)) : 0;
+    const cloudRecipients = myCloudId ? roster.filter((citizen) => citizen.approved && citizen.id !== myCloudId).map((citizen) => ({ id: String(citizen.id), name: citizen.name })) : [];
+    const messageRecipients = cloudRecipients.length ? cloudRecipients : availableMessageRecipients;
+    const selectedMessageRecipient = messageRecipients.find((citizen) => citizen.id === messageRecipientId) || messageRecipients[0];
     const inboxMessages = localMessages.filter((message) => message.fromId === account?.id || message.toId === account?.id).sort((a, b) => b.createdAt - a.createdAt);
     const unreadMessageCount = localMessages.filter((message) => message.toId === account?.id && message.fromId !== account?.id && !message.read).length;
     const acceptedRegistrations = registrations.filter((registration) => registration.status === "accepted");
@@ -15018,12 +15034,39 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const openMessages = () => {
       if (!account) return;
       setMessagesOpen(true);
+      if (sessionAuth) void cloudDmInbox(sessionAuth.number, sessionAuth.code).then((result) => {
+        if (result.state === "ok") setCloudInbox(result.value);
+      });
       setMessageFeedback("");
       const next = localMessages.map((message) => message.toId === account.id && !message.read ? { ...message, read: true } : message);
       if (next.some((message, index) => message !== localMessages[index])) setMessageStore({ v: 1, messages: next });
     };
     const sendLocalMessage = (kind) => {
       if (!account || !selectedMessageRecipient) return;
+      if (sessionAuth && myCloudId && /^\d+$/.test(selectedMessageRecipient.id)) {
+        const body = kind === "fight_invite" ? "\u062F\u0639\u0648\u0629 \u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0641\u064A \u0634\u0627\u0631\u0639 CBI." : messageDraft.trim();
+        if (!body) {
+          setMessageFeedback("\u0627\u0643\u062A\u0628 \u0631\u0633\u0627\u0644\u0629 \u0642\u0635\u064A\u0631\u0629 \u0627\u0644\u0623\u0648\u0644.");
+          return;
+        }
+        const toName = selectedMessageRecipient.name;
+        setMessageFeedback("\u0628\u064A\u062A\u0628\u0639\u062A\u2026");
+        void cloudDmSend(sessionAuth.number, sessionAuth.code, Number(selectedMessageRecipient.id), body).then((result) => {
+          if (result.state === "ok") {
+            setMessageDraft("");
+            setMessageKind("text");
+            setMessageFeedback(`\u0627\u062A\u0628\u0639\u062A\u062A \u0644\u0640 ${toName}.`);
+            void cloudDmInbox(sessionAuth.number, sessionAuth.code).then((inbox) => {
+              if (inbox.state === "ok") setCloudInbox(inbox.value);
+            });
+          } else if (result.state === "offline") {
+            setMessageFeedback("\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0645\u0634 \u0645\u062A\u0627\u062D \u062F\u0644\u0648\u0642\u062A\u064A. \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u0627 \u0627\u062A\u0628\u0639\u062A\u062A\u0634.");
+          } else {
+            setMessageFeedback("\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u0627 \u0627\u062A\u0628\u0639\u062A\u062A\u0634. \u062C\u0631\u0628 \u062A\u0627\u0646\u064A.");
+          }
+        });
+        return;
+      }
       const text = kind === "fight_invite" ? "\u062F\u0639\u0648\u0629 \u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0641\u064A \u0634\u0627\u0631\u0639 CBI." : messageDraft.trim();
       if (kind === "text" && !text) {
         setMessageFeedback("\u0627\u0643\u062A\u0628 \u0631\u0633\u0627\u0644\u0629 \u0642\u0635\u064A\u0631\u0629 \u0627\u0644\u0623\u0648\u0644.");
@@ -18115,16 +18158,35 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "cbi-city-modal cbi-message-inbox", role: "dialog", "aria-modal": "true", "aria-labelledby": "cbi-message-title", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "cbi-city-modal-heading", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0645\u062D\u0644\u064A \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: sessionAuth ? "\u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631" : "\u0645\u062D\u0644\u064A \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637" }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "cbi-message-title", children: "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u062F\u064A\u0646\u0629" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0631\u0633\u0627\u0626\u0644", onClick: () => setMessagesOpen(false), children: "\xD7" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-local-note", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0648\u0627\u0644\u062F\u0639\u0648\u0627\u062A \u0644\u0627 \u062A\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646 \u0627\u0644\u0622\u0646." }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u062A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0641\u0642\u0637 \u062D\u062A\u0649 \u0631\u0628\u0637 Supabase." })
+            sessionAuth ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-local-note", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0628\u062A\u0648\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0628\u062A\u062A\u062D\u0641\u0638 \u0641\u064A \u062D\u0633\u0627\u0628 \u0627\u0644\u0645\u0631\u0633\u0644 \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u0628\u0644\u060C \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u0628\u0644 \u0628\u064A\u0634\u0648\u0641\u0647\u0627 \u0623\u0648\u0644 \u0645\u0627 \u064A\u0641\u062A\u062D \u0631\u0633\u0627\u0626\u0644\u0647." })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-local-note", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0645\u0634 \u0628\u062A\u062A\u0628\u0639\u062A \u062F\u0644\u0648\u0642\u062A\u064A." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0633\u062C\u0651\u0644 \u062F\u062E\u0648\u0644\u0643 \u0628\u0631\u0642\u0645\u0643 \u0648\u0643\u0648\u062F\u0643\u060C \u0648\u0633\u0627\u0639\u062A\u0647\u0627 \u0631\u0633\u0627\u064A\u0644\u0643 \u062A\u0648\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631." })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-message-list", "aria-label": "\u0627\u0644\u0631\u0633\u0627\u0626\u0644", children: inboxMessages.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0631\u0633\u0627\u0626\u0644 \u0628\u0639\u062F. \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0648\u0627\u0644\u062F\u0639\u0648\u0627\u062A \u0627\u0644\u0645\u062D\u0644\u064A\u0629 \u0633\u062A\u0638\u0647\u0631 \u0647\u0646\u0627 \u0645\u0639 \u0627\u0633\u0645 \u0627\u0644\u0645\u0631\u0633\u0644." }) : inboxMessages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `cbi-message-card ${message.toId === account.id ? "is-incoming" : "is-outgoing"}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-message-list", "aria-label": "\u0627\u0644\u0631\u0633\u0627\u0626\u0644", children: cloudInbox.length > 0 ? cloudInbox.map((line) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `cbi-message-card ${line.to_id === myCloudId ? "is-incoming" : "is-outgoing"}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-sender", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
+                  "\u0645\u0646 ",
+                  line.from_name
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+                  "\u0625\u0644\u0649 ",
+                  line.to_name
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
+                line.to_id === myCloudId ? "\u0648\u0635\u0644\u062A \u0644\u0643" : "\u0627\u062A\u0628\u0639\u062A\u062A",
+                " \xB7 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: line.body })
+            ] }, line.id)) : inboxMessages.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0631\u0633\u0627\u0626\u0644 \u0628\u0639\u062F. \u0623\u0648\u0644 \u0645\u0627 \u064A\u0648\u0635\u0644 \u0644\u0643 \u0623\u0648 \u062A\u0628\u0639\u062A \u0631\u0633\u0627\u0644\u0629\u060C \u0647\u062A\u0644\u0627\u0642\u064A\u0647\u0627 \u0647\u0646\u0627 \u0628\u0627\u0633\u0645 \u0635\u0627\u062D\u0628\u0647\u0627." }) : inboxMessages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `cbi-message-card ${message.toId === account.id ? "is-incoming" : "is-outgoing"}`, children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-sender", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
                   "\u0645\u0646 ",
@@ -18144,7 +18206,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-message-compose", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0625\u0644\u0649" }),
-                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("select", { value: selectedMessageRecipient?.id || "", onChange: (event) => setMessageRecipientId(event.target.value), children: availableMessageRecipients.map((citizen) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: citizen.id, children: citizen.name }, citizen.id)) })
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("select", { value: selectedMessageRecipient?.id || "", onChange: (event) => setMessageRecipientId(event.target.value), children: messageRecipients.map((citizen) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: citizen.id, children: citizen.name }, citizen.id)) })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "cbi-field", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0646\u0648\u0639 \u0627\u0644\u0631\u0633\u0627\u0644\u0629" }),
@@ -18161,9 +18223,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   messageDraft.length,
                   "/280"
                 ] })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-message-invite-note", children: "\u062F\u0639\u0648\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0641\u064A \u0634\u0627\u0631\u0639 CBI. \u0644\u0646 \u062A\u0635\u0644 \u0644\u0644\u0645\u0648\u0627\u0637\u0646 \u0642\u0628\u0644 \u0631\u0628\u0637 \u0627\u0644\u0633\u064A\u0631\u0641\u0631." }),
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-message-invite-note", children: "\u062F\u0639\u0648\u0629 \u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0641\u064A \u0634\u0627\u0631\u0639 CBI." }),
               messageFeedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: messageFeedback }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button cbi-message-send", disabled: !selectedMessageRecipient || messageKind === "text" && !messageDraft.trim(), onClick: () => sendLocalMessage(messageKind), children: messageKind === "fight_invite" ? "\u0627\u062D\u0641\u0638 \u062F\u0639\u0648\u0629 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" : "\u0627\u062D\u0641\u0638 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" })
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button cbi-message-send", disabled: !selectedMessageRecipient || messageKind === "text" && !messageDraft.trim(), onClick: () => sendLocalMessage(messageKind), children: sessionAuth ? messageKind === "fight_invite" ? "\u0627\u0628\u0639\u062A \u0627\u0644\u062F\u0639\u0648\u0629" : "\u0627\u0628\u0639\u062A \u0627\u0644\u0631\u0633\u0627\u0644\u0629" : messageKind === "fight_invite" ? "\u0627\u062D\u0641\u0638 \u062F\u0639\u0648\u0629 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" : "\u0627\u062D\u0641\u0638 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u062D\u0644\u064A\u064B\u0627" })
             ] })
           ] }) })
         ] }),
