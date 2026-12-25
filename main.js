@@ -12691,7 +12691,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] })
     ] });
   }
-  function PoliceStationInterior({ inmates, canExit, initialRoom, onExit, playerNode, jailed = false }) {
+  function PoliceStationInterior({ inmates, canExit, initialRoom, onExit, playerNode, jailed = false, jailRemaining = 0 }) {
     const [room, setRoom] = (0, import_react30.useState)(initialRoom);
     const [doorOpen, setDoorOpen] = (0, import_react30.useState)(false);
     const [openCell, setOpenCell] = (0, import_react30.useState)(null);
@@ -12726,7 +12726,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { children: isOffice ? "\u0645\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644" : "\u0627\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A" }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: isOffice ? "\u0627\u0644\u0645\u0643\u062A\u0628 \u0648\u0627\u0644\u062F\u0641\u062A\u0631\u060C \u0648\u0627\u0644\u0628\u0627\u0628 \u0639\u0644\u0649 \u0627\u0644\u064A\u0645\u064A\u0646 \u0644\u0644\u0632\u0646\u0632\u0627\u0646\u0627\u062A." : "\u0623\u0631\u0628\u0639 \u0632\u0646\u0632\u0627\u0646\u0627\u062A. \u0643\u0644 \u0628\u0627\u0628 \u0628\u064A\u062A\u0641\u062A\u062D \u0644\u0645\u0627 \u062A\u062F\u0648\u0633 \u0639\u0644\u064A\u0647." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", disabled: !canExit, onClick: onExit, children: canExit ? "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" : "\u0627\u0644\u062E\u0631\u0648\u062C \u0628\u0639\u062F \u0627\u0646\u062A\u0647\u0627\u0621 \u0627\u0644\u0627\u062D\u062A\u062C\u0627\u0632" })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", disabled: !canExit, onClick: onExit, children: canExit ? "\u0627\u0631\u062C\u0639 \u0644\u0644\u0634\u0627\u0631\u0639 \xD7" : jailRemaining > 0 ? `\u0627\u0644\u062E\u0631\u0648\u062C \u0628\u0639\u062F \u0627\u0646\u062A\u0647\u0627\u0621 \u0627\u0644\u0627\u062D\u062A\u062C\u0627\u0632 \xB7 \u0628\u0627\u0642\u064A ${Math.floor(jailRemaining / 60).toString().padStart(2, "0")}:${(jailRemaining % 60).toString().padStart(2, "0")}` : "\u0627\u0644\u062E\u0631\u0648\u062C \u0628\u0639\u062F \u0627\u0646\u062A\u0647\u0627\u0621 \u0627\u0644\u0627\u062D\u062A\u062C\u0627\u0632" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "cbi-police-tabs", role: "group", "aria-label": "\u063A\u0631\u0641 \u0627\u0644\u0642\u0633\u0645", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: isOffice ? "is-current" : "", "aria-pressed": isOffice, onClick: () => setRoom("office"), children: "\u0645\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644" }),
@@ -13918,7 +13918,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   }
   function formatOMS(value) {
-    return Number.isFinite(value) ? `${new Intl.NumberFormat("en-US").format(value)} OMS` : "\u063A\u064A\u0631 \u0645\u062D\u062F\u0648\u062F OMS";
+    return Number.isFinite(value) ? `${new Intl.NumberFormat("en-US").format(value)} \u0627\u0648\u0645\u0633` : "\u063A\u064A\u0631 \u0645\u062D\u062F\u0648\u062F \u0627\u0648\u0645\u0633";
   }
   function formatTime(value) {
     const safe = Math.max(0, value);
@@ -14144,7 +14144,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { className: "cbi-factory-pack", children: isIndomie ? "\u0646\u0648\u062F\u0644\u0632" : "\u0628\u064A\u0628\u0633\u064A" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0648\u0631\u062F\u064A\u0629 \u0648\u0627\u062D\u062F\u0629: \u0664 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 \u0666\u0660 OMS" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0648\u0631\u062F\u064A\u0629 \u0648\u0627\u062D\u062F\u0629: \u0664 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 \u0666\u0660 \u0627\u0648\u0645\u0633" }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled, onClick: onShift, children: active ? "\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629" : "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u062E\u0637" })
     ] });
   }
@@ -15182,7 +15182,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setNow(startedAt);
       setShifts((current) => ({ ...current, [workerId]: { place, endsAt: startedAt + SHIFT_DURATION_MS, ...factoryLine ? { factoryLine } : {} } }));
       updateNeed(workerId, "energy", -8);
-      if (workerId === account?.id) setStatusMessage("\u0628\u062F\u0623\u062A \u0627\u0644\u0648\u0631\u062F\u064A\u0629. \u062A\u062D\u0635\u0644 \u0639\u0644\u0649 60 OMS \u0628\u0639\u062F 4 \u062F\u0642\u0627\u0626\u0642.");
+      if (workerId === account?.id) setStatusMessage("\u0628\u062F\u0623\u062A \u0627\u0644\u0648\u0631\u062F\u064A\u0629. \u062A\u062D\u0635\u0644 \u0639\u0644\u0649 60 \u0627\u0648\u0645\u0633 \u0628\u0639\u062F 4 \u062F\u0642\u0627\u0626\u0642.");
       return true;
     };
     const requestVisit = (ownerId, ownerName, placeName) => {
@@ -15442,16 +15442,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             setCitizenActionsOpen(false);
             setJailInteriorOpen(true);
           } else if (power === "fine") {
-            setStatusMessage(`\u062E\u0635\u0645 ${RULER_FINE_OMS} OMS \u0645\u0646 ${target.name}.`);
+            setStatusMessage(`\u062E\u0635\u0645 ${RULER_FINE_OMS} \u0627\u0648\u0645\u0633 \u0645\u0646 ${target.name}.`);
           } else {
-            setStatusMessage(`\u0645\u0643\u0627\u0641\u0623\u0629 ${RULER_REWARD_OMS} OMS \u0648\u0635\u0644\u062A \u0625\u0644\u0649 ${target.name}.`);
+            setStatusMessage(`\u0645\u0643\u0627\u0641\u0623\u0629 ${RULER_REWARD_OMS} \u0627\u0648\u0645\u0633 \u0648\u0635\u0644\u062A \u0625\u0644\u0649 ${target.name}.`);
           }
         });
         return;
       }
       if (power === "fine") {
         setBalances((current) => ({ ...current, [rulerTargetId]: Math.max(0, (current[rulerTargetId] ?? STARTING_CITIZEN_OMS) - RULER_FINE_OMS) }));
-        setStatusMessage(`\u062E\u0635\u0645 ${RULER_FINE_OMS} OMS \u0645\u0646 ${target.name}.`);
+        setStatusMessage(`\u062E\u0635\u0645 ${RULER_FINE_OMS} \u0627\u0648\u0645\u0633 \u0645\u0646 ${target.name}.`);
       } else if (power === "jail") {
         const activeJailed = Object.values(jailUntil).filter((until) => until > Date.now()).length;
         if ((jailUntil[rulerTargetId] || 0) <= Date.now() && activeJailed >= JAIL_CELL_COUNT) {
@@ -15464,7 +15464,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setJailInteriorOpen(true);
       } else {
         setBalances((current) => ({ ...current, [rulerTargetId]: (current[rulerTargetId] ?? STARTING_CITIZEN_OMS) + RULER_REWARD_OMS }));
-        setStatusMessage(`\u0645\u0643\u0627\u0641\u0623\u0629 ${RULER_REWARD_OMS} OMS \u0648\u0635\u0644\u062A \u0625\u0644\u0649 ${target.name}.`);
+        setStatusMessage(`\u0645\u0643\u0627\u0641\u0623\u0629 ${RULER_REWARD_OMS} \u0627\u0648\u0645\u0633 \u0648\u0635\u0644\u062A \u0625\u0644\u0649 ${target.name}.`);
       }
     };
     const resetDemoData = () => {
@@ -15864,7 +15864,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
           return next;
         });
-        if (account && finished.some(([id2]) => id2 === account.id)) setStatusMessage(`\u0627\u0646\u062A\u0647\u062A \u0627\u0644\u0648\u0631\u062F\u064A\u0629. \u062D\u0635\u0644\u062A \u0639\u0644\u0649 ${SHIFT_REWARD_OMS} OMS.`);
+        if (account && finished.some(([id2]) => id2 === account.id)) setStatusMessage(`\u0627\u0646\u062A\u0647\u062A \u0627\u0644\u0648\u0631\u062F\u064A\u0629. \u062D\u0635\u0644\u062A \u0639\u0644\u0649 ${SHIFT_REWARD_OMS} \u0627\u0648\u0645\u0633.`);
       }
       const expired = Object.entries(jailUntil).filter(([, until]) => until <= now);
       if (expired.length) setJailUntil((current) => {
@@ -16263,7 +16263,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setFighter(null);
         setNearbyDoor(null);
         setScreen("city");
-        setStatusMessage(resultStatus === "won" ? "\u0643\u0633\u0628\u062A \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629. \u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639\u060C \u0648\u0631\u0635\u064A\u062F\u0643 \u0632\u0627\u062F 50 OMS." : "\u0627\u0644\u062C\u0648\u0644\u0629 \u062E\u0644\u0635\u062A. \u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639 \u0628\u062F\u0648\u0646 \u0645\u0643\u0627\u0641\u0623\u0629.");
+        setStatusMessage(resultStatus === "won" ? "\u0643\u0633\u0628\u062A \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629. \u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639\u060C \u0648\u0631\u0635\u064A\u062F\u0643 \u0632\u0627\u062F 50 \u0627\u0648\u0645\u0633." : "\u0627\u0644\u062C\u0648\u0644\u0629 \u062E\u0644\u0635\u062A. \u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639 \u0628\u062F\u0648\u0646 \u0645\u0643\u0627\u0641\u0623\u0629.");
       }, 4500);
       return () => window.clearTimeout(returnTimer);
     }, [screen, fighter?.status]);
@@ -16648,7 +16648,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setFighter(null);
       setNearbyDoor(null);
       setScreen("city");
-      setStatusMessage(result?.status === "won" ? "\u0643\u0633\u0628\u062A \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629. \u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639\u060C \u0648\u0631\u0635\u064A\u062F\u0643 \u0632\u0627\u062F 50 OMS." : result?.status === "lost" ? "\u0627\u0644\u062C\u0648\u0644\u0629 \u062E\u0644\u0635\u062A. \u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639 \u0628\u062F\u0648\u0646 \u0645\u0643\u0627\u0641\u0623\u0629." : "\u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639. \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0627\u062A\u0648\u0642\u0641\u062A.");
+      setStatusMessage(result?.status === "won" ? "\u0643\u0633\u0628\u062A \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629. \u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639\u060C \u0648\u0631\u0635\u064A\u062F\u0643 \u0632\u0627\u062F 50 \u0627\u0648\u0645\u0633." : result?.status === "lost" ? "\u0627\u0644\u062C\u0648\u0644\u0629 \u062E\u0644\u0635\u062A. \u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639 \u0628\u062F\u0648\u0646 \u0645\u0643\u0627\u0641\u0623\u0629." : "\u0631\u062C\u0639\u062A \u0644\u0644\u0634\u0627\u0631\u0639. \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629 \u0627\u062A\u0648\u0642\u0641\u062A.");
     };
     const fightMovePress = (direction) => (event) => {
       event.preventDefault();
@@ -17167,7 +17167,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-housing-backdrop", "aria-hidden": "true" }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-street-shops", children: [
               STREET_FACADES.map((shop, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: `cbi-street-facade cbi-fa-${shop.art}`, style: { left: `${index * STREET_FACADE_STEP}px` }, onClick: action(() => shop.project ? openProject(shop.project) : openCityPlace(shop.place)), "aria-label": shop.name, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-street-facade-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: FACADE_ART[shop.art] } }) }, shop.id)),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-mario", style: { left: `${STREET_FACADES.length * STREET_FACADE_STEP}px`, top: "64%" }, onClick: action(() => openCityPlace("mario")), "aria-label": "\u0645\u0627\u0631\u064A\u0648\u060C \u062E\u0645\u0633\u0629 OMS \u0644\u0643\u0644 \u0639\u0645\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0627\u0631\u064A\u0648 \xB7 \u0665 OMS" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-map-hotspot cbi-map-mario", style: { left: `${STREET_FACADES.length * STREET_FACADE_STEP}px`, top: "64%" }, onClick: action(() => openCityPlace("mario")), "aria-label": "\u0645\u0627\u0631\u064A\u0648\u060C \u062E\u0645\u0633\u0629 OMS \u0644\u0643\u0644 \u0639\u0645\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-map-tag", children: "\u0645\u0627\u0631\u064A\u0648 \xB7 \u0665 \u0627\u0648\u0645\u0633" }) }),
               FIGHTS_ENABLED && streetChallengers.map((citizen, index) => {
                 const stops = [{ left: 26, top: 86 }, { left: 54, top: 86 }, { left: 77, top: 86 }];
                 const point = stops[index];
@@ -17369,7 +17369,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
                       item.price,
-                      " OMS"
+                      " \u0627\u0648\u0645\u0633"
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: "\u0623\u0636\u064A\u0641\u064A \u0644\u0644\u0633\u0644\u0629 +" })
                   ] })
@@ -17383,7 +17383,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
                       item.price,
-                      " OMS"
+                      " \u0627\u0648\u0645\u0633"
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: "\u0623\u0636\u064A\u0641\u064A \u0644\u0644\u0633\u0644\u0629 +" })
                   ] })
@@ -17415,7 +17415,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("b", { children: [
                     "\u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A: ",
                     storeTotal,
-                    " OMS"
+                    " \u0627\u0648\u0645\u0633"
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: !storeTotal || storeTotal > mainAccountBalance || !atStoreCounter, onClick: checkoutStoreBasket, children: atStoreCounter ? "\u0627\u062F\u0641\u0639\u064A \u0639\u0646\u062F \u0627\u0644\u0643\u0627\u0634\u064A\u0631" : "\u0627\u0645\u0634 \u0644\u0644\u0643\u0627\u0634\u064A\u0631 \u0644\u0644\u062F\u0641\u0639" }),
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
@@ -17430,12 +17430,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("small", { children: [
                     item.price,
-                    " OMS"
+                    " \u0627\u0648\u0645\u0633"
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("em", { children: item.id === "bed" && currentHouse.petBed ? "\u0645\u0648\u062C\u0648\u062F" : "\u0627\u0634\u062A\u0631\u064A +" })
                 ] }) }, item.id))
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-store-shift-button", disabled: account.kind === "ruler" || !!currentShift, onClick: () => startShift(account.id, "supermarket"), children: currentShift?.place === "supermarket" ? `\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \xB7 \u0628\u0627\u0642\u064A ${formatTime(nowSeconds)}` : "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \xB7 4 \u062F\u0642\u0627\u0626\u0642 / 60 OMS" })
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-store-shift-button", disabled: account.kind === "ruler" || !!currentShift, onClick: () => startShift(account.id, "supermarket"), children: currentShift?.place === "supermarket" ? `\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \xB7 \u0628\u0627\u0642\u064A ${formatTime(nowSeconds)}` : "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \xB7 4 \u062F\u0642\u0627\u0626\u0642 / 60 \u0627\u0648\u0645\u0633" })
             ] }) }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("nav", { className: "cbi-store-controls", "aria-label": "\u0627\u0644\u0645\u0634\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062A", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0645\u0634 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u062D\u0644" }),
@@ -17511,7 +17511,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { className: "pepsi-can-bottom" })
                     ] }) }, product))
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-factory-line-action", disabled: !near || account.kind === "ruler" || !!currentShift, onClick: () => startFactoryShift(kind), children: active ? "\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629" : near ? "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \xB7 \u0664 \u062F\u0642\u0627\u0626\u0642 / \u0666\u0660 OMS" : "\u0627\u0642\u062A\u0631\u0628\u064A \u0645\u0646 \u0627\u0644\u0645\u0627\u0643\u064A\u0646\u0629" })
+                  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-factory-line-action", disabled: !near || account.kind === "ruler" || !!currentShift, onClick: () => startFactoryShift(kind), children: active ? "\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629" : near ? "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 \xB7 \u0664 \u062F\u0642\u0627\u0626\u0642 / \u0666\u0660 \u0627\u0648\u0645\u0633" : "\u0627\u0642\u062A\u0631\u0628\u064A \u0645\u0646 \u0627\u0644\u0645\u0627\u0643\u064A\u0646\u0629" })
                 ] }, kind);
               }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-factory-room-worker worker-indomie", role: "img", "aria-label": "Indomie line worker", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: FACTORY_WORKER_PROFILES[1], className: "cbi-factory-worker-avatar" }) }),
@@ -17611,7 +17611,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   const owned = selectedHouse.furniture.includes(item.id);
                   return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-house-furniture-shop-item", disabled: owned || mainAccountBalance < item.price, onClick: () => buyFurniture(item.id), children: [
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: item.name }),
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: owned ? "\u0641\u064A \u0627\u0644\u0628\u064A\u062A" : `${item.price} OMS` })
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: owned ? "\u0641\u064A \u0627\u0644\u0628\u064A\u062A" : `${item.price} \u0627\u0648\u0645\u0633` })
                   ] }, item.id);
                 }) })
               ] }),
@@ -17686,7 +17686,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("summary", { children: "\u062A\u0648\u0633\u0639\u0629 \u0627\u0644\u0628\u064A\u062A" }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-house-management-items", children: HOUSE_UPGRADES.map((upgrade) => {
                   const owned = upgrade.id === "room" ? currentHouse.rooms > 1 : upgrade.id === "secondFloor" ? currentHouse.secondFloor : upgrade.id === "walls" ? currentHouse.walls : currentHouse.garden;
-                  return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: owned || mainAccountBalance < upgrade.price, onClick: () => buyUpgrade(upgrade.id), children: owned ? `${upgrade.name} \xB7 \u0645\u0648\u062C\u0648\u062F` : `${upgrade.name} \xB7 ${upgrade.price} OMS` }, upgrade.id);
+                  return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: owned || mainAccountBalance < upgrade.price, onClick: () => buyUpgrade(upgrade.id), children: owned ? `${upgrade.name} \xB7 \u0645\u0648\u062C\u0648\u062F` : `${upgrade.name} \xB7 ${upgrade.price} \u0627\u0648\u0645\u0633` }, upgrade.id);
                 }) })
               ] })
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-house-guest-note", children: "\u0623\u0646\u062A\u0650 \u062A\u0632\u0648\u0631\u064A\u0646 \u0627\u0644\u0628\u064A\u062A \u0628\u0625\u0630\u0646 \u0635\u0627\u062D\u0628\u062A\u0647. \u062A\u0642\u062F\u0631 \u062A\u062A\u0645\u0634\u064A \u0641\u064A\u0647\u060C \u0644\u0643\u0646 \u0627\u0644\u0633\u0631\u064A\u0631 \u0648\u0627\u0644\u0645\u0642\u062A\u0646\u064A\u0627\u062A \u062A\u062E\u0635 \u0635\u0627\u062D\u0628 \u0627\u0644\u0628\u064A\u062A." })
@@ -17729,7 +17729,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             setPoliceInteriorOpen(false);
             setJailInteriorOpen(false);
             setStatusMessage(jailInteriorOpen ? "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0627\u0644\u0633\u062C\u0646 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639." : "\u062E\u0631\u062C\u062A\u0650 \u0645\u0646 \u0642\u0633\u0645 \u0627\u0644\u0634\u0631\u0637\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639.");
-          }, playerNode: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-police-avatar-mini" }) }),
+          }, playerNode: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SpritePerson, { profile: visibleProfile, className: "cbi-police-avatar-mini" }), jailRemaining: jailSeconds }),
           citizenActionsOpen && account.kind === "ruler" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RulerCitizenActionsPanel, { citizens: cityCitizens, selectedId: rulerTargetId, onSelect: (id2) => {
             setRulerTargetId(id2);
             const picked = cityCitizens.find((person) => person.id === id2);
@@ -17746,7 +17746,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-close", "aria-label": "\u0625\u063A\u0644\u0627\u0642", onClick: () => setSelectedCityPlace(null), children: "\xD7" })
             ] }),
             selectedCityPlace === "house" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0628\u064A\u062A \u0635\u063A\u064A\u0631 \u0644\u0643\u0644 \u0645\u0648\u0627\u0637\u0646\u060C \u0648\u0627\u0644\u0633\u0631\u064A\u0631 \u0645\u0648\u062C\u0648\u062F \u0645\u0646 \u0627\u0644\u0628\u062F\u0627\u064A\u0629. \u0627\u0644\u062A\u0648\u0633\u0639\u0627\u062A \u0648\u0627\u0644\u0623\u062B\u0627\u062B \u062A\u0643\u0644\u0641 OMS \u062A\u062C\u0631\u064A\u0628\u064A\u0629." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0628\u064A\u062A \u0635\u063A\u064A\u0631 \u0644\u0643\u0644 \u0645\u0648\u0627\u0637\u0646\u060C \u0648\u0627\u0644\u0633\u0631\u064A\u0631 \u0645\u0648\u062C\u0648\u062F \u0645\u0646 \u0627\u0644\u0628\u062F\u0627\u064A\u0629. \u0627\u0644\u062A\u0648\u0633\u0639\u0627\u062A \u0648\u0627\u0644\u0623\u062B\u0627\u062B \u062A\u0643\u0644\u0641 \u0627\u0648\u0645\u0633 \u062A\u062C\u0631\u064A\u0628\u064A\u0629." }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-house-facts", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
                   selectedHouse.rooms,
@@ -17861,7 +17861,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   const owned = upgrade.id === "room" ? selectedHouse.rooms > 1 : upgrade.id === "secondFloor" ? selectedHouse.secondFloor : upgrade.id === "walls" ? selectedHouse.walls : selectedHouse.garden;
                   return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-shop-item", disabled: owned || mainAccountBalance < upgrade.price, onClick: () => buyUpgrade(upgrade.id), children: [
                     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: owned ? "\u062A\u0645" : upgrade.name }),
-                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: owned ? "\u0645\u0648\u062C\u0648\u062F" : `${upgrade.price} OMS` })
+                    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: owned ? "\u0645\u0648\u062C\u0648\u062F" : `${upgrade.price} \u0627\u0648\u0645\u0633` })
                   ] }, upgrade.id);
                 }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { children: "\u0623\u062B\u0627\u062B \u0627\u0644\u063A\u0631\u0641\u0629" }),
@@ -17879,13 +17879,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("strong", { children: [
                   item.price,
-                  " OMS"
+                  " \u0627\u0648\u0645\u0633"
                 ] })
               ] }, item.id)) }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-footer", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", disabled: account.kind === "ruler" || !!currentShift, onClick: () => startShift(account.id, "supermarket"), children: "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 4 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 60 OMS" }) })
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-city-modal-footer", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "cbi-city-action-button", disabled: account.kind === "ruler" || !!currentShift, onClick: () => startShift(account.id, "supermarket"), children: "\u0627\u0628\u062F\u0623 \u0648\u0631\u062F\u064A\u0629 4 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 60 \u0627\u0648\u0645\u0633" }) })
             ] }),
             selectedCityPlace === "factory" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-city-modal-content cbi-factory-modal", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u062E\u062A\u0627\u0631 \u0648\u0627\u062D\u062F\u064B\u0627 \u0645\u0646 \u062E\u0637\u0651\u064A \u0627\u0644\u0625\u0646\u062A\u0627\u062C. \u0633\u0627\u0639\u0627\u062A \u0627\u0644\u0639\u0645\u0644 \u0645\u062A\u0633\u0627\u0648\u064A\u0629: \u0664 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 \u0666\u0660 OMS." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-city-note", children: "\u0627\u062E\u062A\u0627\u0631 \u0648\u0627\u062D\u062F\u064B\u0627 \u0645\u0646 \u062E\u0637\u0651\u064A \u0627\u0644\u0625\u0646\u062A\u0627\u062C. \u0633\u0627\u0639\u0627\u062A \u0627\u0644\u0639\u0645\u0644 \u0645\u062A\u0633\u0627\u0648\u064A\u0629: \u0664 \u062F\u0642\u0627\u0626\u0642 \u0645\u0642\u0627\u0628\u0644 \u0666\u0660 \u0627\u0648\u0645\u0633." }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ProductionLine, { kind: "indomie", active: currentShift?.place === "factory" && currentShift.factoryLine === "indomie", disabled: account.kind === "ruler" || !!currentShift, onShift: () => startShift(account.id, "factory", "indomie") }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ProductionLine, { kind: "pepsi", active: currentShift?.place === "factory" && currentShift.factoryLine === "pepsi", disabled: account.kind === "ruler" || !!currentShift, onShift: () => startShift(account.id, "factory", "pepsi") }),
               statusMessage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Status, { children: statusMessage })
@@ -17924,7 +17924,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "cbi-city-note", children: [
                 "\u0645\u0644\u062C\u0623 \u0627\u0644\u062A\u0628\u0646\u064A \u0645\u0644\u0643 \u0627\u0644\u062F\u0648\u0644\u0629. \u062A\u062A\u0628\u0646\u0649 \u062D\u064A\u0648\u0627\u0646 \u0628\u0631\u0633\u0648\u0645 ",
                 ADOPTION_FEE_OMS,
-                " OMS\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0639\u064A\u0634 \u0645\u0639\u0627\u0643 \u0641\u064A \u0628\u064A\u062A\u0643 \u0632\u064A \u0623\u064A \u062A\u0628\u0646\u064A \u0641\u064A \u0623\u0645\u0631\u064A\u0643\u0627: \u0627\u0633\u0645\u0647 \u0628\u064A\u0638\u0647\u0631 \u0641\u0648\u0642\u0647\u060C \u0648\u0628\u062A\u0623\u0643\u0644\u0647 \u0645\u0646 \u0645\u062E\u0632\u0648\u0646\u0643."
+                " \u0627\u0648\u0645\u0633\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0639\u064A\u0634 \u0645\u0639\u0627\u0643 \u0641\u064A \u0628\u064A\u062A\u0643 \u0632\u064A \u0623\u064A \u062A\u0628\u0646\u064A \u0641\u064A \u0623\u0645\u0631\u064A\u0643\u0627: \u0627\u0633\u0645\u0647 \u0628\u064A\u0638\u0647\u0631 \u0641\u0648\u0642\u0647\u060C \u0648\u0628\u062A\u0623\u0643\u0644\u0647 \u0645\u0646 \u0645\u062E\u0632\u0648\u0646\u0643."
               ] }),
               shelterAnimals.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(EmptyLine, { children: "\u0643\u0644 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0645\u0644\u062C\u0623 \u0627\u062A\u062A\u0628\u0646\u062A." }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-shelter-list", children: shelterAnimals.map((animal) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-pet-card", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-pet-sprite", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: animal.species === "cat" ? pet_cat_default : animal.species === "dog" ? pet_dog_default : animal.species === "rabbit" ? pet_rabbit_default : animal.species === "duck" ? pet_duck_default : pet_hamster_default, alt: speciesLabel(animal.species) }) }),
@@ -17939,7 +17939,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-city-action-button", disabled: account.kind === "ruler" || mainAccountBalance < ADOPTION_FEE_OMS, onClick: () => adoptAnimal(animal.id), children: [
                   "\u062A\u0628\u0646\u064A (",
                   ADOPTION_FEE_OMS,
-                  " OMS)"
+                  " \u0627\u0648\u0645\u0633)"
                 ] })
               ] }, animal.id)) })
             ] }),
@@ -18343,9 +18343,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("aside", { className: "cbi-shawarma-order", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0639\u0646\u062F \u0627\u0644\u0643\u0627\u0634\u064A\u0631" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0648\u062C\u0628\u0629 \u0634\u0627\u0648\u0631\u0645\u0627 \xB7 15 OMS" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: balance === "0 OMS", onClick: onBuy, children: "\u0627\u0637\u0644\u0628\u064A \u0648\u062C\u0628\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: activeShift, onClick: onShift, children: activeShift ? `\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \xB7 ${timeLabel2}` : "\u0648\u0631\u062F\u064A\u0629 \u0664 \u062F\u0642\u0627\u0626\u0642 \xB7 \u0666\u0660 OMS" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0648\u062C\u0628\u0629 \u0634\u0627\u0648\u0631\u0645\u0627 \xB7 15 \u0627\u0648\u0645\u0633" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: balance === "0 \u0627\u0648\u0645\u0633", onClick: onBuy, children: "\u0627\u0637\u0644\u0628\u064A \u0648\u062C\u0628\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", disabled: activeShift, onClick: onShift, children: activeShift ? `\u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \xB7 ${timeLabel2}` : "\u0648\u0631\u062F\u064A\u0629 \u0664 \u062F\u0642\u0627\u0626\u0642 \xB7 \u0666\u0660 \u0627\u0648\u0645\u0633" }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: "\u0627\u0644\u0645\u0634\u0648\u0627\u0631 \u0648\u0627\u0644\u0637\u0644\u0628 \u0645\u062D\u0644\u064A\u0627\u0646 \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629." })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "cbi-shawarma-floor", "aria-hidden": "true" })
@@ -18378,13 +18378,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-ruler-citizen-list", role: "listbox", "aria-label": "\u0627\u062E\u062A\u0627\u0631 \u0645\u0648\u0627\u0637\u0646\u064B\u0627", children: citizens.map((citizen) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", role: "option", "aria-selected": selectedId === citizen.id, onClick: () => onSelect(citizen.id), children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: citizen.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: jailedIds.has(citizen.id) ? "\u062F\u0627\u062E\u0644 \u0632\u0646\u0632\u0627\u0646\u0629" : `${new Intl.NumberFormat("en-US").format(balances[citizen.id] ?? STARTING_CITIZEN_OMS)} OMS` })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: jailedIds.has(citizen.id) ? "\u062F\u0627\u062E\u0644 \u0632\u0646\u0632\u0627\u0646\u0629" : `${new Intl.NumberFormat("en-US").format(balances[citizen.id] ?? STARTING_CITIZEN_OMS)} \u0627\u0648\u0645\u0633` })
       ] }, citizen.id)) }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-ruler-actions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", onClick: () => onAction("fine"), children: [
           "\u062E\u0635\u0645 ",
           RULER_FINE_OMS,
-          " OMS"
+          " \u0627\u0648\u0645\u0633"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", onClick: () => onAction("jail"), children: [
           "\u0633\u062C\u0646 ",
@@ -18394,7 +18394,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", onClick: () => onAction("reward"), children: [
           "\u0645\u0643\u0627\u0641\u0623\u0629 ",
           RULER_REWARD_OMS,
-          " OMS"
+          " \u0627\u0648\u0645\u0633"
         ] })
       ] }),
       status && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-ruler-action-status", role: "status", children: status })
