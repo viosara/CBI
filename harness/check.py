@@ -14,6 +14,7 @@ CELL_W, CELL_H, BASE, PLAYER_H = 240, 260, 220, 180
 ROOM = {"far": "far", "bg": "far", "back": "far", "mid": "mid", "middle": "mid",
         "near": "near", "front": "near", "shadow": "shadow"}
 ANIMS = ["idle", "walk", "sit", "eat", "run", "drink"]
+UPRIGHT = ["idle", "walk", "run"]   # only these must be 180 tall; sit and eat are shorter on purpose
 
 
 def classify(name):
@@ -44,6 +45,11 @@ def boxes_of(im):
 def main():
     args = [a for a in sys.argv[1:]]
     man_path = None
+    prefix = ""
+    if "--prefix" in args:
+        i = args.index("--prefix")
+        prefix = args[i + 1].rstrip("/") + "/"
+        del args[i:i + 2]
     if "--manifest" in args:
         i = args.index("--manifest")
         man_path = args[i + 1]
@@ -58,7 +64,7 @@ def main():
         return 1
 
     bad = 0
-    man = {"format": "cbi-art/1", "cell": {"w": CELL_W, "h": CELL_H, "baseline": BASE, "player_h": PLAYER_H},
+    man = {"format": "cbi-art/1", "room": None, "cell": {"w": CELL_W, "h": CELL_H, "baseline": BASE, "player_h": PLAYER_H},
            "canvas": {"w": W, "h": H, "floor": 470}, "layers": {}, "anims": {}}
     print(f"{'file':34} {'kind':10} {'size':12} verdict")
     print("-" * 92)
@@ -75,7 +81,9 @@ def main():
             ok = (w == W and h == H)
             note = "ok" if ok else f"WRONG SIZE, must be {W}x{H} (off by {w-W:+d}x{h-H:+d})"
             if ok:
-                man["layers"][c["slot"]] = {"file": f, "w": w, "h": h}
+                man["layers"][c["slot"]] = {"file": prefix + f, "w": w, "h": h}
+                if not man.get("room") and c["prefix"] not in ("room", ""):
+                    man["room"] = c["prefix"]
             print(f"{f:34} {'layer.'+c['slot']:10} {w}x{h:<7} {note}")
             if not ok:
                 bad += 1
@@ -91,15 +99,20 @@ def main():
             if not hs:
                 probs.append("empty cells")
             else:
-                if min(hs) < PLAYER_H - 15 or max(hs) > PLAYER_H + 15:
+                if c["anim"] in UPRIGHT and (min(hs) < PLAYER_H - 15 or max(hs) > PLAYER_H + 15):
                     probs.append(f"character height {min(hs)}-{max(hs)}, must be ~{PLAYER_H}")
                 if max(bots) - min(bots) > 8:
                     probs.append(f"baseline moves {max(bots)-min(bots)}px across frames")
                 if len(hs) != len(bb):
                     probs.append("some cells empty")
             if not probs:
-                man["anims"][c["anim"]] = {"file": f, "cells": n,
-                                           "art_h": hs, "art_bottom": bots}
+                man["anims"][c["anim"]] = {
+                    "file": prefix + f,
+                    "frames": [{"index": i, "x": i * CELL_W, "y": 0,
+                                "w": CELL_W, "h": CELL_H,
+                                "art_h": bb[i][3] - bb[i][1],
+                                "art_bottom": bb[i][3]}
+                               for i in range(n) if bb[i]]}
             print(f"{f:34} {'anim.'+c['anim']:10} {w}x{h:<7} {'ok - '+str(n)+' frames, h='+str(min(hs))+'..'+str(max(hs)) if not probs else '; '.join(probs)}")
             if probs:
                 bad += 1
