@@ -2,7 +2,7 @@
    The seven game files are cached so the app opens without a network, but the page, the stylesheet
    and the script are network-first: a new push lands on her next open instead of being served from
    an old cache. The cache name carries the build hashes, so a new build throws the old cache away. */
-const VERSION = '6563d1593d69-b12584754ab5';
+const VERSION = '6563d1593d69-20b57d76fc1b';
 const CACHE = 'cbi-' + VERSION;
 const BASE = new URL('./', self.location).pathname;
 // Only the game itself is precached. The link-preview image and the home-screen icons are fetched by
