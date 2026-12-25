@@ -16808,8 +16808,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-demo-notice", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0646\u0633\u062E\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0643\u0648\u062F \u0648\u0627\u0644\u0628\u064A\u062A \u0648\u0627\u0644\u0631\u0635\u064A\u062F \u0645\u062D\u0641\u0648\u0638\u064A\u0646 \u0641\u064A \u0646\u0641\u0633 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0648\u0627\u0644\u062D\u0633\u0627\u0628 \u0628\u0639\u062F \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u062D\u0645\u064A\u0644. \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u0644\u064A\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0648\u0644\u0627 \u062A\u0646\u062A\u0642\u0644 \u0644\u0623\u062C\u0647\u0632\u0629 \u062A\u0627\u0646\u064A\u0629." })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u062D\u0633\u0627\u0628\u0643 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0648\u0634\u062E\u0635\u064A\u062A\u0643 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0643\u0648\u062F \u0648\u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0648\u0627\u0644\u0631\u0635\u064A\u062F \u0648\u0627\u0644\u0633\u062C\u0646 \u0645\u062D\u0641\u0648\u0638\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631\u060C \u0641\u0623\u064A \u062C\u0647\u0627\u0632 \u062A\u062F\u062E\u0644 \u0645\u0646\u0647 \u0628\u0646\u0641\u0633 \u0627\u0644\u0631\u0642\u0645 \u0648\u0627\u0644\u0643\u0648\u062F \u0647\u062A\u0644\u0627\u0642\u064A\u0647\u0645. \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u0648\u062A\u0642\u062F\u0645\u0643 \u0641\u064A \u0627\u0644\u0644\u0639\u0628 \u0645\u062D\u0641\u0648\u0638\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647." })
           ] })
         ] }),
         screen === "home" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-home-layout", children: [
@@ -16920,7 +16920,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "cbi-code-line", children: "\u0627\u062D\u0641\u0638\u0647 \u0639\u0634\u0627\u0646 \u062A\u0633\u062C\u0644 \u0628\u064A\u0647" }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-code-pending", children: issuedRegistration.localOnly ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u0627\u0644\u0637\u0644\u0628 \u0645\u0627 \u0648\u0635\u0644\u0634 \u0644\u0644\u062D\u0643\u0627\u0645" }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0645\u0634 \u0645\u062A\u0627\u062D \u062F\u0644\u0648\u0642\u062A\u064A\u060C \u0641\u0627\u0644\u0643\u0648\u062F \u062F\u0647 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0628\u0633. \u0627\u0644\u0637\u0644\u0628 \u0645\u0634 \u0647\u064A\u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645 \u0648\u0644\u0627 \u0647\u062A\u0642\u062F\u0631 \u062A\u0644\u0639\u0628 \u0644\u062D\u062F \u0645\u0627 \u062A\u0633\u062C\u0651\u0644 \u062A\u0627\u0646\u064A \u0648\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0634\u063A\u0627\u0644." })
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0645\u0634 \u0645\u062A\u0627\u062D \u062F\u0644\u0648\u0642\u062A\u064A\u060C \u0641\u0627\u0644\u0643\u0648\u062F \u062F\u0647 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0628\u0633. \u062A\u0642\u062F\u0631 \u062A\u0644\u0639\u0628 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647\u060C \u0628\u0633 \u0627\u0644\u0637\u0644\u0628 \u0645\u0634 \u0647\u064A\u0648\u0635\u0644 \u0644\u0644\u062D\u0643\u0627\u0645 \u0648\u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0647\u062A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631." })
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("strong", { children: "\u064A\u062A\u0645 \u0628\u062F\u0621 \u0627\u0644\u0644\u0639\u0628 \u0628\u0639\u062F \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0627\u0643\u0645" }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
@@ -16932,9 +16932,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-code-actions", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-blue", onClick: action(() => {
                 setScreen("citizenLogin");
-                setStatusMessage("\u0637\u0644\u0628\u0643 \u0645\u0633\u062A\u0646\u064A \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0627\u0643\u0645.");
+                setStatusMessage(issuedRegistration.localOnly ? "\u0637\u0644\u0628\u0643 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0628\u0633. \u062A\u0642\u062F\u0631 \u062A\u0644\u0639\u0628\u060C \u0628\u0633 \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0647\u062A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631." : "\u0637\u0644\u0628\u0643 \u0645\u0633\u062A\u0646\u064A \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u062D\u0627\u0643\u0645.");
               }), children: [
-                "\u062A\u0645\u0627\u0645 ",
+                issuedRegistration.localOnly ? "\u0627\u0644\u0639\u0628 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647" : "\u062A\u0645\u0627\u0645",
+                " ",
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u2192" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "cbi-button cbi-button-deep", onClick: action(backHome), children: [
@@ -18221,7 +18222,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         false,
         screen !== "game" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("footer", { className: `cbi-footer ${screen === "city" ? "cbi-footer-city" : ""}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Xo, { children: "CBI \xB7 Sara Mohammed | \u0644\u0639\u0628\u0629 \u0645\u062D\u0644\u064A\u0629. \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637." }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Xo, { children: "CBI \xB7 Sara Mohammed | \u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0643\u0648\u062F \u0648\u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0648\u0627\u0644\u0631\u0635\u064A\u062F \u0648\u0627\u0644\u0633\u062C\u0646 \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631. \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643." }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PixelMark, {})
         ] })
       ] }),
