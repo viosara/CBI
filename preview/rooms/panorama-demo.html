@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>CBI · غرفة بانوراما (تجربة)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#14251C;overflow:hidden;font-family:'Cairo',sans-serif}
+  #fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:1334px;height:750px;transform-origin:50% 50%;overflow:hidden;background:#1E3D2F;border-radius:10px}
+  .layer{position:absolute;left:0;top:0;height:750px;will-change:transform}
+  .layer img{display:block;height:750px;width:3000px;pointer-events:none;user-select:none}
+  #player{position:absolute;width:150px;height:210px;background:url('../SXCJ7GO6.webp') 50% 100%/contain no-repeat;will-change:transform,left,top;
+          filter:drop-shadow(0 6px 6px rgba(40,26,16,.35));transform-origin:50% 100%}
+  #player.walk{animation:bob .34s ease-in-out infinite}
+  @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-6px}}
+  .dust{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,246,214,.55);animation:drift linear infinite}
+  @keyframes drift{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}100%{transform:translate(60px,-120px);opacity:0}}
+  .lamp{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,150,.55),rgba(255,226,150,0));animation:flick 3.2s ease-in-out infinite}
+  @keyframes flick{0%,100%{opacity:.55}45%{opacity:.85}60%{opacity:.45}75%{opacity:.8}}
+  #hud{position:absolute;top:10px;right:10px;display:flex;gap:8px;z-index:60;font:700 13px 'Cairo',sans-serif}
+  #hud span{background:#F3E9D2;color:#14251C;border:3px solid #14251C;border-radius:10px;padding:4px 10px}
+  #pad{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px);gap:4px;z-index:60;
+       background:#F3E9D2;border:3px solid #14251C;border-radius:12px;padding:5px}
+  #pad button{font:700 15px 'Cairo',sans-serif;background:#E7DCC2;color:#14251C;border:2px solid #14251C;border-radius:7px}
+  #meta{position:absolute;left:12px;top:10px;z-index:60;background:rgba(20,37,28,.72);color:#E7DCC2;font:700 11px 'Cairo',sans-serif;padding:4px 8px;border-radius:8px}
+</style></head><body>
+<div id="fit"><div id="stage">
+  <div id="layers"></div>
+  <div id="player"></div>
+  <div id="meta">—</div>
+  <div id="hud"><span>الطاقة 80%</span><span>OMS 100</span></div>
+  <div id="pad">
+    <span></span><button data-k="up">▲</button><span></span>
+    <button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button>
+  </div>
+</div></div>
+<script>
+/* ---- one room, authored as data -------------------------------------------
+   world:      logical size of the whole room (wider than the 1334 view)
+   band:       the depth band her feet can stand in (top = far, bottom = near)
+   scale:      character scale at band.top and band.bottom
+   layers:     src + parallax factor (0 = pinned to the back, 1 = moves with her)
+   objects:    where the seats, doors and counters are, in world units
+   ambient:    lamp positions to flicker, curtain sway, dust count
+--------------------------------------------------------------------------- */
+const ROOM = {
+  id: "palace-hall",
+  world: { w: 3000, h: 750 },
+  band: { top: 560, bottom: 700 },
+  scale: { far: 0.82, near: 1.18 },
+  layers: [
+    { src: "palace-back.webp", parallax: 0.25, z: 0 },
+    { src: "palace-mid.webp",  parallax: 0.55, z: 10 },
+    { src: "palace-near.webp", parallax: 1.15, z: 40 }
+  ],
+  objects: [
+    { id: "throne",    kind: "seat", x: 1500, y: 600 },
+    { id: "desk-west", kind: "desk", x: 700,  y: 620 },
+    { id: "desk-east", kind: "desk", x: 2300, y: 620 },
+    { id: "door",      kind: "door", x: 120,  y: 600 }
+  ],
+  ambient: { lamps: [ {x:300,y:90,r:120}, {x:1200,y:80,r:110}, {x:2100,y:90,r:120}, {x:2700,y:80,r:110} ], curtains: true, dust: 16 }
+};
+
+const VIEW_W = 1334, VIEW_H = 750;
+const stage = document.getElementById("stage");
+const layersEl = document.getElementById("layers");
+const playerEl = document.getElementById("player");
+const metaEl = document.getElementById("meta");
+
+/* contain, never cover - the same rule the game uses */
+function fit(){
+  const s = Math.min(innerWidth / VIEW_W, innerHeight / VIEW_H);
+  stage.style.transform = "scale(" + s + ")";
+}
+addEventListener("resize", fit); fit();
+
+ROOM.layers.forEach(l => {
+  const d = document.createElement("div");
+  d.className = "layer"; d.dataset.p = l.parallax; d.style.zIndex = l.z;
+  const img = document.createElement("img"); img.src = l.src; img.alt = "";
+  d.appendChild(img); layersEl.appendChild(d);
+});
+ROOM.ambient.lamps.forEach(l => {
+  const e = document.createElement("div"); e.className = "lamp";
+  e.style.cssText += `left:${l.x}px;top:${l.y}px;width:${l.r*2}px;height:${l.r*2}px;margin-left:${-l.r}px;z-index:5`;
+  layersEl.appendChild(e);
+});
+for (let i = 0; i < ROOM.ambient.dust; i++){
+  const d = document.createElement("div"); d.className = "dust";
+  d.style.cssText += `left:${Math.random()*VIEW_W}px;top:${300+Math.random()*420}px;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*8}s;z-index:25`;
+  stage.appendChild(d);
+}
+
+const P = { x: 400, y: ROOM.band.bottom, vx: 0, vy: 0, facing: 1, walking: false };
+const keys = {};
+addEventListener("keydown", e => keys[e.key] = true);
+addEventListener("keyup", e => keys[e.key] = false);
+document.querySelectorAll("#pad button").forEach(b => {
+  const k = b.dataset.k;
+  const on = e => { e.preventDefault(); keys[k] = true; };
+  const off = e => { e.preventDefault(); keys[k] = false; };
+  b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off);
+  b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off);
+});
+
+function camera(){ return Math.max(0, Math.min(ROOM.world.w - VIEW_W, P.x - VIEW_W/2)); }
+
+let last = performance.now();
+function frame(t){
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  const speed = 420;                       // world units per second
+  let dx = 0, dy = 0;
+  if (keys.ArrowLeft || keys.left)  dx -= 1;
+  if (keys.ArrowRight || keys.right) dx += 1;
+  if (keys.ArrowUp || keys.up)      dy -= 1;
+  if (keys.ArrowDown || keys.down)  dy += 1;
+  P.x = Math.max(90, Math.min(ROOM.world.w - 90, P.x + dx * speed * dt));
+  P.y = Math.max(ROOM.band.top, Math.min(ROOM.band.bottom, P.y + dy * speed * 0.45 * dt));
+  P.walking = !!(dx || dy);
+  if (dx) P.facing = dx;
+  const cam = camera();
+  layersEl.querySelectorAll(".layer").forEach(l => {
+    l.style.transform = "translateX(" + (-cam * parseFloat(l.dataset.p)) + "px)";
+  });
+  const depth = (P.y - ROOM.band.top) / (ROOM.band.bottom - ROOM.band.top);
+  const sc = ROOM.scale.far + (ROOM.scale.near - ROOM.scale.far) * depth;
+  playerEl.style.left = (P.x - cam - 75) + "px";
+  playerEl.style.top = (P.y - 210) + "px";
+  playerEl.style.transform = "scale(" + sc.toFixed(3) + ") scaleX(" + P.facing + ")";
+  playerEl.style.zIndex = P.y < 620 ? 30 : 50;   // behind the foreground layer when far back
+  playerEl.classList.toggle("walk", P.walking);
+  metaEl.textContent = "x " + Math.round(P.x) + " · depth " + Math.round(depth*100) + "% · scale " + sc.toFixed(2) + " · cam " + Math.round(cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
