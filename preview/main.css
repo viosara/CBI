@@ -580,6 +580,10 @@ footer.cbi-footer,footer.cbi-footer *{font-size:0 !important;line-height:0 !impo
 /* her painting carries the floor: no leftover borders from the drawn hall */
 .cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-floor{border:0 !important;box-shadow:none !important;outline:0 !important}
 .cbi-palace-hall-scene:has(.cbi-room-bg){border:0 !important}
+/* no leftover gold from the drawn hall, and the character reads at the right size in her hall */
+.cbi-palace-hall-scene:has(.cbi-room-bg){background:transparent !important}
+.cbi-palace-hall-scene .cbi-palace-hall-avatar-frame{height:calc(var(--room-h,750px) * 0.22) !important}
+.cbi-palace-hall-scene .cbi-palace-hall-player{width:calc(var(--room-h,750px) * 0.17) !important;height:calc(var(--room-h,750px) * 0.30) !important}
 
 /* ===== home5.css ===== */
 800&family=Cairo:wght@400;600;700;900&display=swap');
