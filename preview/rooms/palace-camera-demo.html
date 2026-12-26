@@ -34,7 +34,7 @@
   const ROOM_W = 2666, ROOM_H = 750;
   const BAND = { back: 615, front: 718 };          // walkable floor band, world units
   const SEAT = { x: 476, y: 554 };                  // centre throne seat, world units
-  const Z = { establish: 0.680, walk: 1.000, seated: 0.860 };
+  const Z = { establish: 1.000, walk: 1.000, seated: 0.860 };  // establishing travels, never zooms out: no bars
   const view = document.getElementById('view'), world = document.getElementById('world');
   const hero = document.getElementById('hero'), caption = document.getElementById('caption');
 
@@ -89,7 +89,7 @@
     if (easing) easing(now);
     else if (beat === 'walk') camX = camForWalk();
     else if (beat === 'seated') camX = camForSeat();
-    else if (beat === 'establish') camX = clamp(487 - visibleW(z) / 2, 0, ROOM_W - visibleW(z));
+    // establish holds the frame it was given; the pan is driven by the easing, not by a follow
     draw();
     requestAnimationFrame(frame);
   }
@@ -99,7 +99,7 @@
     setBeat('establish'); actorX = 900; actorY = 700; camX = 0; z = Z.establish; draw();
     setTimeout(() => {
       setBeat('walk');
-      easeTo(Z.walk, camForWalk(), 900);
+      easeTo(Z.walk, camForWalk(), 1200);   // the reveal is the travel: throne end to her
       const t0 = performance.now(), fromX = actorX, toX = 520, ms = 2600;
       const step = (now) => {
         const t = clamp((now - t0) / ms, 0, 1);
