@@ -519,6 +519,15 @@ footer.cbi-footer,footer.cbi-footer *{font-size:0 !important;line-height:0 !impo
 .cbi-palace-interior-header,.cbi-store-header,.cbi-factory-interior-header,.cbi-house-interior-header,
 .cbi-police-header,.cbi-shawarma-header,.cbi-restaurant-header{margin:0 0 6px 0 !important}
 .cbi-stage-wrap{margin:0 !important;padding:0 !important;box-sizing:border-box !important}
+/* corner control: the move pad's own label was sitting on top of its arrows. One clean pad, label gone. */
+.cbi-palace-hall-controls,.cbi-store-controls{right:2% !important;bottom:2% !important;left:auto !important;width:auto !important;min-width:0 !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;gap:0 !important;padding:4px !important;box-sizing:border-box !important;
+  background:#F3E9D2 !important;border:3px solid #14251C !important;border-radius:12px !important;box-shadow:3px 3px 0 rgba(11,22,17,.45) !important;z-index:14 !important}
+.cbi-palace-hall-controls>span,.cbi-store-controls>span{display:none !important}
+.cbi-palace-hall-controls button,.cbi-store-controls button{background:#E7DCC2 !important;color:#14251C !important;border:2px solid #14251C !important;border-radius:6px !important}
+/* supermarket pet card: readable minimum width in room units */
+.cbi-store-pet-shelf{min-width:calc(var(--room-h,750px) * 0.22) !important}
+.cbi-store-pet-shelf .cbi-store-product-text{font-size:calc(var(--room-h,750px) * 0.019) !important}
 
 /* ===== home5.css ===== */
 800&family=Cairo:wght@400;600;700;900&display=swap');
