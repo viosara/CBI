@@ -6,14 +6,14 @@
   html,body{margin:0;height:100%;background:#0b1510;overflow:hidden;font-family:"Cairo",system-ui,sans-serif}
   #view{position:fixed;inset:0;overflow:hidden;background:#0b1510}
   #world{position:absolute;left:0;top:0;width:2666px;height:750px;transform-origin:0 0;will-change:transform}
-  #art{position:absolute;left:0;top:0;width:2666px;height:750px;background:url(palace-hall-v2.webp) center/100% 100% no-repeat}
+  #art{position:absolute;z-index:0;left:0;top:0;width:2666px;height:750px;background:url(palace-hall-v2.webp) center/100% 100% no-repeat}
   /* the very slow light shift: one element, opacity only */
-  #glow{position:absolute;left:0;top:0;width:2666px;height:750px;background:radial-gradient(120% 95% at 32% 45%, rgba(255,198,122,.13), rgba(255,190,110,0) 62%);animation:shift 19s ease-in-out infinite;will-change:opacity}
+  #glow{position:absolute;z-index:1;left:0;top:0;width:2666px;height:750px;background:radial-gradient(120% 95% at 32% 45%, rgba(255,198,122,.13), rgba(255,190,110,0) 62%);animation:shift 19s ease-in-out infinite;will-change:opacity}
   @keyframes shift{0%,100%{opacity:.55}50%{opacity:1}}
   /* the throne, split out of her own painting: back behind her, front in front of her */
   #throneBack,#throneFront{position:absolute;left:0;top:0;width:2666px;height:750px;background:url(palace-hall-v2.webp) center/100% 100% no-repeat;pointer-events:none}
-  #throneBack{clip-path:inset(120px 2121px 250px 425px)}
-  #throneFront{clip-path:inset(480px 2111px 170px 415px)}
+  #throneBack{z-index:1;clip-path:inset(190px 2106px 280px 415px)}   /* the throne's back, behind her */
+  #throneFront{z-index:3;clip-path:inset(438px 2106px 232px 415px)}   /* the armrest band: crosses her lap only */
   .flame{position:absolute;width:9px;height:24px;margin:-24px 0 0 -4.5px;border-radius:50% 50% 46% 46%;transform-origin:50% 100%;will-change:transform,opacity;
     background:radial-gradient(circle at 50% 72%, #FFF3CE 0%, #FFD98A 38%, #F0A94E 62%, rgba(217,164,65,0) 78%);
     animation-name:flick;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
@@ -25,7 +25,8 @@
   .mote{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,240,208,.5);pointer-events:none;will-change:transform,opacity;
     animation-name:drift;animation-iteration-count:infinite;animation-timing-function:linear}
   @keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.65}88%{opacity:.45}100%{transform:translate(54px,-130px);opacity:0}}
-  .actor{position:absolute;left:0;top:0;width:110px;height:165px;transform-origin:50% 100%;will-change:transform}
+  .actor{position:absolute;z-index:2;left:0;top:0;width:110px;height:165px;transform-origin:50% 100%;will-change:transform}
+  .actor.in-front{z-index:4}   /* once her body is past the armrest's front edge she is in front of it */
   .actor svg{display:block;width:100%;height:100%;overflow:visible}
   .actor .sit{display:none}
   .actor.seated .stand{display:none}
@@ -72,13 +73,14 @@
 (() => {
   const ROOM_W = 2666, ROOM_H = 750;
   const BAND = { back: 615, front: 718 };
-  const SEAT = { x: 476, hip: 512 };              // hips rest on the cushion, not above it
+  const SEAT = { x: 516, hip: 440 };   // the CENTRE throne: cushion centre x 352 image -> 516 world, top 291 image -> 426 world              // hips on the cushion: its top is at world y 426, read off her painting
+  const CHAR_SCALE = 1.285;                        // her standing height 212 world units, so the throne's 122-unit seat is 57% of it
   // the dais: the thrones stand on a platform, then two treads, then the floor she walks on.
   // Ground height is a function of x, so every step is a step and never a fall.
   const GROUND = [
-    { untilX: 500, y: 554 },   // platform, the thrones' own foot line
-    { untilX: 560, y: 600 },   // tread one
-    { untilX: 620, y: 640 },   // tread two
+    { untilX: 500, y: 590 },   // the platform surface in front of the thrones
+    { untilX: 560, y: 625 },   // tread one
+    { untilX: 620, y: 655 },   // tread two
     { untilX: ROOM_W, y: 690 } // the floor and the carpet
   ];
   const groundY = (x) => (GROUND.find((g) => x <= g.untilX) || GROUND[GROUND.length - 1]).y;
@@ -149,25 +151,26 @@
   const push = (t, x, y, seated) => ACTOR.push({ t, x, y, seated });
   const panEnd = T.establish + T.pan;
   const walkEnd = panEnd + T.walk;
-  const seatedFrom = walkEnd + T.sit;
-  const standFrom = seatedFrom + T.hold;
-  const standEnd = standFrom + T.stand;
-  // sit
+  // sit: walk in, climb the treads, stop in front of the throne, turn, then lower onto the front edge
   push(0, ACTOR_START, 690, false);
   push(T.establish, ACTOR_START, 690, false);
   push(panEnd, ACTOR_START, 690, false);
   push(walkEnd, ACTOR_STOP, 690, false);
-  push(seatedFrom, SEAT.x, SEAT.hip, true);
+  const CLIMB = 260, STANDSTILL = 240, LOWER = 620;
+  let t = walkEnd, x = ACTOR_STOP;
+  [[545, 655], [532, 625], [518, 590]].forEach(([nx, ny]) => { t += CLIMB; x = nx; push(t, nx, ny, false); });
+  t += STANDSTILL; push(t, SEAT.x, 590, false);          // standing in front of the seat, on the platform
+  const seatedFrom = t + LOWER;
+  push(seatedFrom, SEAT.x, SEAT.hip, true);              // lowered onto the front edge of the cushion
+  const standFrom = seatedFrom + T.hold;
   push(standFrom, SEAT.x, SEAT.hip, true);
-  // stand up on the dais, in place
-  push(standEnd, SEAT.x, groundY(SEAT.x), false);
+  const RISE = 480;
+  const standEnd = standFrom + RISE;
+  push(standEnd, SEAT.x + 12, 590, false);               // rises forward, off the front edge, onto the platform
   // then down the treads, feet on each one
   const STEP = 200, WALKSEG = 260;
-  let t = standEnd, x = SEAT.x;
-  const legs = [
-    [500, null], [520, null], [560, null], [580, null], [620, null], [640, null], [700, null]
-  ];
-  legs.forEach(([nx]) => {
+  t = standEnd; x = SEAT.x + 12;
+  [540, 560, 580, 600, 620, 640, 700].forEach((nx) => {
     const y = groundY(nx);
     const dropping = Math.abs(y - groundY(x)) > 1;
     t += dropping ? STEP : WALKSEG;
@@ -184,7 +187,9 @@
       if (t <= ACTOR[i].t){
         const a = ACTOR[i - 1], b = ACTOR[i];
         const e = smooth((t - a.t) / Math.max(1, b.t - a.t));
-        return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), seated: (t < a.t + (b.t - a.t) * 0.5) ? a.seated : b.seated };
+        const y = lerp(a.y, b.y, e);
+        // the pose follows her position, not the beat: she is only seated while she is behind the armrest
+        return { x: lerp(a.x, b.x, e), y, seated: y <= 545 };
       }
     }
     return ACTOR[ACTOR.length - 1];
@@ -220,7 +225,7 @@
     const z = t < walkEnd ? Z.walk
       : t < seatedFrom ? lerp(Z.walk, Z.seated, smooth((t - walkEnd) / T.sit))
       : t < standFrom ? Z.seated
-      : lerp(Z.seated, Z.walk, smooth((t - standFrom) / T.stand));
+      : lerp(Z.seated, Z.walk, smooth((t - standFrom) / (standEnd - standFrom)));
     const caption = t < T.establish ? 'المدخل'
       : t < seatedFrom ? 'المشي'
       : t < standEnd ? 'قاعدة على العرش'
@@ -233,9 +238,10 @@
     const camX = clamp(st.camX, 0, camMax(st.z));               // clamped at every z, whatever the clock says
     const ty = (viewH - ROOM_H * s) / 2;
     world.style.transform = `translate3d(${-camX * s}px, ${ty}px, 0) scale(${s})`;
-    const depth = (0.97 + ((st.y - BAND.back) / (BAND.front - BAND.back)) * 0.06) * (st.seated ? 1.12 : 1);
+    const depth = (0.97 + ((st.y - BAND.back) / (BAND.front - BAND.back)) * 0.06) * (st.seated ? 0.92 : 1) * CHAR_SCALE;
     hero.style.transform = `translate3d(${st.x - 55}px, ${st.y - 165}px, 0) scale(${depth})`;
     hero.classList.toggle('seated', st.seated);
+    hero.style.zIndex = st.seated ? 2 : 4;   // the armrest crosses her lap while she sits, never while she walks
     if (caption.textContent !== st.caption) caption.textContent = st.caption;
   }
 
@@ -272,7 +278,7 @@
 
   document.getElementById('play').addEventListener('click', play);
   document.getElementById('sit').addEventListener('click', () => { running = false; renderAt(seatedFrom + 10); });
-  document.getElementById('stand').addEventListener('click', () => { running = false; renderAt(standFrom + T.stand); });
+  document.getElementById('stand').addEventListener('click', () => { running = false; renderAt(standEnd + 400); });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ running = false; }
   });
