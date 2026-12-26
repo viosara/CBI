@@ -1,4 +1,27 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBI · Sara Mohammed</title>
+<!doctype html><html><head><meta charset="utf-8"><script>
+/* Preview build. This path must never be served by a service worker.
+   The root game registers one at /CBI/, and its scope also covers /CBI/preview/, so a device that
+   has played the root can be handed an old cached copy of this page or its files. Drop every
+   registration and cache that covers this path, then load once more straight from the network. */
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  var KEY='cbi-preview-no-sw', guarded=false;
+  try{ guarded = sessionStorage.getItem(KEY)==='1'; }catch(e){}
+  navigator.serviceWorker.getRegistrations().then(function(regs){
+    var here = location.pathname;
+    var mine = regs.filter(function(r){ try{ return here.indexOf(new URL(r.scope).pathname)===0; }catch(e){ return false; } });
+    return Promise.all(mine.map(function(r){ return r.unregister(); })).then(function(){
+      var clear = (window.caches && caches.keys) ? caches.keys().then(function(keys){ return Promise.all(keys.map(function(k){ return caches.delete(k); })); }) : Promise.resolve();
+      return clear.then(function(){
+        if(!mine.length && !navigator.serviceWorker.controller) return;
+        if(guarded) return;
+        try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+        location.reload();
+      });
+    });
+  }).catch(function(){});
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBI · Sara Mohammed</title>
 <meta name="description" content="CBI مدينة كاملة أونلاين: بيوت وشوارع ومحلات ومصنع وقصر، وكل مواطن ليه رصيده وشغله."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="CBI · Sara Mohammed"/>
@@ -334,7 +357,7 @@
  window.instinctFile = Object.freeze({initialRoute: decodeURIComponent(location.hash.slice(1) || '/'), route: path => {if (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') && path.length <= 2048) send('route',path);}, asset: assetURL, request, live});
  const loadStyles = async () => {
    if (!configuration.hasStyles) return;
-   const requested = window.fetch('main.css?v=3b5c7c3d1d1c6c84');
+   const requested = window.fetch('main.css?v=p2-85963071-7f8d18cb');
    // The gateway names the files main.css loads, so they are on their way before the stylesheet has arrived. They are asked for after the script and the stylesheet, which a browser that sends six requests at a time would otherwise hold behind them. The stylesheet waits on these same fetches, and a failed one fails it as before; the catch only keeps that failure from being reported twice.
    for (const name of configuration.styleAssets || []) styleAsset(new URL(name, configuration.host + '/').href).catch(() => {});
    const response = await requested;
@@ -423,24 +446,16 @@
  let scriptAttempts = 0;
  const loadScript = () => {
    const script = document.createElement('script');
-   script.src = assetURL('main.js?v=3b5c7c3d1d1c6c84'); script.crossOrigin = 'anonymous';
+   script.src = assetURL('main.js?v=p2-85963071-7f8d18cb'); script.crossOrigin = 'anonymous';
    script.onload = () => { void waitForContent().then(() => { if (document.documentElement.hasAttribute('data-instinct-full-screen')) send('full-screen', null); send('ready', null); metric('ready'); if (!nativeHost) watchHeight(); }).catch(() => send('load-failed', null)); };
    script.onerror = () => { script.remove(); if (++scriptAttempts < 3) setTimeout(loadScript, 1000 * scriptAttempts); else send('load-failed', null); };
    document.body.append(script);
  };
  const preload = document.createElement('link');
- preload.rel = 'preload'; preload.as = 'script'; preload.crossOrigin = 'anonymous'; preload.href = assetURL('main.js?v=3b5c7c3d1d1c6c84');
+ preload.rel = 'preload'; preload.as = 'script'; preload.crossOrigin = 'anonymous'; preload.href = assetURL('main.js?v=p2-85963071-7f8d18cb');
  document.head.append(preload);
  void loadStyles().then(loadScript).catch(() => send('load-failed', null));
  send('handshake', null);
  if (!nativeHost) send('modal-viewport', null);
-})();</script><script>(function(){
-  if(!('serviceWorker' in navigator)) return;
-  var V='daaeb1c374ff7633-daaeb1c374ff7633', reloaded=false;
-  // a new worker that takes over means this page is running last build's code: reload once, quietly
-  navigator.serviceWorker.addEventListener('controllerchange', function(){ if(reloaded) return; reloaded=true; location.reload(); });
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(r){ r.update(); }).catch(function(){});
-  });
-})();</script>
+})();</script><script>/* preview: no service worker is registered on this path */</script>
 </body></html>
