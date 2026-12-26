@@ -29,11 +29,22 @@
   // Arabic HUD share one coordinate space and nothing drifts when it scales
   function fit() {
     var st = document.getElementById("stage");
-    var s = Math.min(innerWidth / W, innerHeight / H);
-    st.style.transform = "scale(" + s + ")";
-    st.style.left = Math.round((innerWidth - W * s) / 2) + "px";
-    st.style.top = Math.round((innerHeight - H * s) / 2) + "px";
+    var vw = innerWidth, vh = innerHeight;
+    st.style.transformOrigin = "top left";
+    if (vw >= vh) {
+      // landscape screen: the 1024x600 stage fills it, nothing cut off
+      var s = Math.min(vw / W, vh / H);
+      st.style.transform = "translate(" + Math.round((vw - W * s) / 2) + "px," +
+        Math.round((vh - H * s) / 2) + "px) scale(" + s + ")";
+    } else {
+      // upright screen: the game is landscape by her design, so the whole stage turns
+      // on its side and fills the tall screen instead of sitting in it as a strip
+      var t = Math.min(vh / W, vw / H);
+      st.style.transform = "translate(" + Math.round((vw + H * t) / 2) + "px," +
+        Math.round((vh - W * t) / 2) + "px) rotate(90deg) scale(" + t + ")";
+    }
   }
+
   addEventListener("resize", fit);
   fit();
 
@@ -41,6 +52,8 @@
   addEventListener("keydown", function (e) { keys[e.key.toLowerCase()] = true; });
   addEventListener("keyup", function (e) { keys[e.key.toLowerCase()] = false; });
 
+  // Buttons take pointer events, and touch events as well, because a tablet is the
+  // device this is played on and a dead button there is the whole game.
   function hold(id, on, off) {
     var b = document.getElementById(id);
     if (!b) return;
@@ -48,6 +61,9 @@
     b.addEventListener("pointerup", function (e) { e.preventDefault(); off && off(); });
     b.addEventListener("pointercancel", function () { off && off(); });
     b.addEventListener("pointerleave", function () { off && off(); });
+    b.addEventListener("touchstart", function (e) { e.preventDefault(); on(); }, { passive: false });
+    b.addEventListener("touchend", function (e) { e.preventDefault(); off && off(); }, { passive: false });
+    b.addEventListener("touchcancel", function () { off && off(); });
   }
 
   var pad = { l1: false, r1: false, l2: false, r2: false };
@@ -55,6 +71,19 @@
   hold("r1", function () { pad.r1 = true; }, function () { pad.r1 = false; });
   hold("l2", function () { pad.l2 = true; }, function () { pad.l2 = false; });
   hold("r2", function () { pad.r2 = true; }, function () { pad.r2 = false; });
+
+  // attack is a tap, not a hold: one press, one swing
+  var atk = { p1: false, p2: false };
+  function tap(id, who) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    var fire = function (e) { if (e && e.cancelable) e.preventDefault(); atk[who] = true; };
+    b.addEventListener("pointerdown", fire);
+    b.addEventListener("touchstart", fire, { passive: false });
+    b.addEventListener("click", fire);
+  }
+  tap("a1", "p1");
+  tap("a2", "p2");
 
   function puff(scene, key, size, rgb) {
     var c = document.createElement("canvas");
@@ -215,8 +244,8 @@
 
       // ---- attack input ---------------------------------------------------
       if (!fight.over) {
-        if (keys["f"] || keys[" "]) tryAttack(p1, p2, time);
-        if (keys["k"] || keys["enter"] || keys["arrowup"]) tryAttack(p2, p1, time);
+        if (atk.p1 || keys["f"] || keys[" "]) { atk.p1 = false; tryAttack(p1, p2, time); }
+        if (atk.p2 || keys["k"] || keys["enter"] || keys["arrowup"]) { atk.p2 = false; tryAttack(p2, p1, time); }
       }
 
       [p1, p2].forEach(function (p, i) {
