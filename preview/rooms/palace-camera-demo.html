@@ -7,78 +7,146 @@
   #view{position:fixed;inset:0;overflow:hidden;background:#0b1510}
   #world{position:absolute;left:0;top:0;width:2666px;height:750px;transform-origin:0 0;will-change:transform}
   #art{position:absolute;left:0;top:0;width:2666px;height:750px;background:url(palace-hall-v2.webp) center/100% 100% no-repeat}
+  /* the very slow light shift: one element, opacity only */
+  #glow{position:absolute;left:0;top:0;width:2666px;height:750px;background:radial-gradient(120% 95% at 32% 45%, rgba(255,198,122,.13), rgba(255,190,110,0) 62%);animation:shift 19s ease-in-out infinite;will-change:opacity}
+  @keyframes shift{0%,100%{opacity:.55}50%{opacity:1}}
+  /* the throne, split out of her own painting: back behind her, front in front of her */
+  #throneBack,#throneFront{position:absolute;left:0;top:0;width:2666px;height:750px;background:url(palace-hall-v2.webp) center/100% 100% no-repeat;pointer-events:none}
+  #throneBack{clip-path:inset(120px 2121px 250px 425px)}
+  #throneFront{clip-path:inset(480px 2111px 170px 415px)}
+  .flame{position:absolute;width:9px;height:24px;margin:-24px 0 0 -4.5px;border-radius:50% 50% 46% 46%;transform-origin:50% 100%;will-change:transform,opacity;
+    background:radial-gradient(circle at 50% 72%, #FFF3CE 0%, #FFD98A 38%, #F0A94E 62%, rgba(217,164,65,0) 78%);
+    animation-name:flick;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  @keyframes flick{0%,100%{transform:scale(1,1) rotate(0deg);opacity:.95}22%{transform:scale(.9,1.08) rotate(-2.2deg);opacity:.8}47%{transform:scale(1.06,.93) rotate(1.6deg);opacity:1}71%{transform:scale(.95,1.04) rotate(-1.1deg);opacity:.86}86%{transform:scale(1.02,.98) rotate(.8deg);opacity:.97}}
+  .pool{position:absolute;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;pointer-events:none;will-change:opacity;
+    background:radial-gradient(circle, rgba(255,216,146,.30) 0%, rgba(255,196,120,.13) 46%, rgba(255,180,90,0) 72%);
+    animation-name:breathe;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  @keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+  .mote{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,240,208,.5);pointer-events:none;will-change:transform,opacity;
+    animation-name:drift;animation-iteration-count:infinite;animation-timing-function:linear}
+  @keyframes drift{0%{transform:translate(0,0);opacity:0}12%{opacity:.65}88%{opacity:.45}100%{transform:translate(54px,-130px);opacity:0}}
   .actor{position:absolute;left:0;top:0;width:110px;height:165px;transform-origin:50% 100%;will-change:transform}
   .actor svg{display:block;width:100%;height:100%;overflow:visible}
+  .actor .sit{display:none}
+  .actor.seated .stand{display:none}
+  .actor.seated .sit{display:block}
   .shadow{position:absolute;left:50%;bottom:-6px;width:74px;height:16px;transform:translateX(-50%);border-radius:50%;background:rgba(20,37,28,.38);filter:blur(5px)}
-  #caption{position:fixed;top:14px;right:16px;padding:7px 14px;border-radius:999px;background:rgba(243,233,210,.92);color:var(--ink);font-size:15px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  #caption{position:fixed;top:14px;right:16px;padding:7px 14px;border-radius:999px;background:rgba(243,233,210,.92);color:var(--ink);font-size:15px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.25)}
   #bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
   #bar button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
   #bar button:active{transform:translateY(1px)}
 </style></head><body>
-<div id="view"><div id="world"><div id="art"></div><div class="actor" id="hero"><div class="shadow"></div>
-  <svg viewBox="0 0 110 165" aria-hidden="true">
-    <ellipse cx="55" cy="152" rx="30" ry="9" fill="rgba(20,37,28,.22)"/>
-    <path d="M32 150 Q32 96 55 96 Q78 96 78 150 Z" fill="#2F5C46" stroke="#14251C" stroke-width="3.5"/>
-    <path d="M40 118 h30" stroke="#F3E9D2" stroke-width="3" stroke-linecap="round"/>
-    <rect x="41" y="150" width="10" height="12" rx="4" fill="#14251C"/>
-    <rect x="59" y="150" width="10" height="12" rx="4" fill="#14251C"/>
-    <circle cx="55" cy="66" r="32" fill="#F3E9D2" stroke="#14251C" stroke-width="3.5"/>
-    <path d="M23 62 Q27 28 55 28 Q83 28 87 62 Q74 48 55 48 Q36 48 23 62 Z" fill="#14251C"/>
-    <circle cx="45" cy="70" r="4.2" fill="#14251C"/><circle cx="65" cy="70" r="4.2" fill="#14251C"/>
-    <path d="M50 82 q5 5 10 0" stroke="#14251C" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </svg></div></div></div>
+<div id="view"><div id="world">
+  <div id="art"></div>
+  <div id="glow"></div>
+  <div id="ambient"></div>
+  <div id="throneBack"></div>
+  <div class="actor" id="hero">
+    <div class="shadow"></div>
+    <svg class="stand" viewBox="0 0 110 165" aria-hidden="true">
+      <path d="M32 150 Q32 96 55 96 Q78 96 78 150 Z" fill="#2F5C46" stroke="#14251C" stroke-width="3.5"/>
+      <path d="M40 118 h30" stroke="#F3E9D2" stroke-width="3" stroke-linecap="round"/>
+      <rect x="41" y="150" width="10" height="12" rx="4" fill="#14251C"/>
+      <rect x="59" y="150" width="10" height="12" rx="4" fill="#14251C"/>
+      <circle cx="55" cy="66" r="32" fill="#F3E9D2" stroke="#14251C" stroke-width="3.5"/>
+      <path d="M23 62 Q27 28 55 28 Q83 28 87 62 Q74 48 55 48 Q36 48 23 62 Z" fill="#14251C"/>
+      <circle cx="45" cy="70" r="4.2" fill="#14251C"/><circle cx="65" cy="70" r="4.2" fill="#14251C"/>
+      <path d="M50 82 q5 5 10 0" stroke="#14251C" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="sit" viewBox="0 0 110 165" aria-hidden="true">
+      <path d="M30 165 Q34 118 55 116 Q76 118 80 165 Z" fill="#2F5C46" stroke="#14251C" stroke-width="3.5"/>
+      <path d="M34 140 h42" stroke="#F3E9D2" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20 128 q10 -6 22 -4" stroke="#14251C" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M90 128 q-10 -6 -22 -4" stroke="#14251C" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="55" cy="86" r="32" fill="#F3E9D2" stroke="#14251C" stroke-width="3.5"/>
+      <path d="M23 82 Q27 48 55 48 Q83 48 87 82 Q74 68 55 68 Q36 68 23 82 Z" fill="#14251C"/>
+      <circle cx="45" cy="90" r="4.2" fill="#14251C"/><circle cx="65" cy="90" r="4.2" fill="#14251C"/>
+      <path d="M50 102 q5 5 10 0" stroke="#14251C" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div id="throneFront"></div>
+</div></div>
 <div id="caption">المدخل</div>
 <div id="bar"><button id="play">شغّل التسلسل</button><button id="sit">اقعد</button><button id="stand">قف</button></div>
 <script>
 (() => {
   const ROOM_W = 2666, ROOM_H = 750;
-  const BAND = { back: 615, front: 718 };          // walkable floor band, world units
-  const SEAT = { x: 476, y: 554 };                  // centre throne seat, world units
-  const Z = { establish: 1.000, walk: 1.000, seated: 0.860 };  // establishing travels, never zooms out: no bars
+  const BAND = { back: 615, front: 718 };        // walkable floor band, world units
+  const SEAT = { x: 476, hip: 500 };             // centre throne: seat centre and the line her hips rest on
+  // her rule: never below 1.000 anywhere, so the painting is always larger than the viewport
+  const Z = { establish: 1.120, walk: 1.120, seated: 1.000 };
   const view = document.getElementById('view'), world = document.getElementById('world');
   const hero = document.getElementById('hero'), caption = document.getElementById('caption');
 
+  // ambient layer: a handful of transforms and opacities, behind the character, on top of the painting only as light
+  const AMBIENT = [
+    { kind: 'sconce', x: 37,  y: 352 }, { kind: 'sconce', x: 510, y: 440 },
+    { kind: 'lamp',   x: 879, y: 220 }, { kind: 'lamp',   x: 1655, y: 173 }, { kind: 'lamp', x: 2285, y: 154 },
+  ];
+  const ambient = document.getElementById('ambient');
+  let seed = 7;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  AMBIENT.forEach((a, i) => {
+    const pool = document.createElement('div');
+    pool.className = 'pool';
+    pool.style.left = a.x + 'px'; pool.style.top = (a.y + 40) + 'px';
+    pool.style.animationDuration = (5.4 + rnd() * 3.6).toFixed(2) + 's';
+    pool.style.animationDelay = (-rnd() * 4).toFixed(2) + 's';
+    ambient.append(pool);
+    const flames = a.kind === 'lamp' ? [-36, 36] : [0];
+    flames.forEach((dx) => {
+      const f = document.createElement('div');
+      f.className = 'flame';
+      f.style.left = (a.x + dx) + 'px'; f.style.top = a.y + 'px';
+      f.style.animationDuration = (2.2 + rnd() * 1.9).toFixed(2) + 's';   // every flame its own rhythm
+      f.style.animationDelay = (-rnd() * 3).toFixed(2) + 's';
+      ambient.append(f);
+    });
+  });
+  for (let i = 0; i < 10; i++) {
+    const m = document.createElement('div');
+    m.className = 'mote';
+    m.style.left = (300 + rnd() * 2200) + 'px'; m.style.top = (330 + rnd() * 320) + 'px';
+    m.style.animationDuration = (18 + rnd() * 10).toFixed(1) + 's';
+    m.style.animationDelay = (-rnd() * 20).toFixed(1) + 's';
+    ambient.append(m);
+  }
+
   let viewW = 1334, viewH = 750, worldScale = 1;
   let z = Z.establish, camX = 0;
-  let target = { z: Z.establish, camX: 0, actorX: 900, actorY: 700 };
-  let actorX = 900, actorY = 700, facing = 1, beat = 'establish';
+  let actorX = 900, actorY = 690, facing = 1, beat = 'establish';
   let easing = null;
 
-  function resize(){
-    viewW = view.clientWidth; viewH = view.clientHeight;
-    worldScale = viewH / ROOM_H;
-    draw();
-  }
+  function resize(){ viewW = view.clientWidth; viewH = view.clientHeight; worldScale = viewH / ROOM_H; draw(); }
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   function visibleW(atZ){ return viewW / (worldScale * atZ); }
+  function camMax(atZ){ return Math.max(0, ROOM_W - visibleW(atZ)); }
 
   function setBeat(name){
     beat = name;
-    if (name === 'establish'){ caption.textContent = 'المدخل'; target.z = Z.establish; }
-    if (name === 'walk'){ caption.textContent = 'المشي'; target.z = Z.walk; }
-    if (name === 'seated'){ caption.textContent = 'قاعدة على العرش'; target.z = Z.seated; }
+    if (name === 'establish'){ caption.textContent = 'المدخل'; z = Z.establish; }
+    if (name === 'walk'){ caption.textContent = 'المشي'; z = Z.walk; }
+    if (name === 'seated'){ caption.textContent = 'قاعدة على العرش'; z = Z.seated; }
+    hero.classList.toggle('seated', name === 'seated');
   }
 
-  function easeTo(toZ, toCamX, ms){
+  function easeTo(toZ, toCamX, ms, done){
     const fromZ = z, fromX = camX, t0 = performance.now();
     easing = (now) => {
       const t = clamp((now - t0) / ms, 0, 1);
       const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
       z = fromZ + (toZ - fromZ) * e;
       camX = fromX + (toCamX - fromX) * e;
-      if (t >= 1) easing = null;
+      if (t >= 1){ easing = null; if (done) done(); }
     };
   }
 
-  function camForWalk(){
-    return clamp(actorX - visibleW(z) * 0.42, 0, ROOM_W - visibleW(z));
-  }
-  function camForSeat(){
-    return clamp(SEAT.x - visibleW(Z.seated) * 0.30, 0, ROOM_W - visibleW(Z.seated));
-  }
+  const camForWalk = () => clamp(actorX - visibleW(z) * 0.42, 0, camMax(z));
+  const camForSeat = () => clamp(SEAT.x - visibleW(Z.seated) * 0.30, 0, camMax(Z.seated));
 
   function draw(){
     const s = worldScale * z;
+    camX = clamp(camX, 0, camMax(z));                       // clamped at every z, whatever the easing did
     const ty = (viewH - ROOM_H * s) / 2;
     world.style.transform = `translate(${-camX * s}px, ${ty}px) scale(${s})`;
     const depth = 0.97 + ((actorY - BAND.back) / (BAND.front - BAND.back)) * 0.06;
@@ -89,48 +157,52 @@
     if (easing) easing(now);
     else if (beat === 'walk') camX = camForWalk();
     else if (beat === 'seated') camX = camForSeat();
-    // establish holds the frame it was given; the pan is driven by the easing, not by a follow
     draw();
     requestAnimationFrame(frame);
   }
 
-  // the three beats, driven by one timer so the video is repeatable
+  function sit(){
+    setBeat('seated');
+    actorX = SEAT.x; actorY = SEAT.hip; facing = 1;
+    easeTo(Z.seated, camForSeat(), 1000);
+  }
+  function stand(){
+    setBeat('walk');
+    actorY = 690;
+    easeTo(Z.walk, camForWalk(), 900);
+  }
+
+  // one repeatable timeline: the reveal is a pan, not a zoom out
   function play(){
-    setBeat('establish'); actorX = 900; actorY = 700; camX = 0; z = Z.establish; draw();
+    setBeat('establish'); hero.classList.remove('seated');
+    actorX = 900; actorY = 690; camX = 0; z = Z.establish; draw();
     setTimeout(() => {
       setBeat('walk');
-      easeTo(Z.walk, camForWalk(), 1200);   // the reveal is the travel: throne end to her
-      const t0 = performance.now(), fromX = actorX, toX = 520, ms = 2600;
+      easeTo(Z.walk, camForWalk(), 1200);
+      const t0 = performance.now(), fromX = actorX, toX = 520, ms = 2400;
       const step = (now) => {
         const t = clamp((now - t0) / ms, 0, 1);
-        actorX = fromX + (toX - fromX) * t;
-        facing = -1;
-        if (t < 1) requestAnimationFrame(step);
-        else {
-          setBeat('seated');
-          actorX = SEAT.x; actorY = SEAT.y; facing = 1;
-          easeTo(Z.seated, camForSeat(), 1000);
-        }
+        actorX = fromX + (toX - fromX) * t; facing = -1;
+        if (t < 1) requestAnimationFrame(step); else sit();
       };
       requestAnimationFrame(step);
     }, 500);
+    setTimeout(() => { if (beat === 'seated') stand(); }, 500 + 1200 + 2400 + 1000 + 1600);
   }
 
   document.getElementById('play').addEventListener('click', play);
-  document.getElementById('sit').addEventListener('click', () => {
-    setBeat('seated'); actorX = SEAT.x; actorY = SEAT.y; easeTo(Z.seated, camForSeat(), 1000);
-  });
-  document.getElementById('stand').addEventListener('click', () => {
-    setBeat('walk'); actorY = 690; easeTo(Z.walk, camForWalk(), 900);
-  });
+  document.getElementById('sit').addEventListener('click', sit);
+  document.getElementById('stand').addEventListener('click', stand);
   window.addEventListener('keydown', (e) => {
     if (beat === 'seated') return;
     if (e.key === 'ArrowLeft') actorX = clamp(actorX - 14, 60, ROOM_W - 60);
     if (e.key === 'ArrowRight') actorX = clamp(actorX + 14, 60, ROOM_W - 60);
   });
   window.addEventListener('resize', resize);
-  window.cameraDemo = { play, sit: () => document.getElementById('sit').click(), stand: () => document.getElementById('stand').click(),
-    state: () => ({ beat, z: +z.toFixed(3), camX: Math.round(camX), actorX: Math.round(actorX), visibleW: Math.round(visibleW(z)) }) };
+  window.cameraDemo = { play, sit, stand,
+    state: () => ({ beat, z: +z.toFixed(3), camX: Math.round(camX), actorX: Math.round(actorX), actorY: Math.round(actorY), visibleW: Math.round(visibleW(z)), camMax: Math.round(camMax(z)) }) };
   resize(); requestAnimationFrame(frame);
+  // autoplay for the recording; a person pressing the buttons gets the same timeline
+  if (!location.search.includes('manual')) setTimeout(play, 600);
 })();
 </script></body></html>
