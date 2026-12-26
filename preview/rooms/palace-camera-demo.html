@@ -71,14 +71,14 @@
 <script>
 (() => {
   const ROOM_W = 2666, ROOM_H = 750;
-  const BAND = { back: 615, front: 718 };        // walkable floor band, world units
-  const SEAT = { x: 476, hip: 500 };             // centre throne: seat centre and the line her hips rest on
-  // her rule: never below 1.000 anywhere, so the painting is always larger than the viewport
-  const Z = { establish: 1.120, walk: 1.120, seated: 1.000 };
+  const BAND = { back: 615, front: 718 };
+  const SEAT = { x: 476, hip: 512 };              // hips rest on the cushion, not above it
+  const Z = { establish: 1.120, walk: 1.120, seated: 1.000 };   // never below 1.000 anywhere
+  const T = { establish: 500, pan: 1200, walk: 2400, sit: 1000, hold: 1600, stand: 900 };
   const view = document.getElementById('view'), world = document.getElementById('world');
   const hero = document.getElementById('hero'), caption = document.getElementById('caption');
 
-  // ambient layer: a handful of transforms and opacities, behind the character, on top of the painting only as light
+  // ---- ambient layer: transforms and opacity only, behind the character
   const AMBIENT = [
     { kind: 'sconce', x: 37,  y: 352 }, { kind: 'sconce', x: 510, y: 440 },
     { kind: 'lamp',   x: 879, y: 220 }, { kind: 'lamp',   x: 1655, y: 173 }, { kind: 'lamp', x: 2285, y: 154 },
@@ -86,21 +86,21 @@
   const ambient = document.getElementById('ambient');
   let seed = 7;
   const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-  AMBIENT.forEach((a, i) => {
+  const pools = [], flames = [], motes = [];
+  AMBIENT.forEach((a) => {
     const pool = document.createElement('div');
     pool.className = 'pool';
     pool.style.left = a.x + 'px'; pool.style.top = (a.y + 40) + 'px';
     pool.style.animationDuration = (5.4 + rnd() * 3.6).toFixed(2) + 's';
     pool.style.animationDelay = (-rnd() * 4).toFixed(2) + 's';
-    ambient.append(pool);
-    const flames = a.kind === 'lamp' ? [-36, 36] : [0];
-    flames.forEach((dx) => {
+    ambient.append(pool); pools.push(pool);
+    (a.kind === 'lamp' ? [-36, 36] : [0]).forEach((dx) => {
       const f = document.createElement('div');
       f.className = 'flame';
       f.style.left = (a.x + dx) + 'px'; f.style.top = a.y + 'px';
-      f.style.animationDuration = (2.2 + rnd() * 1.9).toFixed(2) + 's';   // every flame its own rhythm
+      f.style.animationDuration = (2.2 + rnd() * 1.9).toFixed(2) + 's';
       f.style.animationDelay = (-rnd() * 3).toFixed(2) + 's';
-      ambient.append(f);
+      ambient.append(f); flames.push(f);
     });
   });
   for (let i = 0; i < 10; i++) {
@@ -109,100 +109,126 @@
     m.style.left = (300 + rnd() * 2200) + 'px'; m.style.top = (330 + rnd() * 320) + 'px';
     m.style.animationDuration = (18 + rnd() * 10).toFixed(1) + 's';
     m.style.animationDelay = (-rnd() * 20).toFixed(1) + 's';
-    ambient.append(m);
+    ambient.append(m); motes.push(m);
   }
 
+  const params = new URLSearchParams(location.search);
+  const lite = params.has('lite');
+  let level = lite ? 3 : 0;                       // 0 full, 1 no motes, 2 no pools, 3 no ambient at all
+  function applyLevel(){
+    motes.forEach((m) => (m.style.display = level >= 1 ? 'none' : ''));
+    pools.forEach((p) => (p.style.display = level >= 2 ? 'none' : ''));
+    flames.forEach((f) => (f.style.display = level >= 3 ? 'none' : ''));
+    ambient.style.display = level >= 3 ? 'none' : '';
+    document.documentElement.dataset.ambientLevel = String(level);
+  }
+  applyLevel();
+
+  // ---- geometry
   let viewW = 1334, viewH = 750, worldScale = 1;
-  let z = Z.establish, camX = 0;
-  let actorX = 900, actorY = 690, facing = 1, beat = 'establish';
-  let easing = null;
-
-  function resize(){ viewW = view.clientWidth; viewH = view.clientHeight; worldScale = viewH / ROOM_H; draw(); }
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  function visibleW(atZ){ return viewW / (worldScale * atZ); }
-  function camMax(atZ){ return Math.max(0, ROOM_W - visibleW(atZ)); }
+  const smooth = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const visibleW = (atZ) => viewW / (worldScale * atZ);
+  const camMax = (atZ) => Math.max(0, ROOM_W - visibleW(atZ));
+  const followCam = (x, atZ) => clamp(x - visibleW(atZ) * 0.42, 0, camMax(atZ));
+  const seatCam = () => clamp(SEAT.x - visibleW(Z.seated) * 0.30, 0, camMax(Z.seated));
 
-  function setBeat(name){
-    beat = name;
-    if (name === 'establish'){ caption.textContent = 'المدخل'; z = Z.establish; }
-    if (name === 'walk'){ caption.textContent = 'المشي'; z = Z.walk; }
-    if (name === 'seated'){ caption.textContent = 'قاعدة على العرش'; z = Z.seated; }
-    hero.classList.toggle('seated', name === 'seated');
+  const TOTAL = T.establish + T.pan + T.walk + T.sit + T.hold + T.stand;
+  const walkEnd = T.establish + T.pan + T.walk;                  // 4100
+  const seatedFrom = walkEnd + T.sit;                            // 5100
+  const standFrom = seatedFrom + T.hold;                         // 6700
+  const ACTOR_START = 900, ACTOR_STOP = 520;
+
+  // The camera is one continuous path: keyframes joined by smoothstep, so every segment starts and
+  // ends at zero velocity. Nothing is re-derived at a handover and nothing can reverse.
+  const kf = () => {
+    const panEnd = T.establish + T.pan;
+    const cPan = followCam(ACTOR_START, Z.walk);      // where the pan lands
+    const cWalkEnd = followCam(ACTOR_STOP, Z.walk);   // where she stops walking
+    return [
+      [0, 0], [T.establish, 0],                        // establishing hold
+      [panEnd, cPan],                                  // the pan
+      [walkEnd, cWalkEnd],                             // follow her down the hall
+      [standFrom, cWalkEnd],                           // seated: the camera holds where the walk left it
+      [standFrom + T.stand, followCam(SEAT.x, Z.walk)],// stand, walking camera comes back
+      [TOTAL + 800, followCam(SEAT.x, Z.walk)],
+    ];
+  };
+  function pathAt(keys, t){
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++){
+      if (t <= keys[i][0]){
+        const [t0, v0] = keys[i - 1], [t1, v1] = keys[i];
+        return lerp(v0, v1, smooth((t - t0) / Math.max(1, t1 - t0)));
+      }
+    }
+    return keys[keys.length - 1][1];
+  }
+  function stateAt(t){
+    const camX = pathAt(kf(), t);
+    const z = t < walkEnd ? Z.walk
+      : t < seatedFrom ? lerp(Z.walk, Z.seated, smooth((t - walkEnd) / T.sit))
+      : t < standFrom ? Z.seated
+      : lerp(Z.seated, Z.walk, smooth((t - standFrom) / T.stand));
+    let x, y, seated, caption;
+    if (t < T.establish + T.pan){ x = ACTOR_START; y = 690; seated = false; caption = t < T.establish ? 'المدخل' : 'المشي'; }
+    else if (t < walkEnd){ x = lerp(ACTOR_START, ACTOR_STOP, (t - T.establish - T.pan) / T.walk); y = 690; seated = false; caption = 'المشي'; }
+    else if (t < seatedFrom){ const e = smooth((t - walkEnd) / T.sit); x = lerp(ACTOR_STOP, SEAT.x, e); y = lerp(690, SEAT.hip, e); seated = e > .55; caption = 'قاعدة على العرش'; }
+    else if (t < standFrom){ x = SEAT.x; y = SEAT.hip; seated = true; caption = 'قاعدة على العرش'; }
+    else if (t < standFrom + T.stand){ const e = smooth((t - standFrom) / T.stand); x = SEAT.x; y = lerp(SEAT.hip, 690, e); seated = e < .45; caption = 'المشي'; }
+    else { x = SEAT.x; y = 690; seated = false; caption = 'المشي'; }
+    return { z, camX, x, y, seated, caption };
   }
 
-  function easeTo(toZ, toCamX, ms, done){
-    const fromZ = z, fromX = camX, t0 = performance.now();
-    easing = (now) => {
-      const t = clamp((now - t0) / ms, 0, 1);
-      const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
-      z = fromZ + (toZ - fromZ) * e;
-      camX = fromX + (toCamX - fromX) * e;
-      if (t >= 1){ easing = null; if (done) done(); }
-    };
-  }
-
-  const camForWalk = () => clamp(actorX - visibleW(z) * 0.42, 0, camMax(z));
-  const camForSeat = () => clamp(SEAT.x - visibleW(Z.seated) * 0.30, 0, camMax(Z.seated));
-
-  function draw(){
-    const s = worldScale * z;
-    camX = clamp(camX, 0, camMax(z));                       // clamped at every z, whatever the easing did
+  function draw(st){
+    const s = worldScale * st.z;
+    const camX = clamp(st.camX, 0, camMax(st.z));               // clamped at every z, whatever the clock says
     const ty = (viewH - ROOM_H * s) / 2;
-    world.style.transform = `translate(${-camX * s}px, ${ty}px) scale(${s})`;
-    const depth = 0.97 + ((actorY - BAND.back) / (BAND.front - BAND.back)) * 0.06;
-    hero.style.transform = `translate(${actorX - 55}px, ${actorY - 165}px) scale(${depth}) scaleX(${facing})`;
+    world.style.transform = `translate3d(${-camX * s}px, ${ty}px, 0) scale(${s})`;
+    const depth = (0.97 + ((st.y - BAND.back) / (BAND.front - BAND.back)) * 0.06) * (st.seated ? 1.12 : 1);
+    hero.style.transform = `translate3d(${st.x - 55}px, ${st.y - 165}px, 0) scale(${depth})`;
+    hero.classList.toggle('seated', st.seated);
+    if (caption.textContent !== st.caption) caption.textContent = st.caption;
   }
 
-  function frame(now){
-    if (easing) easing(now);
-    else if (beat === 'walk') camX = camForWalk();
-    else if (beat === 'seated') camX = camForSeat();
-    draw();
-    requestAnimationFrame(frame);
-  }
+  function resize(){ viewW = view.clientWidth; viewH = view.clientHeight; worldScale = viewH / ROOM_H; }
+  window.addEventListener('resize', () => { resize(); draw(stateAt(clock)); });
 
-  function sit(){
-    setBeat('seated');
-    actorX = SEAT.x; actorY = SEAT.hip; facing = 1;
-    easeTo(Z.seated, camForSeat(), 1000);
+  // ---- clock: the live page and the recording use the same function of time
+  let clock = 0, started = 0, running = false;
+  const frames = [];
+  function renderAt(t){ clock = t; draw(stateAt(t)); }
+  function loop(now){
+    if (!started) started = now;
+    if (running) clock = now - started;
+    renderAt(clock);
+    frames.push(now);
+    if (frames.length > 90) frames.shift();
+    requestAnimationFrame(loop);
   }
-  function stand(){
-    setBeat('walk');
-    actorY = 690;
-    easeTo(Z.walk, camForWalk(), 900);
-  }
-
-  // one repeatable timeline: the reveal is a pan, not a zoom out
-  function play(){
-    setBeat('establish'); hero.classList.remove('seated');
-    actorX = 900; actorY = 690; camX = 0; z = Z.establish; draw();
-    setTimeout(() => {
-      setBeat('walk');
-      easeTo(Z.walk, camForWalk(), 1200);
-      const t0 = performance.now(), fromX = actorX, toX = 520, ms = 2400;
-      const step = (now) => {
-        const t = clamp((now - t0) / ms, 0, 1);
-        actorX = fromX + (toX - fromX) * t; facing = -1;
-        if (t < 1) requestAnimationFrame(step); else sit();
-      };
-      requestAnimationFrame(step);
-    }, 500);
-    setTimeout(() => { if (beat === 'seated') stand(); }, 500 + 1200 + 2400 + 1000 + 1600);
-  }
+  function play(){ started = 0; clock = 0; running = true; renderAt(0); }
+  function stop(){ running = false; }
 
   document.getElementById('play').addEventListener('click', play);
-  document.getElementById('sit').addEventListener('click', sit);
-  document.getElementById('stand').addEventListener('click', stand);
+  document.getElementById('sit').addEventListener('click', () => { running = false; renderAt(seatedFrom + 10); });
+  document.getElementById('stand').addEventListener('click', () => { running = false; renderAt(standFrom + T.stand); });
   window.addEventListener('keydown', (e) => {
-    if (beat === 'seated') return;
-    if (e.key === 'ArrowLeft') actorX = clamp(actorX - 14, 60, ROOM_W - 60);
-    if (e.key === 'ArrowRight') actorX = clamp(actorX + 14, 60, ROOM_W - 60);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ running = false; }
   });
-  window.addEventListener('resize', resize);
-  window.cameraDemo = { play, sit, stand,
-    state: () => ({ beat, z: +z.toFixed(3), camX: Math.round(camX), actorX: Math.round(actorX), actorY: Math.round(actorY), visibleW: Math.round(visibleW(z)), camMax: Math.round(camMax(z)) }) };
-  resize(); requestAnimationFrame(frame);
-  // autoplay for the recording; a person pressing the buttons gets the same timeline
-  if (!location.search.includes('manual')) setTimeout(play, 600);
+
+  window.cameraDemo = {
+    play, stop, renderAt,
+    state: () => { const st = stateAt(clock); return { t: Math.round(clock), beat: st.caption, z: +st.z.toFixed(3), camX: +st.camX.toFixed(2), x: +st.x.toFixed(2), y: +st.y.toFixed(2), seated: st.seated, visibleW: Math.round(visibleW(st.z)), camMax: Math.round(camMax(st.z)), ambientLevel: level }; },
+    fps: () => { if (frames.length < 10) return null; const d = frames.slice(1).map((v, i) => v - frames[i]); const a = d.reduce((x, y) => x + y, 0) / d.length; return +(1000 / a).toFixed(1); },
+    // camera trace for the judder check: x per frame at a fixed 60 Hz clock
+    trace: (fromMs, toMs, stepMs) => { const out = []; for (let t = fromMs; t <= toMs; t += stepMs){ const st = stateAt(t); out.push([Math.round(t), +st.camX.toFixed(3)]); } return out; },
+    timeline: { TOTAL, walkEnd, seatedFrom, standFrom },
+  };
+
+  resize();
+  if (params.has('still')) { renderAt(Number(params.get('still')) || 0); }
+  else requestAnimationFrame(loop);
+  if (!params.has('manual') && !params.has('still')) setTimeout(play, 600);
 })();
 </script></body></html>
