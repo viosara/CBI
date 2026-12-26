@@ -39,6 +39,9 @@
   #bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
   #bar button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
   #bar button:active{transform:translateY(1px)}
+  #who{position:fixed;top:14px;left:16px;display:flex;gap:6px}
+  #who button{font:inherit;font-size:13px;font-weight:700;color:var(--cream);background:rgba(20,37,28,.72);border:1.5px solid rgba(243,233,210,.55);border-radius:999px;padding:5px 13px;cursor:pointer}
+  #who button.on{color:var(--ink);background:var(--gold);border-color:var(--ink)}
 </style></head><body>
 <div id="view"><div id="world">
   <div id="art"></div>
@@ -55,6 +58,7 @@
   <img class="tf tf-post-r" src="chars/lion-r.png" alt="">
 </div></div>
 <div id="caption">المدخل</div>
+<div id="who"><button data-w="sara">سارة</button><button data-w="mo">مو</button><button data-w="omar">عمر</button></div>
 <div id="bar"><button id="play">شغّل التسلسل</button><button id="sit">العرش</button><button id="stand">المشي</button></div>
 <script>
 (() => {
@@ -73,8 +77,8 @@
     { untilX: ROOM_W, y: 690 } // the floor and the carpet
   ];
   const groundY = (x) => (GROUND.find((g) => x <= g.untilX) || GROUND[GROUND.length - 1]).y;
-  const Z = { establish: 1.120, walk: 1.120, seated: 1.120 };   // never below 1.000 anywhere
-  const T = { establish: 500, pan: 1200, walk: 2400, sit: 1000, hold: 1600, stand: 400, descend: 1500 };
+  const Z = { establish: 1.120, walk: 1.120, tight: 1.450 };   // never below 1.000 anywhere
+  const T = { establish: 500, pan: 1200, walk: 2400, sit: 1000, hold: 2000, stand: 400, descend: 1500 };
   const view = document.getElementById('view'), world = document.getElementById('world');
   const figBody = document.querySelector('.fig-body'), figLegs = document.querySelector('.fig-legs');
   const hero = document.getElementById('hero'), caption = document.getElementById('caption');
@@ -154,6 +158,9 @@
   t += STEPUP; push(t, SEAT.x, DAIS, false);                  // one step up onto the dais, in front of the throne
   const daisFrom = t;
   const holdEnd = daisFrom + T.hold;                          // the stand beat: she holds, facing the room
+  // the push-in: in on her over the hold, out again before she takes a step
+  const PUSH = { from: daisFrom + 200, to: daisFrom + 900 };    // 1.120 -> 1.450
+  const PULL = { from: holdEnd - 500, to: holdEnd - 60 };      // 1.450 -> 1.120, fully out before her foot leaves the dais
   push(holdEnd, SEAT.x, DAIS, false);
   // then back down the treads, feet on each one
   const STEP = 200, WALKSEG = 260;
@@ -188,10 +195,13 @@
     const cWalkEnd = followCam(ACTOR_STOP, Z.walk);
     const cFloor = followCam(700, Z.walk);
     const cThrone = followCam(SEAT.x, Z.walk);
+    const cTight = clamp(SEAT.x - visibleW(Z.tight) * 0.48, 0, camMax(Z.tight));   // she stays at 48% of the frame while it pushes in
     return [
       [0, 0], [T.establish, 0], [panEnd, cPan], [walkEnd, cWalkEnd],
       [daisFrom, cThrone],            // drifts left as she climbs, so she is framed at the throne
-      [holdEnd, cThrone],             // the stand beat: camera still
+      [PUSH.to, cTight],              // push in on her over the hold
+      [PULL.from, cTight],
+      [PULL.to, cThrone],             // pulled back out before she walks, so the walk is never shot at the tight end
       [descendEnd, cFloor],           // the walking camera picks her up on the floor
       [TOTAL + 800, cFloor],
     ];
@@ -210,7 +220,11 @@
   function stateAt(t){
     const a = actorAt(t);
     const camX = pathAt(kf(), t);
-    const z = Z.walk;   // one zoom for the whole sequence: no push-in on the throne while there is no sit
+    const z = t <= PUSH.from ? Z.walk
+      : t <= PUSH.to ? lerp(Z.walk, Z.tight, smooth((t - PUSH.from) / (PUSH.to - PUSH.from)))
+      : t <= PULL.from ? Z.tight
+      : t <= PULL.to ? lerp(Z.tight, Z.walk, smooth((t - PULL.from) / (PULL.to - PULL.from)))
+      : Z.walk;
     const caption = t < T.establish ? 'المدخل'
       : t < walkEnd ? 'المشي'
       : t < daisFrom ? 'طلوع الدرج'
@@ -279,6 +293,15 @@
   function stop(){ running = false; }
 
   document.getElementById('play').addEventListener('click', play);
+  const CHARS = ['sara', 'mo', 'omar'];
+  function setChar(n){
+    if (CHARS.indexOf(n) < 0) n = 'sara';
+    figBody.src = `chars/${n}-main-body.png`;
+    figLegs.src = `chars/${n}-main-legs.png`;
+    document.querySelectorAll('#who button').forEach((b) => b.classList.toggle('on', b.dataset.w === n));
+  }
+  document.querySelectorAll('#who button').forEach((b) => b.addEventListener('click', () => setChar(b.dataset.w)));
+  setChar(new URLSearchParams(location.search).get('who') || 'sara');
   document.getElementById('sit').addEventListener('click', () => { running = false; renderAt(daisFrom + 400); });
   document.getElementById('stand').addEventListener('click', () => { running = false; renderAt(walkEnd + 700); });
   window.addEventListener('keydown', (e) => {
