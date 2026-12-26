@@ -1,0 +1,136 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CBI · كاميرا القصر</title>
+<style>
+  :root{ --ink:#14251C; --cream:#F3E9D2; --gold:#D9A441; }
+  html,body{margin:0;height:100%;background:#0b1510;overflow:hidden;font-family:"Cairo",system-ui,sans-serif}
+  #view{position:fixed;inset:0;overflow:hidden;background:#0b1510}
+  #world{position:absolute;left:0;top:0;width:2666px;height:750px;transform-origin:0 0;will-change:transform}
+  #art{position:absolute;left:0;top:0;width:2666px;height:750px;background:url(palace-hall-v2.webp) center/100% 100% no-repeat}
+  .actor{position:absolute;left:0;top:0;width:110px;height:165px;transform-origin:50% 100%;will-change:transform}
+  .actor svg{display:block;width:100%;height:100%;overflow:visible}
+  .shadow{position:absolute;left:50%;bottom:-6px;width:74px;height:16px;transform:translateX(-50%);border-radius:50%;background:rgba(20,37,28,.38);filter:blur(5px)}
+  #caption{position:fixed;top:14px;right:16px;padding:7px 14px;border-radius:999px;background:rgba(243,233,210,.92);color:var(--ink);font-size:15px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  #bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+  #bar button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+  #bar button:active{transform:translateY(1px)}
+</style></head><body>
+<div id="view"><div id="world"><div id="art"></div><div class="actor" id="hero"><div class="shadow"></div>
+  <svg viewBox="0 0 110 165" aria-hidden="true">
+    <ellipse cx="55" cy="152" rx="30" ry="9" fill="rgba(20,37,28,.22)"/>
+    <path d="M32 150 Q32 96 55 96 Q78 96 78 150 Z" fill="#2F5C46" stroke="#14251C" stroke-width="3.5"/>
+    <path d="M40 118 h30" stroke="#F3E9D2" stroke-width="3" stroke-linecap="round"/>
+    <rect x="41" y="150" width="10" height="12" rx="4" fill="#14251C"/>
+    <rect x="59" y="150" width="10" height="12" rx="4" fill="#14251C"/>
+    <circle cx="55" cy="66" r="32" fill="#F3E9D2" stroke="#14251C" stroke-width="3.5"/>
+    <path d="M23 62 Q27 28 55 28 Q83 28 87 62 Q74 48 55 48 Q36 48 23 62 Z" fill="#14251C"/>
+    <circle cx="45" cy="70" r="4.2" fill="#14251C"/><circle cx="65" cy="70" r="4.2" fill="#14251C"/>
+    <path d="M50 82 q5 5 10 0" stroke="#14251C" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg></div></div></div>
+<div id="caption">المدخل</div>
+<div id="bar"><button id="play">شغّل التسلسل</button><button id="sit">اقعد</button><button id="stand">قف</button></div>
+<script>
+(() => {
+  const ROOM_W = 2666, ROOM_H = 750;
+  const BAND = { back: 615, front: 718 };          // walkable floor band, world units
+  const SEAT = { x: 476, y: 554 };                  // centre throne seat, world units
+  const Z = { establish: 0.680, walk: 1.000, seated: 0.860 };
+  const view = document.getElementById('view'), world = document.getElementById('world');
+  const hero = document.getElementById('hero'), caption = document.getElementById('caption');
+
+  let viewW = 1334, viewH = 750, worldScale = 1;
+  let z = Z.establish, camX = 0;
+  let target = { z: Z.establish, camX: 0, actorX: 900, actorY: 700 };
+  let actorX = 900, actorY = 700, facing = 1, beat = 'establish';
+  let easing = null;
+
+  function resize(){
+    viewW = view.clientWidth; viewH = view.clientHeight;
+    worldScale = viewH / ROOM_H;
+    draw();
+  }
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  function visibleW(atZ){ return viewW / (worldScale * atZ); }
+
+  function setBeat(name){
+    beat = name;
+    if (name === 'establish'){ caption.textContent = 'المدخل'; target.z = Z.establish; }
+    if (name === 'walk'){ caption.textContent = 'المشي'; target.z = Z.walk; }
+    if (name === 'seated'){ caption.textContent = 'قاعدة على العرش'; target.z = Z.seated; }
+  }
+
+  function easeTo(toZ, toCamX, ms){
+    const fromZ = z, fromX = camX, t0 = performance.now();
+    easing = (now) => {
+      const t = clamp((now - t0) / ms, 0, 1);
+      const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+      z = fromZ + (toZ - fromZ) * e;
+      camX = fromX + (toCamX - fromX) * e;
+      if (t >= 1) easing = null;
+    };
+  }
+
+  function camForWalk(){
+    return clamp(actorX - visibleW(z) * 0.42, 0, ROOM_W - visibleW(z));
+  }
+  function camForSeat(){
+    return clamp(SEAT.x - visibleW(Z.seated) * 0.30, 0, ROOM_W - visibleW(Z.seated));
+  }
+
+  function draw(){
+    const s = worldScale * z;
+    const ty = (viewH - ROOM_H * s) / 2;
+    world.style.transform = `translate(${-camX * s}px, ${ty}px) scale(${s})`;
+    const depth = 0.97 + ((actorY - BAND.back) / (BAND.front - BAND.back)) * 0.06;
+    hero.style.transform = `translate(${actorX - 55}px, ${actorY - 165}px) scale(${depth}) scaleX(${facing})`;
+  }
+
+  function frame(now){
+    if (easing) easing(now);
+    else if (beat === 'walk') camX = camForWalk();
+    else if (beat === 'seated') camX = camForSeat();
+    else if (beat === 'establish') camX = clamp(487 - visibleW(z) / 2, 0, ROOM_W - visibleW(z));
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  // the three beats, driven by one timer so the video is repeatable
+  function play(){
+    setBeat('establish'); actorX = 900; actorY = 700; camX = 0; z = Z.establish; draw();
+    setTimeout(() => {
+      setBeat('walk');
+      easeTo(Z.walk, camForWalk(), 900);
+      const t0 = performance.now(), fromX = actorX, toX = 520, ms = 2600;
+      const step = (now) => {
+        const t = clamp((now - t0) / ms, 0, 1);
+        actorX = fromX + (toX - fromX) * t;
+        facing = -1;
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          setBeat('seated');
+          actorX = SEAT.x; actorY = SEAT.y; facing = 1;
+          easeTo(Z.seated, camForSeat(), 1000);
+        }
+      };
+      requestAnimationFrame(step);
+    }, 500);
+  }
+
+  document.getElementById('play').addEventListener('click', play);
+  document.getElementById('sit').addEventListener('click', () => {
+    setBeat('seated'); actorX = SEAT.x; actorY = SEAT.y; easeTo(Z.seated, camForSeat(), 1000);
+  });
+  document.getElementById('stand').addEventListener('click', () => {
+    setBeat('walk'); actorY = 690; easeTo(Z.walk, camForWalk(), 900);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (beat === 'seated') return;
+    if (e.key === 'ArrowLeft') actorX = clamp(actorX - 14, 60, ROOM_W - 60);
+    if (e.key === 'ArrowRight') actorX = clamp(actorX + 14, 60, ROOM_W - 60);
+  });
+  window.addEventListener('resize', resize);
+  window.cameraDemo = { play, sit: () => document.getElementById('sit').click(), stand: () => document.getElementById('stand').click(),
+    state: () => ({ beat, z: +z.toFixed(3), camX: Math.round(camX), actorX: Math.round(actorX), visibleW: Math.round(visibleW(z)) }) };
+  resize(); requestAnimationFrame(frame);
+})();
+</script></body></html>
