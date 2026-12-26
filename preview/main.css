@@ -528,6 +528,12 @@ footer.cbi-footer,footer.cbi-footer *{font-size:0 !important;line-height:0 !impo
 /* supermarket pet card: readable minimum width in room units */
 .cbi-store-pet-shelf{min-width:calc(var(--room-h,750px) * 0.22) !important}
 .cbi-store-pet-shelf .cbi-store-product-text{font-size:calc(var(--room-h,750px) * 0.019) !important}
+/* pet card rows: name and price side by side, never on top of each other */
+.cbi-store-pet-shelf .cbi-store-product{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;
+  gap:5px !important;height:auto !important;min-height:calc(var(--room-h,750px) * 0.042) !important;padding:2px 7px !important;box-sizing:border-box !important}
+.cbi-store-pet-shelf .cbi-store-product-text{position:static !important;display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;
+  gap:5px !important;width:100% !important;height:auto !important;white-space:nowrap !important;line-height:1.25 !important}
+.cbi-store-pet-shelf .cbi-store-product-text *{position:static !important;white-space:nowrap !important;line-height:1.25 !important;font-size:calc(var(--room-h,750px) * 0.019) !important}
 
 /* ===== home5.css ===== */
 800&family=Cairo:wght@400;600;700;900&display=swap');
