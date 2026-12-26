@@ -73,8 +73,17 @@
   const ROOM_W = 2666, ROOM_H = 750;
   const BAND = { back: 615, front: 718 };
   const SEAT = { x: 476, hip: 512 };              // hips rest on the cushion, not above it
+  // the dais: the thrones stand on a platform, then two treads, then the floor she walks on.
+  // Ground height is a function of x, so every step is a step and never a fall.
+  const GROUND = [
+    { untilX: 500, y: 554 },   // platform, the thrones' own foot line
+    { untilX: 560, y: 600 },   // tread one
+    { untilX: 620, y: 640 },   // tread two
+    { untilX: ROOM_W, y: 690 } // the floor and the carpet
+  ];
+  const groundY = (x) => (GROUND.find((g) => x <= g.untilX) || GROUND[GROUND.length - 1]).y;
   const Z = { establish: 1.120, walk: 1.120, seated: 1.000 };   // never below 1.000 anywhere
-  const T = { establish: 500, pan: 1200, walk: 2400, sit: 1000, hold: 1600, stand: 900 };
+  const T = { establish: 500, pan: 1200, walk: 2400, sit: 1000, hold: 1600, stand: 400, descend: 1500 };
   const view = document.getElementById('view'), world = document.getElementById('world');
   const hero = document.getElementById('hero'), caption = document.getElementById('caption');
 
@@ -134,25 +143,64 @@
   const followCam = (x, atZ) => clamp(x - visibleW(atZ) * 0.42, 0, camMax(atZ));
   const seatCam = () => clamp(SEAT.x - visibleW(Z.seated) * 0.30, 0, camMax(Z.seated));
 
-  const TOTAL = T.establish + T.pan + T.walk + T.sit + T.hold + T.stand;
-  const walkEnd = T.establish + T.pan + T.walk;                  // 4100
-  const seatedFrom = walkEnd + T.sit;                            // 5100
-  const standFrom = seatedFrom + T.hold;                         // 6700
+  // ---- the scripted path. One table, one clock: stand in place, then down the treads, then the floor.
   const ACTOR_START = 900, ACTOR_STOP = 520;
+  const ACTOR = [];
+  const push = (t, x, y, seated) => ACTOR.push({ t, x, y, seated });
+  const panEnd = T.establish + T.pan;
+  const walkEnd = panEnd + T.walk;
+  const seatedFrom = walkEnd + T.sit;
+  const standFrom = seatedFrom + T.hold;
+  const standEnd = standFrom + T.stand;
+  // sit
+  push(0, ACTOR_START, 690, false);
+  push(T.establish, ACTOR_START, 690, false);
+  push(panEnd, ACTOR_START, 690, false);
+  push(walkEnd, ACTOR_STOP, 690, false);
+  push(seatedFrom, SEAT.x, SEAT.hip, true);
+  push(standFrom, SEAT.x, SEAT.hip, true);
+  // stand up on the dais, in place
+  push(standEnd, SEAT.x, groundY(SEAT.x), false);
+  // then down the treads, feet on each one
+  const STEP = 200, WALKSEG = 260;
+  let t = standEnd, x = SEAT.x;
+  const legs = [
+    [500, null], [520, null], [560, null], [580, null], [620, null], [640, null], [700, null]
+  ];
+  legs.forEach(([nx]) => {
+    const y = groundY(nx);
+    const dropping = Math.abs(y - groundY(x)) > 1;
+    t += dropping ? STEP : WALKSEG;
+    x = nx;
+    push(t, x, y, false);
+  });
+  const descendEnd = t;
+  push(descendEnd + 600, x, groundY(x), false);
+  const TOTAL = descendEnd + 600;
 
-  // The camera is one continuous path: keyframes joined by smoothstep, so every segment starts and
-  // ends at zero velocity. Nothing is re-derived at a handover and nothing can reverse.
+  function actorAt(t){
+    if (t <= ACTOR[0].t) return ACTOR[0];
+    for (let i = 1; i < ACTOR.length; i++){
+      if (t <= ACTOR[i].t){
+        const a = ACTOR[i - 1], b = ACTOR[i];
+        const e = smooth((t - a.t) / Math.max(1, b.t - a.t));
+        return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), seated: (t < a.t + (b.t - a.t) * 0.5) ? a.seated : b.seated };
+      }
+    }
+    return ACTOR[ACTOR.length - 1];
+  }
+
+  // the camera: one continuous path, keyframed, zero velocity at every joint
   const kf = () => {
-    const panEnd = T.establish + T.pan;
-    const cPan = followCam(ACTOR_START, Z.walk);      // where the pan lands
-    const cWalkEnd = followCam(ACTOR_STOP, Z.walk);   // where she stops walking
+    const cPan = followCam(ACTOR_START, Z.walk);
+    const cWalkEnd = followCam(ACTOR_STOP, Z.walk);
+    const cFloor = followCam(700, Z.walk);
     return [
-      [0, 0], [T.establish, 0],                        // establishing hold
-      [panEnd, cPan],                                  // the pan
-      [walkEnd, cWalkEnd],                             // follow her down the hall
-      [standFrom, cWalkEnd],                           // seated: the camera holds where the walk left it
-      [standFrom + T.stand, followCam(SEAT.x, Z.walk)],// stand, walking camera comes back
-      [TOTAL + 800, followCam(SEAT.x, Z.walk)],
+      [0, 0], [T.establish, 0], [panEnd, cPan], [walkEnd, cWalkEnd],
+      [standFrom, cWalkEnd],          // seated: held where the walk left it
+      [standEnd, cWalkEnd],           // standing up: still held, so the descent is not yanked
+      [descendEnd, cFloor],           // the walking camera picks her up on the floor
+      [TOTAL + 800, cFloor],
     ];
   };
   function pathAt(keys, t){
@@ -165,20 +213,19 @@
     }
     return keys[keys.length - 1][1];
   }
+
   function stateAt(t){
+    const a = actorAt(t);
     const camX = pathAt(kf(), t);
     const z = t < walkEnd ? Z.walk
       : t < seatedFrom ? lerp(Z.walk, Z.seated, smooth((t - walkEnd) / T.sit))
       : t < standFrom ? Z.seated
       : lerp(Z.seated, Z.walk, smooth((t - standFrom) / T.stand));
-    let x, y, seated, caption;
-    if (t < T.establish + T.pan){ x = ACTOR_START; y = 690; seated = false; caption = t < T.establish ? 'المدخل' : 'المشي'; }
-    else if (t < walkEnd){ x = lerp(ACTOR_START, ACTOR_STOP, (t - T.establish - T.pan) / T.walk); y = 690; seated = false; caption = 'المشي'; }
-    else if (t < seatedFrom){ const e = smooth((t - walkEnd) / T.sit); x = lerp(ACTOR_STOP, SEAT.x, e); y = lerp(690, SEAT.hip, e); seated = e > .55; caption = 'قاعدة على العرش'; }
-    else if (t < standFrom){ x = SEAT.x; y = SEAT.hip; seated = true; caption = 'قاعدة على العرش'; }
-    else if (t < standFrom + T.stand){ const e = smooth((t - standFrom) / T.stand); x = SEAT.x; y = lerp(SEAT.hip, 690, e); seated = e < .45; caption = 'المشي'; }
-    else { x = SEAT.x; y = 690; seated = false; caption = 'المشي'; }
-    return { z, camX, x, y, seated, caption };
+    const caption = t < T.establish ? 'المدخل'
+      : t < seatedFrom ? 'المشي'
+      : t < standEnd ? 'قاعدة على العرش'
+      : 'المشي';
+    return { z, camX, x: a.x, y: a.y, seated: a.seated, caption };
   }
 
   function draw(st){
@@ -236,6 +283,7 @@
     fps: () => { if (frames.length < 10) return null; const d = frames.slice(1).map((v, i) => v - frames[i]); const a = d.reduce((x, y) => x + y, 0) / d.length; return +(1000 / a).toFixed(1); },
     // camera trace for the judder check: x per frame at a fixed 60 Hz clock
     trace: (fromMs, toMs, stepMs) => { const out = []; for (let t = fromMs; t <= toMs; t += stepMs){ const st = stateAt(t); out.push([Math.round(t), +st.camX.toFixed(3)]); } return out; },
+    traceActor: (fromMs, toMs, stepMs) => { const out = []; for (let t = fromMs; t <= toMs; t += stepMs){ const st = stateAt(t); out.push([Math.round(t), +st.x.toFixed(2), +st.y.toFixed(2), st.seated ? 1 : 0]); } return out; },
     timeline: { TOTAL, walkEnd, seatedFrom, standFrom },
   };
 
