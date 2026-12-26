@@ -14233,7 +14233,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // ---- room backgrounds: one image per room, drawn into the same 1334x750 stage ----
   // Adding a room is data: give it an entry with a src and set ready to true when the art exists.
   var ROOM_BACKGROUNDS = {
-    "palace-hall": { src: "rooms/palace-hall.webp", ready: false, floor: 389 },
+    "palace-hall": { src: "rooms/palace-hall.webp", ready: true, floor: 389 },
     "store": { src: "rooms/store.webp", ready: false, floor: 389 }
   };
   var ROOM_BG_TEST = "rooms/placeholder-1334x750.webp";

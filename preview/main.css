@@ -539,6 +539,47 @@ footer.cbi-footer,footer.cbi-footer *{font-size:0 !important;line-height:0 !impo
 .cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-wall{opacity:0 !important}
 .cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-floor{background:transparent !important}
 .cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-wall *{visibility:hidden !important}
+/* 2.5D layer set: wide room, layers move behind her, near layer in front */
+.cbi-room-parallax{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.cbi-room-layer{position:absolute;left:0;top:0;width:3000px;height:750px;background-repeat:no-repeat;background-size:3000px 750px;will-change:transform}
+.cbi-palace-hall-scene:has(.cbi-room-parallax) .cbi-palace-hall-wall{opacity:0 !important}
+.cbi-palace-hall-scene:has(.cbi-room-parallax) .cbi-palace-hall-floor{background:transparent !important}
+/* legibility on a warm room: the stairs pill goes cream, the inbox chip keeps its dark fill with a cream edge */
+.cbi-palace-upstairs-button{background:#F3E9D2 !important;color:#14251C !important;border:3px solid #14251C !important;box-shadow:2px 2px 0 rgba(11,22,17,.45) !important}
+.cbi-city-inbox-button{background:#14251C !important;border:3px solid #F3E9D2 !important;color:#F3E9D2 !important}
+/* contact shadow: seats her in the room without touching her art */
+.cbi-palace-hall-player::after,.cbi-palace-corridor-player::after,.cbi-store-player::after,.cbi-factory-room-player::after{
+  content:"";position:absolute;left:50%;bottom:-4px;width:54%;height:10px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(48,30,18,.5),rgba(48,30,18,0));pointer-events:none;z-index:-1}
+/* ---- palace hall on her panorama ---- */
+.cbi-palace-hall-scene .cbi-room-bg{background-size:cover !important;background-position:50% 100% !important;z-index:0}
+/* her painting is the room: every drawn piece of the old hall steps aside */
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-wall,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-throne-platform,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-staircase,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-desk,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-column,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-chandelier,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-window,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-banner,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-arch-title,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-wall-map,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-guard-position,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-main-carpet,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-palm,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-sofa,
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-chest{display:none !important}
+/* the floor keeps her player, the pad and the chat: only its paint goes */
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-floor{background:transparent !important}
+/* the three seats sit on the dais in her painting (positions read off the image) */
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-throne{left:15.6% !important;top:53% !important;transform:translate(-50%,-100%) scale(.62) !important;z-index:6 !important}
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-council-chair{top:55% !important;transform:translate(-50%,-100%) scale(.55) !important;z-index:6 !important}
+.cbi-palace-hall-scene:has(.cbi-room-bg) .council-chair-sara{left:10.7% !important}
+.cbi-palace-hall-scene:has(.cbi-room-bg) .council-chair-mo{left:26.5% !important}
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-player{z-index:9 !important}
+/* her painting carries the floor: no leftover borders from the drawn hall */
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-floor{border:0 !important;box-shadow:none !important;outline:0 !important}
+.cbi-palace-hall-scene:has(.cbi-room-bg){border:0 !important}
 
 /* ===== home5.css ===== */
 800&family=Cairo:wght@400;600;700;900&display=swap');
