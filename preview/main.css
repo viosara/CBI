@@ -534,6 +534,11 @@ footer.cbi-footer,footer.cbi-footer *{font-size:0 !important;line-height:0 !impo
 .cbi-store-pet-shelf .cbi-store-product-text{position:static !important;display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;
   gap:5px !important;width:100% !important;height:auto !important;white-space:nowrap !important;line-height:1.25 !important}
 .cbi-store-pet-shelf .cbi-store-product-text *{position:static !important;white-space:nowrap !important;line-height:1.25 !important;font-size:calc(var(--room-h,750px) * 0.019) !important}
+/* room background image: one image per room, drawn into the same stage; drawn decor steps aside */
+.cbi-room-bg{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;background-position:50% 50%;z-index:0;pointer-events:none}
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-wall{opacity:0 !important}
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-floor{background:transparent !important}
+.cbi-palace-hall-scene:has(.cbi-room-bg) .cbi-palace-hall-wall *{visibility:hidden !important}
 
 /* ===== home5.css ===== */
 800&family=Cairo:wght@400;600;700;900&display=swap');

@@ -14230,6 +14230,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   var STAGE_W = 1334;
   var STAGE_H = 750;
+  // ---- room backgrounds: one image per room, drawn into the same 1334x750 stage ----
+  // Adding a room is data: give it an entry with a src and set ready to true when the art exists.
+  var ROOM_BACKGROUNDS = {
+    "palace-hall": { src: "rooms/palace-hall.webp", ready: false, floor: 389 },
+    "store": { src: "rooms/store.webp", ready: false, floor: 389 }
+  };
+  var ROOM_BG_TEST = "rooms/placeholder-1334x750.webp";
+  function RoomBackground({ room }) {
+    var def = ROOM_BACKGROUNDS[room];
+    var testing = false;
+    try { testing = new URLSearchParams(location.search).get("roombg") === "1"; } catch (e) { }
+    if (testing) def = { src: ROOM_BG_TEST, ready: true, floor: 389 };
+    if (!def || !def.ready || !def.src) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-room-bg", "data-room": room, style: { backgroundImage: "url(" + def.src + ")" } });
+  }
   function RoomStage({ children }) {
     const designH = STAGE_H; // one stage: every room fits the same logical 1334x750 box
     const ref = (0, import_react33.useRef)(null);
@@ -14333,7 +14348,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] })
       ] }),
       notice && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "cbi-palace-notice", role: "status", children: notice }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { designH: 380, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-hall-scene", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomStage, { designH: 380, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-hall-scene has-room-bg", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoomBackground, { room: "palace-hall" }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "cbi-palace-hall-wall", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "cbi-palace-window window-one", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", {}),
