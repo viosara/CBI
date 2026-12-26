@@ -199,12 +199,25 @@
   let clock = 0, started = 0, running = false;
   const frames = [];
   function renderAt(t){ clock = t; draw(stateAt(t)); }
+  // auto-degrade: if the page cannot hold the frame rate, drop effects, never camera or art
+  let lastCheck = 0, lastStep = 0;
+  function maybeDegrade(now){
+    if (lite) return;
+    if (now - lastCheck < 1200) return;
+    const f = frames.length > 30 ? (() => { const d = frames.slice(-31); const gaps = d.slice(1).map((v, i) => v - d[i]); return 1000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length); })() : 60;
+    lastCheck = now;
+    if (f < 45 && level < 3 && now - lastStep > 1200){
+      level += 1; applyLevel(); lastStep = now;
+      document.documentElement.dataset.ambientFps = String(Math.round(f));
+    }
+  }
   function loop(now){
     if (!started) started = now;
     if (running) clock = now - started;
     renderAt(clock);
     frames.push(now);
     if (frames.length > 90) frames.shift();
+    maybeDegrade(now);
     requestAnimationFrame(loop);
   }
   function play(){ started = 0; clock = 0; running = true; renderAt(0); }
