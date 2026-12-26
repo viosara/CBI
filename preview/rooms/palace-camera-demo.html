@@ -11,9 +11,9 @@
   #glow{position:absolute;z-index:1;left:0;top:0;width:2666px;height:750px;background:radial-gradient(120% 95% at 32% 45%, rgba(255,198,122,.13), rgba(255,190,110,0) 62%);animation:shift 19s ease-in-out infinite;will-change:opacity}
   @keyframes shift{0%,100%{opacity:.55}50%{opacity:1}}
   /* the throne, split out of her own painting: back behind her, front in front of her */
-  #throneBack,#throneFront{position:absolute;left:0;top:0;width:2666px;height:750px;background:url(palace-hall-v2.webp) center/100% 100% no-repeat;pointer-events:none}
-  #throneBack{z-index:1;clip-path:inset(190px 2106px 280px 415px)}   /* the throne's back, behind her */
-  #throneFront{z-index:3;clip-path:inset(438px 2106px 232px 415px)}   /* the armrest band: crosses her lap only */
+  /* what is really in front of her: the two lion posts at her sides, cut from her own painting at full resolution.
+     No clip-path, no background scaling: the pixels are the painting's own, so the seam is invisible. */
+  .tf{position:absolute;z-index:3;pointer-events:none;display:block}
   .flame{position:absolute;width:9px;height:24px;margin:-24px 0 0 -4.5px;border-radius:50% 50% 46% 46%;transform-origin:50% 100%;will-change:transform,opacity;
     background:radial-gradient(circle at 50% 72%, #FFF3CE 0%, #FFD98A 38%, #F0A94E 62%, rgba(217,164,65,0) 78%);
     animation-name:flick;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
@@ -29,9 +29,12 @@
   .actor.in-front{z-index:4}   /* once her body is past the armrest's front edge she is in front of it */
   .fig{position:absolute;bottom:0;left:50%;height:100%;aspect-ratio:421/1019;transform:translateX(-50%)}
   .fig img{position:absolute;left:0;width:100%;display:block}
-  .fig-body{top:0;height:69.9%;transform-origin:50% 100%}
-  .fig-legs{top:69.9%;height:30.1%;transform-origin:50% 0}
-  .shadow{position:absolute;left:50%;bottom:-6px;width:74px;height:16px;transform:translateX(-50%);border-radius:50%;background:rgba(20,37,28,.38);filter:blur(5px)}
+  .fig-body{top:0;height:69.87%;z-index:2}                     /* the upper leg is drawn over the joint */
+  .fig-legs{top:61.04%;height:38.96%;z-index:1;transform-origin:50% 22.67%}  /* the knee, inside the legs piece */
+  .fig.sitting .fig-body{clip-path:inset(0 0 12.2% 0)}        /* seated: the torso ends at the hip, the thigh is foreshortened away */
+  .fig.sitting .fig-legs{transform:translateY(-21.8%)}        /* the knee comes up to the hip line, so only the lower leg hangs */
+  .fig.sitting .shadow{display:none}
+  .shadow{position:absolute;z-index:0;left:50%;bottom:-6px;width:74px;height:16px;transform:translateX(-50%);border-radius:50%;background:rgba(20,37,28,.38);filter:blur(5px)}
   #caption{position:fixed;top:14px;right:16px;padding:7px 14px;border-radius:999px;background:rgba(243,233,210,.92);color:var(--ink);font-size:15px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.25)}
   #bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
   #bar button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
@@ -41,7 +44,6 @@
   <div id="art"></div>
   <div id="glow"></div>
   <div id="ambient"></div>
-  <div id="throneBack"></div>
   <div class="actor" id="hero">
     <div class="shadow"></div>
     <div class="fig">
@@ -49,15 +51,18 @@
       <img class="fig-legs" src="chars/sara-main-legs.png" alt="">
     </div>
   </div>
-  <div id="throneFront"></div>
+  <img class="tf tf-post-l" src="chars/lion-l.png" alt="">
+  <img class="tf tf-post-r" src="chars/lion-r.png" alt="">
 </div></div>
 <div id="caption">المدخل</div>
-<div id="bar"><button id="play">شغّل التسلسل</button><button id="sit">اقعد</button><button id="stand">قف</button></div>
+<div id="bar"><button id="play">شغّل التسلسل</button><button id="sit">العرش</button><button id="stand">المشي</button></div>
 <script>
 (() => {
   const ROOM_W = 2666, ROOM_H = 750;
   const BAND = { back: 615, front: 718 };
-  const SEAT = { x: 516, hip: 440 };   // the CENTRE throne: cushion centre x 352 image -> 516 world, top 291 image -> 426 world              // hips on the cushion: its top is at world y 426, read off her painting
+  const SEAT = { x: 567, hip: 448 };   // the CENTRE throne read off her painting: the seat sits between the two lion posts (world x 500-635), its cushion surface at y 470, front edge 500
+  const DAIS = 590;   // the dais surface the thrones stand on, in front of the seat
+  const HIP = 0.615;   // her waist line in the art: the jacket ends at 61.5% of her height
   const CHAR_SCALE = 1.285;                        // her standing height 212 world units, so the throne's 122-unit seat is 57% of it
   // the dais: the thrones stand on a platform, then two treads, then the floor she walks on.
   // Ground height is a function of x, so every step is a step and never a fall.
@@ -68,7 +73,7 @@
     { untilX: ROOM_W, y: 690 } // the floor and the carpet
   ];
   const groundY = (x) => (GROUND.find((g) => x <= g.untilX) || GROUND[GROUND.length - 1]).y;
-  const Z = { establish: 1.120, walk: 1.120, seated: 1.000 };   // never below 1.000 anywhere
+  const Z = { establish: 1.120, walk: 1.120, seated: 1.120 };   // never below 1.000 anywhere
   const T = { establish: 500, pan: 1200, walk: 2400, sit: 1000, hold: 1600, stand: 400, descend: 1500 };
   const view = document.getElementById('view'), world = document.getElementById('world');
   const figBody = document.querySelector('.fig-body'), figLegs = document.querySelector('.fig-legs');
@@ -131,31 +136,30 @@
   const seatCam = () => clamp(SEAT.x - visibleW(Z.seated) * 0.30, 0, camMax(Z.seated));
 
   // ---- the scripted path. One table, one clock: stand in place, then down the treads, then the floor.
-  const ACTOR_START = 900, ACTOR_STOP = 520;
+  const ACTOR_START = 900, ACTOR_STOP = 700;
   const ACTOR = [];
   const push = (t, x, y, seated) => ACTOR.push({ t, x, y, seated });
   const panEnd = T.establish + T.pan;
   const walkEnd = panEnd + T.walk;
-  // sit: walk in, climb the treads, stop in front of the throne, turn, then lower onto the front edge
+  // NO SIT. A standing drawing has no thigh and no lap, so there is nothing to fold into a seat.
+  // The sequence is: pan in, walk, climb the treads, stand in front of the throne, descend, walk out.
   push(0, ACTOR_START, 690, false);
   push(T.establish, ACTOR_START, 690, false);
   push(panEnd, ACTOR_START, 690, false);
   push(walkEnd, ACTOR_STOP, 690, false);
-  const CLIMB = 260, STANDSTILL = 240, LOWER = 620;
+  const CLIMB = 220, STANDSTILL = 220, STEPUP = 260;
   let t = walkEnd, x = ACTOR_STOP;
-  [[545, 655], [532, 625], [518, 590]].forEach(([nx, ny]) => { t += CLIMB; x = nx; push(t, nx, ny, false); });
-  t += STANDSTILL; push(t, SEAT.x, 590, false);          // standing in front of the seat, on the platform
-  const seatedFrom = t + LOWER;
-  push(seatedFrom, SEAT.x, SEAT.hip, true);              // lowered onto the front edge of the cushion
-  const standFrom = seatedFrom + T.hold;
-  push(standFrom, SEAT.x, SEAT.hip, true);
-  const RISE = 480;
-  const standEnd = standFrom + RISE;
-  push(standEnd, SEAT.x + 12, 590, false);               // rises forward, off the front edge, onto the platform
-  // then down the treads, feet on each one
+  [660, 630, 610, 590, SEAT.x].forEach((nx) => { t += CLIMB; x = nx; push(t, nx, groundY(nx), false); });   // up the treads, feet on each one
+  t += STANDSTILL; push(t, SEAT.x, groundY(SEAT.x), false);   // standing on the tread below the dais
+  t += STEPUP; push(t, SEAT.x, DAIS, false);                  // one step up onto the dais, in front of the throne
+  const daisFrom = t;
+  const holdEnd = daisFrom + T.hold;                          // the stand beat: she holds, facing the room
+  push(holdEnd, SEAT.x, DAIS, false);
+  // then back down the treads, feet on each one
   const STEP = 200, WALKSEG = 260;
-  t = standEnd; x = SEAT.x + 12;
-  [540, 560, 580, 600, 620, 640, 700].forEach((nx) => {
+  t = holdEnd; x = SEAT.x;
+  t += STEPUP; push(t, x, groundY(x), false);            // down off the dais onto the tread
+  [610, 640, 680, 720, 760].forEach((nx) => {
     const y = groundY(nx);
     const dropping = Math.abs(y - groundY(x)) > 1;
     t += dropping ? STEP : WALKSEG;
@@ -172,9 +176,7 @@
       if (t <= ACTOR[i].t){
         const a = ACTOR[i - 1], b = ACTOR[i];
         const e = smooth((t - a.t) / Math.max(1, b.t - a.t));
-        const y = lerp(a.y, b.y, e);
-        // the pose follows her position, not the beat: she is only seated while she is behind the armrest
-        return { x: lerp(a.x, b.x, e), y, seated: y <= 545 };
+        return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), seated: false };
       }
     }
     return ACTOR[ACTOR.length - 1];
@@ -185,10 +187,11 @@
     const cPan = followCam(ACTOR_START, Z.walk);
     const cWalkEnd = followCam(ACTOR_STOP, Z.walk);
     const cFloor = followCam(700, Z.walk);
+    const cThrone = followCam(SEAT.x, Z.walk);
     return [
       [0, 0], [T.establish, 0], [panEnd, cPan], [walkEnd, cWalkEnd],
-      [standFrom, cWalkEnd],          // seated: held where the walk left it
-      [standEnd, cWalkEnd],           // standing up: still held, so the descent is not yanked
+      [daisFrom, cThrone],            // drifts left as she climbs, so she is framed at the throne
+      [holdEnd, cThrone],             // the stand beat: camera still
       [descendEnd, cFloor],           // the walking camera picks her up on the floor
       [TOTAL + 800, cFloor],
     ];
@@ -207,13 +210,11 @@
   function stateAt(t){
     const a = actorAt(t);
     const camX = pathAt(kf(), t);
-    const z = t < walkEnd ? Z.walk
-      : t < seatedFrom ? lerp(Z.walk, Z.seated, smooth((t - walkEnd) / T.sit))
-      : t < standFrom ? Z.seated
-      : lerp(Z.seated, Z.walk, smooth((t - standFrom) / (standEnd - standFrom)));
+    const z = Z.walk;   // one zoom for the whole sequence: no push-in on the throne while there is no sit
     const caption = t < T.establish ? 'المدخل'
-      : t < seatedFrom ? 'المشي'
-      : t < standEnd ? 'قاعدة على العرش'
+      : t < walkEnd ? 'المشي'
+      : t < daisFrom ? 'طلوع الدرج'
+      : t < holdEnd ? 'قدام العرش'
       : 'المشي';
     const moving = t > T.establish + T.pan && !a.seated && t < TOTAL;
     return { z, camX, x: a.x, y: a.y, seated: a.seated, caption, moving };
@@ -224,19 +225,29 @@
     const camX = clamp(st.camX, 0, camMax(st.z));               // clamped at every z, whatever the clock says
     const ty = (viewH - ROOM_H * s) / 2;
     world.style.transform = `translate3d(${-camX * s}px, ${ty}px, 0) scale(${s})`;
-    const depth = (0.97 + ((st.y - BAND.back) / (BAND.front - BAND.back)) * 0.06) * (st.seated ? 0.92 : 1) * CHAR_SCALE;
-    hero.style.transform = `translate3d(${st.x - 55}px, ${st.y - 165}px, 0) scale(${depth})`;
+    const near = clamp((st.y - BAND.back) / (BAND.front - BAND.back), 0, 1);   // 0 at the dais, 1 at the front of the floor
+    const depth = (0.97 + near * 0.06) * CHAR_SCALE;                              // one size on the dais, +6% at the front: no shrink for sitting
+    const H = 165 * depth;                                                       // her height in world units
+    const boxY = st.seated ? st.y + (1 - HIP) * H : st.y;                        // seated: the hip line lands on the cushion, the feet line 0.385H lower
+    hero.style.transform = `translate3d(${st.x - 55}px, ${boxY - 165}px, 0) scale(${depth})`;
     hero.classList.toggle('seated', st.seated);
+    document.querySelector('.fig').classList.toggle('sitting', st.seated);
     hero.style.zIndex = st.seated ? 2 : 4;   // the armrest crosses her lap while she sits, never while she walks
     // the knee cut: the lower legs swing from the same clock that moves her, and she sits with them forward
     const walking = !st.seated && st.moving;
     const phase = (clock / 1000) * Math.PI * 2 * 1.9;
-    figLegs.style.transform = `rotate(${st.seated ? 14 : walking ? 11 * Math.sin(phase) : 0}deg)`;
+    if (!st.seated) figLegs.style.transform = `rotate(${walking ? 11 * Math.sin(phase) : 0}deg)`;   // seated: the CSS translateY does the knee bend
     figBody.style.transform = st.seated ? 'translateY(0)' : `translateY(${walking ? -2.2 * Math.abs(Math.sin(phase)) : 0}px)`;
     if (caption.textContent !== st.caption) caption.textContent = st.caption;
   }
 
   function resize(){ viewW = view.clientWidth; viewH = view.clientHeight; worldScale = viewH / ROOM_H; }
+  // the two lion posts: fixed world rects, taken from the painting
+  [['.tf-post-l', 460, 423, 507, 578], ['.tf-post-r', 628, 418, 678, 578]].forEach(([sel, x0, y0, x1, y1]) => {
+    const e = document.querySelector(sel);
+    e.style.left = x0 + 'px'; e.style.top = y0 + 'px';
+    e.style.width = (x1 - x0) + 'px'; e.style.height = (y1 - y0) + 'px';
+  });
   window.addEventListener('resize', () => { resize(); draw(stateAt(clock)); });
 
   // ---- clock: the live page and the recording use the same function of time
@@ -268,8 +279,8 @@
   function stop(){ running = false; }
 
   document.getElementById('play').addEventListener('click', play);
-  document.getElementById('sit').addEventListener('click', () => { running = false; renderAt(seatedFrom + 10); });
-  document.getElementById('stand').addEventListener('click', () => { running = false; renderAt(standEnd + 400); });
+  document.getElementById('sit').addEventListener('click', () => { running = false; renderAt(daisFrom + 400); });
+  document.getElementById('stand').addEventListener('click', () => { running = false; renderAt(walkEnd + 700); });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ running = false; }
   });
@@ -281,7 +292,7 @@
     // camera trace for the judder check: x per frame at a fixed 60 Hz clock
     trace: (fromMs, toMs, stepMs) => { const out = []; for (let t = fromMs; t <= toMs; t += stepMs){ const st = stateAt(t); out.push([Math.round(t), +st.camX.toFixed(3)]); } return out; },
     traceActor: (fromMs, toMs, stepMs) => { const out = []; for (let t = fromMs; t <= toMs; t += stepMs){ const st = stateAt(t); out.push([Math.round(t), +st.x.toFixed(2), +st.y.toFixed(2), st.seated ? 1 : 0]); } return out; },
-    timeline: { TOTAL, walkEnd, seatedFrom, standFrom },
+    timeline: { TOTAL, walkEnd, daisFrom, holdEnd },
   };
 
   resize();
