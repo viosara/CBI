@@ -136,7 +136,7 @@
   // ---- geometry
   let viewW = 1334, viewH = 750, worldScale = 1;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const smooth = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   const lerp = (a, b, t) => a + (b - a) * t;
   const visibleW = (atZ) => viewW / (worldScale * atZ);
   const camMax = (atZ) => Math.max(0, ROOM_W - visibleW(atZ));
