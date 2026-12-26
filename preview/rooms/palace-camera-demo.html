@@ -11,9 +11,8 @@
   #glow{position:absolute;z-index:1;left:0;top:0;width:2666px;height:750px;background:radial-gradient(120% 95% at 32% 45%, rgba(255,198,122,.13), rgba(255,190,110,0) 62%);animation:shift 19s ease-in-out infinite;will-change:opacity}
   @keyframes shift{0%,100%{opacity:.55}50%{opacity:1}}
   /* the throne, split out of her own painting: back behind her, front in front of her */
-  /* what is really in front of her: the two lion posts at her sides, cut from her own painting at full resolution.
-     No clip-path, no background scaling: the pixels are the painting's own, so the seam is invisible. */
-  .tf{position:absolute;z-index:3;pointer-events:none;display:block}
+  /* No front layer: she never stands behind a lion post, so nothing of the painting is ever drawn twice.
+     Any copy of the painting placed over it sits above the room's own light and shows as a rectangle. */
   .flame{position:absolute;width:9px;height:24px;margin:-24px 0 0 -4.5px;border-radius:50% 50% 46% 46%;transform-origin:50% 100%;will-change:transform,opacity;
     background:radial-gradient(circle at 50% 72%, #FFF3CE 0%, #FFD98A 38%, #F0A94E 62%, rgba(217,164,65,0) 78%);
     animation-name:flick;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
@@ -54,8 +53,6 @@
       <img class="fig-legs" src="chars/sara-main-legs.png" alt="">
     </div>
   </div>
-  <img class="tf tf-post-l" src="chars/lion-l.png" alt="">
-  <img class="tf tf-post-r" src="chars/lion-r.png" alt="">
 </div></div>
 <div id="caption">المدخل</div>
 <div id="who"><button data-w="sara">سارة</button><button data-w="mo">مو</button><button data-w="omar">عمر</button></div>
@@ -256,12 +253,6 @@
   }
 
   function resize(){ viewW = view.clientWidth; viewH = view.clientHeight; worldScale = viewH / ROOM_H; }
-  // the two lion posts: fixed world rects, taken from the painting
-  [['.tf-post-l', 460, 423, 507, 578], ['.tf-post-r', 628, 418, 678, 578]].forEach(([sel, x0, y0, x1, y1]) => {
-    const e = document.querySelector(sel);
-    e.style.left = x0 + 'px'; e.style.top = y0 + 'px';
-    e.style.width = (x1 - x0) + 'px'; e.style.height = (y1 - y0) + 'px';
-  });
   window.addEventListener('resize', () => { resize(); draw(stateAt(clock)); });
 
   // ---- clock: the live page and the recording use the same function of time
