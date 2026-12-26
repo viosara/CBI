@@ -11,7 +11,7 @@ Where Sara's drawings land. Two ways in, same contract.
 | near layer (in front of the player) | `room_near.png` | 2100 x 600 |
 | shadow layer (optional) | `room_shadow.png` | 2100 x 600 |
 | idle | `sara_idle.png` | 240 x 260 |
-| walk, 4 frames | `sara_walk.png` | 960 x 260 |
+| walk, 8 frames | `sara_walk.png` | 1920 x 260 |
 | sit | `sara_sit.png` | 240 x 260 |
 | eat / drink | `sara_eat.png` | 240 x 260 |
 
@@ -21,6 +21,24 @@ extension decides which slot the file fills. The character is 180 tall inside a
 
 **Draw every layer with the whole room visible underneath, then export that layer
 alone.** Layers drawn on separate blank canvases will not line up when stacked.
+
+## The walk sheet
+
+Eight frames in one row, 240x260 each (1920x260), the character 180 tall and the
+feet on the baseline (y=220) in every frame.
+
+- **Frame 0 and frame 4 are the two contacts.** Legs apart, both feet on the
+  ground, weight over the front foot. The engine drops the body a few pixels and
+  kicks up dust on these two frames, so they have to be the real footfalls.
+- **Frame 2 and frame 6 are the passing poses.** The free leg passes the planted
+  one, body at its highest.
+- **Arms swing opposite the legs.** Left arm forward when the right leg is
+  forward. They are what makes a walk read as a walk.
+- Frames 1, 3, 5, 7 are the in-betweens; keep them close to their neighbours.
+
+Four frames still loads, but the walk reads thin: with four poses the engine can
+only put a footfall on every other pose, so the feet have to cover twice the
+ground between steps and they look hurried.
 
 ## index.html
 
